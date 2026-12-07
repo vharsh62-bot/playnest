@@ -665,9 +665,11 @@ function withState(st,fn){const keep=DB;DB=Object.assign({},keep,{fam:st.fam,mem
 function famRows(st){return withState(st,()=>ltRows())}
 function myFams(){const F=Object.assign({},ALLF.who&&ME&&ALLF.who==PK(ME.n,ME.d)?ALLF.st:{});if(SY.code&&DB.fam)F[SY.code]=exportState();return F}
 const LR=SR;
-const cbGroups=()=>{const F=myFams(),codes=Object.keys(F).sort((a,b)=>(b==SY.code)-(a==SY.code)||String(F[a].fam.name).localeCompare(F[b].fam.name));if(!codes.length)return sbOn()?`<div class=sbb><div class=sbt>👥 Your groups</div>${ME&&ALLF.busy?`<div class=mu>⏳ Loading your groups…</div>`:ME&&ALLF.t&&!ALLF.err?`<div class=mu>No groups yet for ${E(ME.n)}. Join with a link or code, or create one.</div>`:`<div class=mu>Already in a group? Show it on this phone with your name and date of birth.</div><button class="btn l" style="margin:8px 0 0" onclick="go('tme')">👥 Show my groups</button>`}</div>`:"";
+const cbGroups=()=>{const F=myFams(),codes=Object.keys(F).sort((a,b)=>(b==SY.code)-(a==SY.code)||String(F[a].fam.name).localeCompare(F[b].fam.name));
+  if(!codes.length)return sbOn()?`<div class=ttsub><div class=ttsubh>👥 Your groups</div>${ME&&ALLF.busy?`<div class=mu>⏳ Loading your groups…</div>`:ME&&ALLF.t&&!ALLF.err?`<div class=mu>No groups yet for ${E(ME.n)}. Join with a link or code, or create one.</div>`:`<div class=mu>Already in a group? Show it on this phone with your name and date of birth.</div><button class="btn l" style="margin:8px 0 0" onclick="go('tme')">👥 Show my groups</button>`}</div>`:"";
   const sh=V.gall?codes:codes.slice(0,3);
-  return`<div class=sbb><div class=sbt>👥 Your groups</div>${sh.map(c=>{const io=ME&&(F[c].mem||[]).some(x=>x.org&&x.dob==ME.d&&nrm(x.name)==nrm(ME.n));return`<div style="display:flex;gap:6px;align-items:center"><button class="btn l" style="flex:1;min-width:0;text-align:left;display:flex;align-items:center;gap:10px;margin:6px 0;padding:10px 14px" onclick="ME?pickFam('${c}'):openTT()"><span style="font-size:24px">${gEm(F[c].fam)}</span><span style="flex:1;min-width:0"><b>${E(F[c].fam.name)}</b><br><small style="font-weight:600">${gTy(F[c].fam)} · ${(F[c].mem||[]).filter(x=>x.dob).length} joined</small></span>${c==SY.code&&DB.fam?"✓":"›"}</button>${io?`<button class="btn l" aria-label="Manage ${E(F[c].fam.name)}" style="width:auto;flex:0 0 auto;margin:6px 0;padding:14px 12px;font-size:18px" onclick="manageGrp('${c}')">⚙️</button>`:""}</div>`}).join("")}${codes.length>3?`<button class=back style="width:100%;text-align:center" onclick="V.gall=!V.gall;render()">${V.gall?"Show fewer ▴":"More groups you joined ("+(codes.length-3)+") ▾"}</button>`:""}</div>`};
+  return`<div class=ttsub><div class=ttsubh>👥 Your groups</div>${sh.map(c=>{const io=ME&&(F[c].mem||[]).some(x=>x.org&&x.dob==ME.d&&nrm(x.name)==nrm(ME.n)),nj=(F[c].mem||[]).filter(x=>x.dob).length;
+    return`<div class=ttrow><button class=ttg onclick="ME?pickFam('${c}'):openTT()"><span style="font-size:22px">${gEm(F[c].fam)}</span><span style="flex:1;min-width:0"><b>${E(F[c].fam.name)}</b><br><span class="ttbadge ${io?"own":"in"}">${io?"👑 Created by you":"✅ Joined"}</span> <small>${gTy(F[c].fam)} · ${nj} joined</small></span>${c==SY.code&&DB.fam?"✓":"›"}</button>${io?`<button class=ttgear aria-label="Manage ${E(F[c].fam.name)}" onclick="manageGrp('${c}')">⚙️</button>`:""}</div>`}).join("")}${codes.length>3?`<button class=back style="width:100%;text-align:center;font-size:14px" onclick="V.gall=!V.gall;render()">${V.gall?"Show fewer ▴":"More groups ("+(codes.length-3)+") ▾"}</button>`:""}</div>`};
 const cbLife=()=>{if(!ME&&SY.code&&DB.fam){const m=me();if(m)setMe(m.name,m.dob)}if(sbOn()&&ME&&!ALLF.busy&&allStale())setTimeout(()=>loadAllFams(),0);const F=myFams(),codes=Object.keys(F);
   const cj=`<div style="display:flex;gap:8px;margin-top:8px"><button class=btn style="flex:1;margin:0;padding:12px 8px" onclick="go('setup')">➕ Create group</button><button class=btn style="flex:1;margin:0;padding:12px 8px;background:#0891b2" onclick="go('tjoin')">🔑 Join group</button></div>`;
   if(!codes.length)return`<div class=sbb><div class=sbt>🌟 Lifetime scoreboard</div><div class=mu>Together Tales${ME&&ALLF.busy&&!ALLF.t?" · ⏳ loading your groups…":ALLF.err?" · 📡 couldn't load your groups":""}</div><div class=chips><span class=chip>🥇 <b>${E(ME?ME.n:"You")}</b> · 0</span></div>${cj}</div>`;
@@ -996,6 +998,17 @@ render();
 </script><style>
 /* ===== Playnest 3D layer ===== */
 #app.quiet>*{animation:none!important}
+.ttsub{margin:-14px 0 12px 22px;padding:16px 12px 8px 14px;border-left:4px solid #7c3aed;border-radius:0 0 18px 18px;background:rgba(124,58,237,.08);position:relative}
+.ttsub::before{content:"";position:absolute;left:-4px;top:-10px;width:4px;height:12px;background:#7c3aed}
+.ttsubh{font-size:13px;font-weight:900;color:#7c3aed;margin-bottom:2px}
+.ttrow{display:flex;gap:6px;align-items:center;margin:6px 0}
+.ttg{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:9px 12px;font:inherit;font-size:15px}
+.ttg small{color:var(--mu);font-weight:600;font-size:12px}
+.ttgear{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-size:18px}
+.ttbadge{display:inline-block;font-size:11px;font-weight:900;padding:1px 7px;border-radius:99px;margin-top:2px}
+.ttbadge.own{background:#ffc400;color:#3b2a00}.ttbadge.in{background:#16a34a;color:#fff}
+:root[data-theme="dark"] .ttsubh{color:#c4b5fd}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ttsubh{color:#c4b5fd}}
+
 .chips.fill{gap:8px}.chips.fill .chip{flex:1 1 auto;text-align:center;padding:9px 12px}.chips.fill.measure .chip{flex:0 0 auto}
 #bg3d,#fx3d{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
 #bg3d{z-index:-1;opacity:.65}#fx3d{z-index:20}
