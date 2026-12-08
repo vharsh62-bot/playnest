@@ -5,14 +5,14 @@ The website at the top of this repo (`index.html`, `sw.js`) is **generated** fro
 | Path | What it is |
 |---|---|
 | `playnest.html` | The whole app in one file (all games, styles, Supabase calls). **This is the master copy.** |
-| `games/draw.js`, `games/chit.js` | Scribble Scramble and Chit Games modules. They are already merged into `playnest.html` and kept here for reference. |
+| `games/draw.js`, `games/chit.js` | Draw Drama and Chit Games modules. They are already merged into `playnest.html` and kept here for reference. |
 | `tools/buildweb.py <ver>` | Turns `playnest.html` into the website `index.html` + `sw.js` (cache `playnest-v<ver>`). |
 | `tools/patches/` | One-time scripts used to add earlier features (history). |
 | `tests/` | Browser tests (Playwright + Python). `mock.py` is a fake in-memory Supabase, so tests never touch real data. |
 | `android/` | Android app wrapper: manifest, icons, prebuilt `classes.dex` (WebView + share button), and `build-apk.sh`. |
 
 ## Games
-Together Tales · Fun on Run · Party Sharty · Scribble Scramble (live) · Chit Games: Raja Mantri Chor Sipahi and Name Place Animal Thing (live).
+Together Tales · Fun on Run · Party Sharty · Draw Drama (live) · Chit Games: Raja Mantri Chor Sipahi and Name Place Animal Thing (live).
 Live games use Supabase Realtime broadcast. Only names and scores are saved, never drawings.
 
 ## Publish a change
