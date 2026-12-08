@@ -1,0 +1,6 @@
+*.keystore
+*.jks
+source/android/build/
+source/android/assets/
+__pycache__/
+*.png.tmp
