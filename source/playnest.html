@@ -1043,6 +1043,8 @@ const HOWTO=(k,op)=>`<details class="card howto" ${op?"open":""}><summary>📜 H
 const GX=()=>{try{const x=JSON.parse(localStorage.getItem("pn_gx"));if(Array.isArray(x))return x}catch(e){}return["tt"]};
 function gxTog(k){const L=GX(),i=L.indexOf(k);i>=0?L.splice(i,1):L.push(k);try{localStorage.setItem("pn_gx",JSON.stringify(L))}catch(e){}render()}
 const gTile=(k,tile,extra)=>{const o=GX().includes(k);return`<div class="gw ${o?"on":""}">${tile}<button class=gxb aria-label="${o?"Collapse":"Expand"}" onclick="gxTog('${k}')">▾</button></div>${o?`<div class=gxp>${extra}</div>`:""}`};
+const SHC=(fn,code,txt)=>`<div class=shcard><span class=shic>📨</span><div style="flex:1;min-width:0"><b>Invite players</b><div style="font-size:12.5px;opacity:.92">${txt} · code <b style="letter-spacing:1px">${code}</b></div></div><button class=shbtn onclick="${fn}()">Share link</button></div>`;
+const SHCHIP=fn=>`<button class=shchip onclick="${fn}()">📨 Invite</button>`;
 const DRULES=()=>HOWTO("doodle",1);
 const dBlank=()=>({phase:"lobby",pl:{},order:[],dr:null,ch:[],word:"",cat:"",t0:0,hints:[],gs:[],max:100,cats:["obj","ani","emo","sweet"],used:[],rd:0,win:null});
 async function openDraw(code){code=exCode(code);if(code.length!=8)return toast("Enter the 8-letter room code");dLeave();go("draw",{dc:code});V.dload=1;render();
@@ -1148,7 +1150,7 @@ S.draw=()=>{const back=`<button class=back onclick="dLeave();go('dhome')">← Ro
   if(!DG.live)return back+`<div style="text-align:center;padding:50px 0"><div style="font-size:48px">📡</div><h2>Connecting live…</h2></div>`;
   const S0=DG.st,mine=S0.dr==DG.pid,host=DG.host;DG.key=dKey();
   const live=!(S0.phase=="lobby"||S0.phase=="over");
-  let h=live?`<div class=dghead>${back}<span class=dgname>🎨 ${E(DG.name)} · to ${S0.max}</span></div>`:back+`<h1 style="margin:6px 0 2px">🎨 ${E(DG.name)}</h1><div class=mu style="font-size:13px">${host?"👑 You created this room · ":""}code ${DG.code} · first to ${S0.max} points</div><div class=card id=dg-top style="text-align:center;margin-top:8px">${dTop()}</div>`;
+  let h=live?`<div class=dghead>${back}<span class=dgname>🎨 ${E(DG.name)} · to ${S0.max}</span>${SHCHIP("dShare")}</div>`:back+`<h1 style="margin:6px 0 2px">🎨 ${E(DG.name)}</h1><div class=mu style="font-size:13px">${host?"👑 You created this room · ":""}first to ${S0.max} points</div>${SHC("dShare",DG.code,"Anyone with the link can join, even mid-game")}<div class=card id=dg-top style="text-align:center;margin-top:8px">${dTop()}</div>`;
   if(!live){
     h+=`<div class=card><b>Players</b><div class=chips id=dg-sc style="margin-top:6px">${dScores()}</div><p class=mu style="font-size:12px;margin:6px 0 0">New players can join any time from the link, starting at 0 points.</p></div>`+DRULES();
     if(host){const db=DG.db||DCATS;h+=`<h2>Game settings</h2><div class=card><b>Categories</b><div class="chips fill nopack" style="margin-top:6px">${db.map(c=>`<button class="chip ${S0.cats.includes(c.id)?"on":""}" onclick="dTogCat('${c.id}')">${c.e} ${E(c.n)}</button>`).join("")}</div><label class=mu style="display:block;margin-top:10px">Points to win</label><input id=dmx type=number min=20 max=1000 step=10 value="${S0.max||100}"><button class=btn onclick="dStart()">▶ ${S0.phase=="over"?"Play again":"Start game"}</button></div>`}
@@ -1161,7 +1163,7 @@ S.draw=()=>{const back=`<button class=back onclick="dLeave();go('dhome')">← Ro
     else if(!mine&&S0.phase=="draw")h+=`<div class=dgrow style="justify-content:center;color:#16a34a;font-weight:800">✅ You got it! Wait for the others…</div>`;
     h+=`</div>`;
     h+=`<div class=card id=dg-chat style="max-height:150px;overflow:auto;margin-top:8px">${dChatH()}</div><div class=card><div class=chips id=dg-sc>${dScores()}</div></div>`}
-  h+=`<button class="btn l" onclick="dShare()">📨 Share room link</button>`;
+  
   if(host)h+=`<button class="btn l" onclick="cfm('dsc',dStopClear)">${V.cf=="dsc"?"Confirm: stop and clear the game":"🧹 Stop & clear game"}</button><button class="btn l" style="color:#e11d74" onclick="cfm('ddr',dDelRoom)">${V.cf=="ddr"?"Confirm: delete this room":"🗑️ Delete room"}</button>`;
   setTimeout(()=>{dMount();dPatch()},0);return h};
 function dTogCat(id){const S0=DG.st;S0.cats=S0.cats.includes(id)?S0.cats.filter(x=>x!=id):S0.cats.concat([id]);DG.st.max=+(($("dmx")||{}).value)||S0.max;dBroadcast(0);render()}
@@ -1275,9 +1277,9 @@ S.chit=()=>{const back=`<button class=back onclick="cLeave();go('chome')">← Ch
   if(CG.full)return back+`<div style="text-align:center;padding-top:30px"><div style="font-size:56px">🙅</div><h1>Already 4 players joined</h1><p class=mu>${E(CG.name)} is full. Raja Mantri Chor Sipahi is played by exactly 4 people. Ask the room's creator to start a new room for you.</p></div>`;
   if(!CG.live)return back+`<div style="text-align:center;padding:50px 0"><div style="font-size:48px">📡</div><h2>Connecting live…</h2></div>`;
   const S0=CG.st,host=CG.host;CG.key=cKey();
-  let h=back+`<h1 style="margin:6px 0 2px">${G.e} ${E(CG.name)}</h1><div class=mu style="font-size:13px">${G.n}${host?" · 👑 You created this room":""} · code ${CG.code}</div><div class=card id=ch-top style="text-align:center;margin-top:8px;font-size:16px">${cTop()}</div>`;
+  let h=back+`<h1 style="margin:6px 0 2px">${G.e} ${E(CG.name)}</h1>${["lobby","over","results"].includes(S0.phase)?`<div class=mu style="font-size:13px">${G.n}${host?" · 👑 You created this room":""}</div>`+SHC("cShare",CG.code,CG.g=="rmcs"?"First 4 to join will play":"Everyone can join"):`<div class=mu style="font-size:13px;display:flex;align-items:center;gap:8px"><span style="flex:1">${G.n} · code ${CG.code}</span>${SHCHIP("cShare")}</div>`}<div class=card id=ch-top style="text-align:center;margin-top:8px;font-size:16px">${cTop()}</div>`;
   if(CG.g=="rmcs")h+=rmView();else h+=npView();if(S0.phase=="lobby")h+=HOWTO(CG.g);
-  h+=`<div class=card><div class=chips id=ch-sc>${cScores()}</div></div><button class="btn l" onclick="cShare()">📨 Share room link</button>`;
+  h+=`<div class=card><div class=chips id=ch-sc>${cScores()}</div></div>`;
   if(host)h+=`<button class="btn l" onclick="cfm('csc',cStopClear)">${V.cf=="csc"?"Confirm: stop and clear the game":"🧹 Stop & clear game"}</button><button class="btn l" style="color:#e11d74" onclick="cfm('cdr',cDelRoom)">${V.cf=="cdr"?"Confirm: delete this room":"🗑️ Delete room"}</button>`;
   setTimeout(cPatch,0);return h};
 function rmView(){const S0=CG.st,host=CG.host,me=CG.pid,seated=S0.seats.includes(me);let h="";
@@ -1316,6 +1318,9 @@ render();
 .ttsub::before{content:"";position:absolute;left:-4px;top:-10px;width:4px;height:12px;background:#7c3aed}
 .ttsubh{font-size:13px;font-weight:900;color:#7c3aed;margin-bottom:2px}
 .ttrow{display:flex;gap:6px;align-items:center;margin:6px 0}
+.shcard{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 12px 12px 14px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#a855f7,#7c3aed 60%,#6d28d9);box-shadow:0 8px 18px -6px rgba(124,58,237,.55)}
+.shic{font-size:28px;flex:0 0 auto}.shbtn{flex:0 0 auto;border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:900;font-size:15px;background:#fff;color:#6d28d9;box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer}.shbtn:active,.shchip:active{transform:scale(.95)}
+.shchip{flex:0 0 auto;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:900;background:#7c3aed;color:#fff;cursor:pointer;white-space:nowrap}
 .dghead{display:flex;align-items:center;gap:6px;overflow:hidden}.dghead .back{margin:2px 0;white-space:nowrap}.dgname{font-size:13px;font-weight:800;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
 .dgstage{position:sticky;top:0;z-index:20;background:var(--card);border-radius:0 0 20px 20px;padding:4px 6px 8px;margin:0 -6px 8px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .dgstrip{height:48px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;line-height:1.25}
