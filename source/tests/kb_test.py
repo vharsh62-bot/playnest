@@ -1,0 +1,37 @@
+import asyncio,sys
+sys.path.insert(0,'/home/claude/pn/tests')
+from mock import DB,handler
+from playwright.async_api import async_playwright
+URL='file:///home/claude/pn/playnest.html';PAGES=[]
+async def run():
+    async with async_playwright() as p:
+        b=await p.chromium.launch()
+        async def phone(url=URL,h=844):
+            c=await b.new_context(viewport={'width':390,'height':h},screen={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2);await c.route('**/*supabase.co/**',handler)
+            async def send(src,m):
+                for pg in PAGES:
+                    if pg is not src['page']:
+                        try: await pg.evaluate("m=>window.__rtRecv&&window.__rtRecv(m)",m)
+                        except Exception: pass
+            await c.expose_binding('__rtSend',send)
+            pg=await c.new_page();e=[];pg.on('pageerror',lambda x:e.append(str(x)));PAGES.append(pg);await pg.goto(url);await pg.wait_for_timeout(900);return pg,e
+        H,eh=await phone();await H.evaluate("go('dhome')");await H.fill('#drn','Friday Fun');await H.fill('#dnm','Harsh');await H.evaluate("dCreate()");await H.wait_for_timeout(1800)
+        code=await H.evaluate("DG.code")
+        G,eg=await phone(URL+'?draw='+code);await G.fill('#dnm','Priya');await G.evaluate("dJoin()");await G.wait_for_timeout(1200)
+        await H.evaluate("dStart()");await H.wait_for_timeout(700)
+        dr=H if await H.evaluate("DG.st.dr==DG.pid") else G; gs=G if dr is H else H
+        await dr.screenshot(path='kb_pick.png')
+        await dr.evaluate("dDoPick(0)");await dr.wait_for_timeout(700)
+        await dr.evaluate("DG.strokes.push({c:'#e11d74',w:6,p:[[.1,.1],[.5,.8],[.9,.2]]});dSend('stroke',DG.strokes[0]);dDrawSeg(DG.strokes[0])");await gs.wait_for_timeout(400)
+        cv=lambda pg: pg.evaluate("(()=>{const r=$('dgc').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),Math.round(r.width)]})()")
+        before=await cv(gs);print('guesser board before keyboard (top,bottom,width):',before)
+        await gs.screenshot(path='kb_before.png')
+        await gs.click('#dgi');await gs.set_viewport_size({'width':390,'height':500});await gs.wait_for_timeout(700)
+        after=await cv(gs);inp=await gs.evaluate("(()=>{const r=$('dgi').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]})()")
+        print('with keyboard (500px visible): board',after,'| guess box',inp,'| board fully visible:',after[0]>=0 and after[1]<=500,'| input visible:',inp[1]<=500,'| same size:',after[2]==before[2])
+        await gs.screenshot(path='kb_after.png')
+        await gs.evaluate("window.scrollTo(0,2000)");await gs.wait_for_timeout(300);print('after scrolling page down, board:',await cv(gs))
+        await gs.evaluate("window.scrollTo(0,0)")
+        await gs.type('#dgi','abc');await gs.keyboard.press('Enter');await gs.wait_for_timeout(400);print('focus kept after guess:',await gs.evaluate("document.activeElement&&document.activeElement.id"),'| board after guess:',await cv(gs))
+        print('errors',eh,eg);await b.close()
+asyncio.run(run())
