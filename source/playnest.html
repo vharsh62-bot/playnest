@@ -767,10 +767,8 @@ const ROW=(cx,s,tp)=>{const t=ST(cx,s),q=t.q,rows=t.rows,played=t.played,all=t.a
   return r};
 const subsOf=cx=>DB.sub.filter(s=>s.t==cx.t&&DB.qs.some(q=>q.s==s.id));
 const ON=[];a.forEach(cx=>subsOf(cx).forEach(s=>{const t=ST(cx,s);if(t.played)ON.push([cx,s,t.all?1:0])}));ON.sort((x,y)=>x[2]-y[2]);
-h+=`<div class=cue><span>Pick an <span class=sgtag>already started</span> game, or start a new one below</span></div><div class=sglab>🟣 Already started</div>`;
-if(!ON.length)h+=`<div class="opt sgo" style="border-style:dashed!important;opacity:.85;font-size:14px;cursor:default">No game started yet in this group.<br><span class=mu style="font-size:13px">Start one below. Started games show here in purple.</span></div>`;
-if(ON.length){ON.forEach((x,i)=>{if(i<4||V.onx)h+=ROW(x[0],x[1],1)});if(ON.length>4)h+=`<button class=back style="width:100%;text-align:center" onclick="V.onx=!V.onx;render()">${V.onx?"Fewer ▴":"More started games ("+(ON.length-4)+") ▾"}</button>`}
-const cs=V.ch?c:(a.find(x=>subsOf(x).some(y=>!ST(x,y).played))||c);h+=`<div class=cue>✨ Or start a new game</div>`;
+if(ON.length){h+=`<div class=cue><span>Pick an <span class=sgtag>already started</span> game, or start a new one below</span></div><div class=sglab>🟣 Already started</div>`;ON.forEach((x,i)=>{if(i<4||V.onx)h+=ROW(x[0],x[1],1)});if(ON.length>4)h+=`<button class=back style="width:100%;text-align:center" onclick="V.onx=!V.onx;render()">${V.onx?"Fewer ▴":"More started games ("+(ON.length-4)+") ▾"}</button>`}
+const cs=V.ch?c:(a.find(x=>subsOf(x).some(y=>!ST(x,y).played))||c);h+=`<div class=cue>${ON.length?"✨ Or start a new game":"Pick a game to start"}</div>`;
 if(a.length>1)h+=`<div class=mu style="font-size:13px;margin:0 0 4px">Pick a topic</div><div class="chips fill ${V.catx?"open":""}" data-rows=8>${a.map(x=>`<button class="chip ${x.id==cs.id?"on":""}" onclick="V.ch='${x.id}';V.subx=0;render()">${E(cn(x))}</button>`).join("")}</div><button class="back rowmore" style="width:100%;text-align:center;display:none" onclick="V.catx=!V.catx;render()"></button>`;
 const SB=subsOf(cs).filter(s=>!ST(cs,s).played);
 if(!SB.length)h+=`<div class=card style="font-size:14px">All games in <b>${E(cn(cs))}</b> have started. ${a.length>1?"Pick another topic above, or continue a game.":"Continue one above."}</div>`;
@@ -781,7 +779,7 @@ return h+menu(m,1)};
 const menu=(m,c)=>`${c?`<button class="btn love" onclick="go('love',{tab:'do'})">💖 Love Boost · earn extra points</button>`:""}<button class=btn onclick="go('all',{sel:DB.me})">🏆 Group leaderboard</button>${m.org?`<button class="btn l" onclick="go('gman')">⚙️ Manage group</button>`:""}${SY.code?`<div style="margin-top:14px"><button class="btn l" onclick="cfm('leave',()=>leaveGroup())">${V.cf=="leave"?"Confirm: leave this group":"🚪 Leave group"}</button></div>`:""}`;
 function exCode(t){t=String(t||"").toUpperCase();const m=t.match(/JOIN=([A-Z0-9]{8})/)||t.match(/(?:^|\s)([A-Z0-9]{8})\s*$/)||t.match(/CODE[^A-Z0-9]*([A-Z0-9]{8})(?![A-Z0-9])/)||t.match(/(?:^|[^A-Z0-9])([A-HJ-NP-Z2-9]{8})(?![A-Z0-9])/);return m?m[1]:t.replace(/[^A-Z0-9]/g,"").slice(0,8)}
 function jcIn(el){const v=el.value;if(v.length>8||/[^A-Za-z0-9]/.test(v)){const c=exCode(v);if(c.length==8){el.value=c;toast("Group code found: "+c)}}V.jc=el.value}
-const APPV="5.0";
+const APPV="5.1";
 async function verChk(){try{if(!/^https?:$/.test(location.protocol)||/claude|localhost/.test(location.hostname))return;const t=await(await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text(),m=t.match(/const APPV="([^"]+)"/);
   if(m&&m[1]!=APPV&&!sessionStorage.getItem("pn_rl_"+m[1])){sessionStorage.setItem("pn_rl_"+m[1],"1");try{const r=await navigator.serviceWorker.getRegistration();r&&await r.update()}catch(e){}location.reload()}}catch(e){}}
 setTimeout(verChk,1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)verChk()});
