@@ -826,7 +826,7 @@ function saveRename(){const m=me(),n=($("rn").value||"").trim().replace(/\s+/g,"
   DB.fam=Object.assign({},DB.fam,{name:n,type:V.rt||DB.fam.type||"family"});save();if(SY.code)dirAdd(SY.code,DB.fam,m.name);if(sbOn()&&SY.code)JM().forEach(x=>{if(x.id==DB.me)pxAdd(x.name,x.dob,SY.code,n,DB.fam.type).catch(()=>{})});toast("✅ Group renamed to "+n);go("gman")}
 S.gman=()=>{const m=me();if(!m||!m.org)return`<button class=back onclick="go('home')">← Back</button><div class=card>Only the group's organizer can manage it.</div>`;const nq=DB.qs.length,nj=JM().length;
   const it=(ic,t,d,on)=>`<button class="opt" style="display:flex;align-items:center;gap:12px" onclick="${on}"><span style="font-size:26px">${ic}</span><span style="flex:1"><b>${t}</b><br><span class=mu style="font-size:13px;font-weight:600">${d}</span></span>›</button>`;
-  return`<button class=back onclick="go('home')">← ${E(DB.fam.name)}</button><h1>⚙️ Manage group</h1><p class=mu>${gNm(DB.fam)} · ${nj} joined · code ${SY.code||""}</p>
+  return`<button class=back onclick="go('land')">← Home</button><h1>⚙️ Manage group</h1><p class=mu>${gNm(DB.fam)} · ${nj} joined · code ${SY.code||""}</p>
   ${it("✏️","Group name & kind",E(DB.fam.name)+" · "+gTy(DB.fam),"go('rename')")}
   ${it("👥","People & answer options",DB.mem.length+" names · add, rename or remove","go('manage')")}
   ${it("❓","Questions",nq+" questions · add, edit or delete","go('qman')")}
