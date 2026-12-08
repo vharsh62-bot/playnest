@@ -660,7 +660,8 @@ const cbGroups=()=>{const F=myFams(),codes=Object.keys(F).sort((a,b)=>(b==SY.cod
   if(!codes.length)return sbOn()?`<div class=ttsub><div class=ttsubh>👥 Your groups</div>${ME&&ALLF.busy?`<div class=mu>⏳ Loading your groups…</div>`:ME&&ALLF.t&&!ALLF.err?`<div class=mu>No groups yet for ${E(ME.n)}. Join with a link or code, or create one.</div>`:`<div class=mu>Already in a group? Show it on this phone with your name and date of birth.</div><button class="btn l" style="margin:8px 0 0" onclick="go('tme')">👥 Show my groups</button>`}</div>`:"";
   const sh=V.gall?codes:codes.slice(0,3);
   return`<div class=ttsub><div class=ttsubh>👥 Your groups</div>${sh.map(c=>{const io=ME&&(F[c].mem||[]).some(x=>x.org&&x.dob==ME.d&&nrm(x.name)==nrm(ME.n)),nj=(F[c].mem||[]).filter(x=>x.dob).length;
-    return`<div class=ttrow><button class=ttg onclick="ME?pickFam('${c}'):openTT()"><span style="font-size:22px">${gEm(F[c].fam)}</span><span style="flex:1;min-width:0"><b>${E(F[c].fam.name)}</b><br><span class="ttbadge ${io?"own":"in"}">${io?"👑 Created by you":"✅ Joined"}</span> <small>${gTy(F[c].fam)} · ${nj} joined</small></span>${c==SY.code&&DB.fam?"✓":"›"}</button>${io?`<button class=ttgear aria-label="Manage ${E(F[c].fam.name)}" onclick="manageGrp('${c}')">⚙️</button>`:""}</div>`}).join("")}${codes.length>3?`<button class=back style="width:100%;text-align:center;font-size:14px" onclick="V.gall=!V.gall;render()">${V.gall?"Show fewer ▴":"More groups ("+(codes.length-3)+") ▾"}</button>`:""}</div>`};
+    const op=`ME?pickFam('${c}'):openTT()`,cu=c==SY.code&&DB.fam;
+    return`<div class="gcard ${cu?"cur":""}"><div class=gtop onclick="${op}"><span class=gem>${gEm(F[c].fam)}</span><span class=gtx><b>${E(F[c].fam.name)}</b><span class=gmeta><span class="ttbadge ${io?"own":"in"}">${io?"👑 Created by you":"✅ Joined"}</span> ${gTy(F[c].fam)} · ${nj} joined</span></span>${cu?`<span class=gnow>Playing</span>`:""}</div><div class=gact><button class=gopen onclick="${op}">▶ Open</button>${io?`<button class=gman aria-label="Manage ${E(F[c].fam.name)}" onclick="manageGrp('${c}')">⚙️ Manage</button>`:""}</div></div>`}).join("")}${codes.length>3?`<button class=back style="width:100%;text-align:center;font-size:14px" onclick="V.gall=!V.gall;render()">${V.gall?"Show fewer ▴":"More groups ("+(codes.length-3)+") ▾"}</button>`:""}</div>`};
 const cbLife=()=>{if(!ME&&SY.code&&DB.fam){const m=me();if(m)setMe(m.name,m.dob)}if(sbOn()&&ME&&!ALLF.busy&&allStale())setTimeout(()=>loadAllFams(),0);const F=myFams(),codes=Object.keys(F);
   const cj=`<div style="display:flex;gap:8px;margin-top:8px"><button class=btn style="flex:1;margin:0;padding:12px 8px" onclick="go('setup')">➕ Create group</button><button class=btn style="flex:1;margin:0;padding:12px 8px;background:#0891b2" onclick="go('tjoin')">🔑 Join group</button></div>`;
   if(!codes.length)return`<div class=sbb><div class=sbt>🌟 Lifetime scoreboard</div><div class=mu>Together Tales${ME&&ALLF.busy&&!ALLF.t?" · ⏳ loading your groups…":ALLF.err?" · 📡 couldn't load your groups":""}</div><div class=chips><span class=chip>🥇 <b>${E(ME?ME.n:"You")}</b> · 0</span></div>${cj}</div>`;
@@ -1311,6 +1312,18 @@ render();
 .ttsub::before{content:"";position:absolute;left:-4px;top:-10px;width:4px;height:12px;background:#7c3aed}
 .ttsubh{font-size:13px;font-weight:900;color:#7c3aed;margin-bottom:2px}
 .ttrow{display:flex;gap:6px;align-items:center;margin:6px 0}
+.gxp .ttsub{margin:4px 0 8px;padding:0;border:0;background:none;border-radius:0}.gxp .ttsub::before{display:none}
+.gcard{background:var(--card);border:1.5px solid var(--bd);border-radius:18px;padding:12px;margin:8px 0;box-shadow:0 3px 10px rgba(124,58,237,.10)}
+.gcard.cur{border-color:#7c3aed;box-shadow:0 4px 14px rgba(124,58,237,.25)}
+.gtop{display:flex;gap:12px;align-items:center;cursor:pointer}
+.gem{flex:0 0 46px;height:46px;border-radius:14px;background:linear-gradient(135deg,rgba(181,140,255,.35),rgba(124,58,237,.18));display:flex;align-items:center;justify-content:center;font-size:24px}
+.gtx{flex:1;min-width:0}.gtx b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gmeta{display:block;font-size:12px;color:var(--mu);font-weight:600;margin-top:3px}
+.gnow{flex:0 0 auto;font-size:11px;font-weight:900;color:#7c3aed;background:rgba(124,58,237,.12);padding:3px 8px;border-radius:99px}
+.gact{display:flex;gap:8px;margin-top:10px}
+.gopen{flex:1;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,#9b5cff,#7c3aed);box-shadow:0 3px 0 rgba(76,29,149,.35);cursor:pointer}
+.gman{flex:0 0 auto;border:1.5px solid var(--bd);border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:14px;background:var(--card);color:var(--tx);cursor:pointer}
+.gopen:active,.gman:active,.gtop:active{transform:scale(.97)}
 .ttg{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:9px 12px;font:inherit;font-size:15px}
 .ttg small{color:var(--mu);font-weight:600;font-size:12px}
 .ttgear{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-size:18px}
