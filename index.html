@@ -1113,12 +1113,18 @@ const dKey=()=>!DG?"":[DG.st.phase,DG.st.dr,DG.st.word?1:0,DG.st.rd,DG.host?1:0]
 function dAddChat(m){DG.chat.push(m);if(DG.chat.length>60)DG.chat.shift();dPatch()}
 /* ---- player actions ---- */
 const dCvW=()=>{const sh=Math.max(480,Math.max(screen.height||800,screen.width||0));return Math.round(Math.min(sh*.40*4/3,640))};
-let KBH=0;
-function kbUpd(){const vv=window.visualViewport,h=vv?vv.height:innerHeight;if(!document.body.classList.contains("kb"))KBH=Math.max(KBH,h);const i=$("dgi"),foc=!!i&&document.activeElement==i,open=foc&&V.s=="draw"&&h<KBH*.82;
-  document.body.classList.toggle("kb",open);if(open){const st=document.body.style,avail=h-38-60-18;st.setProperty("--kbw",Math.round(Math.max(150,Math.min(innerWidth-16,avail*4/3)))+"px");st.setProperty("--vvt",Math.round(vv?vv.offsetTop:0)+"px");if(scrollY)scrollTo(0,0)}}
+let KBH=0,KBS=0,KBX=0;
+const kbTouch=()=>{try{return matchMedia("(pointer:coarse)").matches||"ontouchstart" in window}catch(e){return false}};
+function kbUpd(){const vv=window.visualViewport,h=vv?vv.height:innerHeight,B=document.body,on=B.classList.contains("kb");if(!on)KBH=Math.max(KBH,h);
+  const i=$("dgi"),foc=!!i&&document.activeElement==i&&V.s=="draw";
+  if(!foc){KBS=0;KBX=0;B.classList.remove("kb");return}
+  const shrunk=h<KBH*.82;if(shrunk){KBS=1;KBX=0}else if(KBS){KBS=0;KBX=1}
+  const open=!KBX&&(shrunk||kbTouch());B.classList.toggle("kb",open);if(!open)return;
+  const room=shrunk?h:Math.min(h,(screen.height||h)*.42),avail=room-38-60-16;
+  B.style.setProperty("--kbw",Math.round(Math.max(150,Math.min(innerWidth-16,avail*4/3)))+"px");B.style.setProperty("--vvt",Math.round(vv?vv.offsetTop:0)+"px");if(scrollY)scrollTo(0,0)}
 if(window.visualViewport){visualViewport.addEventListener("resize",kbUpd);visualViewport.addEventListener("scroll",kbUpd)}addEventListener("resize",kbUpd);
 function dKbBlur(){setTimeout(kbUpd,150)}
-function dKbFix(){[50,250,500,900].forEach(t=>setTimeout(kbUpd,t));const go=()=>{const i=$("dgi"),a=$("dg-anc");if(!i||!a)return;const vv=window.visualViewport,vh=vv?vv.height+vv.offsetTop:innerHeight,ov=i.getBoundingClientRect().bottom+6-vh;if(ov>0)window.scrollTo(0,Math.min(scrollY+ov,a.getBoundingClientRect().top+scrollY))};setTimeout(go,80);setTimeout(go,400)}
+function dKbFix(){kbUpd();[50,250,500,900].forEach(t=>setTimeout(kbUpd,t));const go=()=>{const i=$("dgi"),a=$("dg-anc");if(!i||!a)return;const vv=window.visualViewport,vh=vv?vv.height+vv.offsetTop:innerHeight,ov=i.getBoundingClientRect().bottom+6-vh;if(ov>0)window.scrollTo(0,Math.min(scrollY+ov,a.getBoundingClientRect().top+scrollY))};setTimeout(go,80);setTimeout(go,400)}
 function dDoGuess(){const el=$("dgi"),t=(el.value||"").trim();if(!t)return;el.value="";try{el.focus()}catch(e){}if(DG.host)dGuess(DG.pid,t);else dSend("guess",{pid:DG.pid,t:t})}
 function dDoPick(i){if(DG.host)dPicked(i);else dSend("pick",{pid:DG.pid,i:i})}
 function dDoHint(){if(hnow()-DG.st.t0<DT.hint)return toast("Hints unlock after 30 seconds");if(DG.host)dHint();else dSend("hint",{pid:DG.pid})}
