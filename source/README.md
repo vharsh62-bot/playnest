@@ -12,7 +12,7 @@ The website at the top of this repo (`index.html`, `sw.js`) is **generated** fro
 | `android/` | Android app wrapper: manifest, icons, prebuilt `classes.dex` (WebView + share button), and `build-apk.sh`. |
 
 ## Games
-Together Tales · Fun on Run · Party Sharty · Draw Drama (live) · Childhood Classics: Raja Mantri Chor Sipahi and Name Place Animal Thing (live).
+Together Tales · Fun on Run · Party Sharty · Draw Drama (live) · Childhood Classics: Raja Mantri Chor Sipahi and Alphabet Panic! (Name Place Animal Thing with custom categories, live).
 Live games use Supabase Realtime broadcast. Only names and scores are saved, never drawings.
 
 ## Publish a change
