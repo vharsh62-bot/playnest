@@ -29,10 +29,10 @@ async def run():
             await pg.evaluate("go('dhome')");await pg.wait_for_timeout(300);await pg.screenshot(path=f'c2_dhome_{sch}.png');await pg.click('.opt.dteam');await pg.wait_for_timeout(300)
             print(' draw mode setup types:',await pg.evaluate("chSel().map(t=>chTyInfo(t).n)"),'| charades game kept separately:',await pg.evaluate("!!localStorage.getItem('pn_charades')"))
             await aud('dt-setup');await pg.screenshot(path=f'c2_dsetup_{sch}.png',full_page=True)
-            await pg.fill('#cht1','Kids');await pg.fill('#cht2','Parents');await pg.evaluate("chStart()");await pg.evaluate("chShow()");await pg.wait_for_timeout(200)
+            await pg.evaluate("V.chsurf='phone';render()");await pg.fill('#cht1','Kids');await pg.fill('#cht2','Parents');await pg.evaluate("chStart()");await pg.evaluate("chShow()");await pg.wait_for_timeout(200)
             print(' draw options:',await pg.evaluate("CH.opts.map(x=>chIt(x).ty.n+': '+chIt(x).t)"));await aud('dt-pick')
             await pg.click('.chmv');await pg.wait_for_timeout(300);await aud('dt-word');await pg.screenshot(path=f'c2_dword_{sch}.png')
-            await pg.click('text=Hide word & start drawing');await pg.wait_for_timeout(400)
+            await pg.click('text=Hide word & start drawing');await pg.wait_for_timeout(300);await pg.click('text=Turn off TV for this game');await pg.wait_for_timeout(400)
             bx=await (await pg.query_selector('#chcv')).bounding_box()
             await pg.mouse.move(bx['x']+40,bx['y']+40);await pg.mouse.down();
             for i in range(20):await pg.mouse.move(bx['x']+40+i*12,bx['y']+40+i*6)
