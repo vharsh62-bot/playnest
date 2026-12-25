@@ -680,7 +680,7 @@ const tv=e=>e&&typeof e=="object"?(e.x?0:e.p||0):(+e||0);
 const gtot=k=>{const m={},T=((SY.code||!sbOn())&&DB.g.tot&&DB.g.tot[k])||{};Object.keys(T).forEach(n=>{if(!(T[n]&&T[n].x))m[n]=tv(T[n])});if(DB.g[k])DB.g[k].pl.forEach(p=>m[p.n]=(m[p.n]||0)+p.s);return rk(Object.keys(m).map(n=>({n:n,pt:m[n]})).sort((a,b)=>b.pt-a.pt),x=>x.pt)};
 function bank(k){const s=DB.g[k];if(!s)return;DB.g.tot=DB.g.tot||{};const T=DB.g.tot[k]=DB.g.tot[k]||{},now=Date.now();s.pl.forEach(p=>{T[p.n]={p:tv(T[p.n])+p.s,t:now}})}
 const cbGame=(k,lab)=>{const s=DB.g[k];return chipBoard(lab,s?"· playing: round "+Math.min(s.i+1,s.q.length)+"/"+s.q.length:"· all games",gtot(k),s?`<button class="btn l" onclick="go('game',{k:'${k}'})">▶ Resume game</button>`:"")};
-S.land=()=>`<div class="hero lh"><span class=fl style="left:10px;top:14px">🎵</span><span class=fl style="right:12px;top:10px;animation-delay:.6s">⭐</span><span class=fl style="left:18px;top:78px;animation-delay:1.2s">🎬</span><span class=fl style="right:16px;top:80px;animation-delay:1.8s">🎈</span><h1>🐣 Playnest</h1><p>Easy games. Big bonds. Friends & family.</p><svg viewBox="0 0 300 138" aria-hidden="true"><circle cx="95" cy="75" r="52" fill="#FFFFFF"/><circle cx="78" cy="70" r="6" fill="#3b2a50"/><circle cx="112" cy="70" r="6" fill="#3b2a50"/><path d="M72 88 Q95 117 118 88" stroke="#3b2a50" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="205" cy="75" r="52" fill="#FFFFFF"/><circle cx="188" cy="70" r="6" fill="#3b2a50"/><circle cx="222" cy="70" r="6" fill="#3b2a50"/><path d="M182 88 Q205 117 228 88" stroke="#3b2a50" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="150" cy="95" r="36" fill="#FFB800" stroke="#FFFFFF" stroke-width="5"/><circle cx="138" cy="91" r="4" fill="#3b2a50"/><circle cx="162" cy="91" r="4" fill="#3b2a50"/><path d="M134 104 Q150 124 166 104" stroke="#3b2a50" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 38C150 24 128 22 128 10 128-1 143-3 150 7 157-3 172-1 172 10 172 22 150 24 150 38Z" fill="#FFFFFF" transform="translate(0,6)"/></svg></div>${gTile("tt",`<button class=tile style="--tc:#7B2FF7;--tg:linear-gradient(135deg,#B58CFF,#7B2FF7)" onclick="openTT()"><span class=ti>📖</span><span class=tx><b>Together Tales</b><span class=mu>Group trivia about each other: answer fun questions and score points</span></span></button>`,cbLife()+cbGroups()+`<b>📜 How to play</b>`+HOWL("tt"))}${gTile("fun",`<button class=tile style="--tc:#ea580c;--tg:linear-gradient(135deg,#ea580c,#9a3412)" onclick="go('gsel',{k:'fun',pl:[]})"><span class=ti>🚗</span><span class=tx><b>Fun on Run</b><span class=mu>Car games: guess songs, movies and actors</span></span></button>`,`<b>📜 How to play</b>`+HOWL("fun"))}${gTile("party",`<button class=tile style="--tc:#F107A3;--tg:linear-gradient(135deg,#FF8FB1,#F107A3)" onclick="go('gsel',{k:'party',pl:[]})"><span class=ti>🥳</span><span class=tx><b>Party Sharty</b><span class=mu>Conversation and fun party games</span></span></button>`,`<b>📜 How to play</b>`+HOWL("party"))}${gTile("doodle",`<button class=tile style="--tc:#0891b2;--tg:linear-gradient(135deg,#67e8f9,#0891b2)" onclick="go('dhome')"><span class=ti>🎨</span><span class=tx><b>Draw Drama</b><span class=mu>Bad drawings, big laughs! Draw and guess live</span></span></button>`,`<b>📜 How to play</b>`+HOWL("doodle"))}${gTile("chit",`<button class=tile style="--tc:#16a34a;--tg:linear-gradient(135deg,#86efac,#16a34a)" onclick="go('chome')"><span class=ti>🎴</span><span class=tx><b>Childhood Classics</b><span class=mu>Raja Mantri Chor Sipahi · Alphabet Panic!</span></span></button>`,`<h4>👑 Raja Mantri Chor Sipahi</h4>`+HOWL("rmcs")+`<h4>🔤 Alphabet Panic!</h4>`+HOWL("npat"))}${gTile("charades",`<button class=tile style="--tc:#dc2626;--tg:linear-gradient(135deg,#dc2626,#991b1b)" onclick="go('chr')"><span class=ti>🎬</span><span class=tx><b>Dumb Charades</b><span class=mu>Act out Bollywood movies: 2 teams, one phone</span></span></button>`,`<b>📜 How to play</b>`+HOWL("charades"))}<div style="text-align:center"><button class=back onclick="go(ADM?'adm':'alog')">🔒 Admin</button><div class=mu style="font-size:11px;opacity:.7;margin-top:2px">Playnest version ${APPV}</div></div>`;
+S.land=()=>`<div class="hero lh"><span class=fl style="left:10px;top:14px">🎵</span><span class=fl style="right:12px;top:10px;animation-delay:.6s">⭐</span><span class=fl style="left:18px;top:78px;animation-delay:1.2s">🎬</span><span class=fl style="right:16px;top:80px;animation-delay:1.8s">🎈</span><h1>🐣 Playnest</h1><p>Easy games. Big bonds. Friends & family.</p><svg viewBox="0 0 300 138" aria-hidden="true"><circle cx="95" cy="75" r="52" fill="#FFFFFF"/><circle cx="78" cy="70" r="6" fill="#3b2a50"/><circle cx="112" cy="70" r="6" fill="#3b2a50"/><path d="M72 88 Q95 117 118 88" stroke="#3b2a50" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="205" cy="75" r="52" fill="#FFFFFF"/><circle cx="188" cy="70" r="6" fill="#3b2a50"/><circle cx="222" cy="70" r="6" fill="#3b2a50"/><path d="M182 88 Q205 117 228 88" stroke="#3b2a50" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="150" cy="95" r="36" fill="#FFB800" stroke="#FFFFFF" stroke-width="5"/><circle cx="138" cy="91" r="4" fill="#3b2a50"/><circle cx="162" cy="91" r="4" fill="#3b2a50"/><path d="M134 104 Q150 124 166 104" stroke="#3b2a50" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 38C150 24 128 22 128 10 128-1 143-3 150 7 157-3 172-1 172 10 172 22 150 24 150 38Z" fill="#FFFFFF" transform="translate(0,6)"/></svg></div>${gTile("tt",`<button class=tile style="--tc:#7B2FF7;--tg:linear-gradient(135deg,#B58CFF,#7B2FF7)" onclick="openTT()"><span class=ti>📖</span><span class=tx><b>Together Tales</b><span class=mu>Group trivia about each other: answer fun questions and score points</span></span></button>`,cbLife()+cbGroups()+`<b>📜 How to play</b>`+HOWL("tt"))}${gTile("fun",`<button class=tile style="--tc:#ea580c;--tg:linear-gradient(135deg,#ea580c,#9a3412)" onclick="go('gsel',{k:'fun',pl:[]})"><span class=ti>🚗</span><span class=tx><b>Fun on Run</b><span class=mu>Car games: guess songs, movies and actors</span></span></button>`,`<b>📜 How to play</b>`+HOWL("fun"))}${gTile("party",`<button class=tile style="--tc:#F107A3;--tg:linear-gradient(135deg,#FF8FB1,#F107A3)" onclick="go('gsel',{k:'party',pl:[]})"><span class=ti>🥳</span><span class=tx><b>Party Sharty</b><span class=mu>Conversation and fun party games</span></span></button>`,`<b>📜 How to play</b>`+HOWL("party"))}${gTile("doodle",`<button class=tile style="--tc:#0891b2;--tg:linear-gradient(135deg,#67e8f9,#0891b2)" onclick="go('dhome')"><span class=ti>🎨</span><span class=tx><b>Draw Drama</b><span class=mu>Bad drawings, big laughs! Draw and guess live</span></span></button>`,`<b>📜 How to play</b>`+HOWL("doodle"))}${gTile("chit",`<button class=tile style="--tc:#16a34a;--tg:linear-gradient(135deg,#86efac,#16a34a)" onclick="go('chome')"><span class=ti>🎴</span><span class=tx><b>Childhood Classics</b><span class=mu>Raja Mantri Chor Sipahi · Alphabet Panic!</span></span></button>`,`<h4>👑 Raja Mantri Chor Sipahi</h4>`+HOWL("rmcs")+`<h4>🔤 Alphabet Panic!</h4>`+HOWL("npat"))}${gTile("charades",`<button class=tile style="--tc:#dc2626;--tg:linear-gradient(135deg,#dc2626,#991b1b)" onclick="go('chr',{chmode:'act'})"><span class=ti>🎬</span><span class=tx><b>Dumb Charades</b><span class=mu>Act out Bollywood movies: 2 teams, one phone</span></span></button>`,`<b>📜 How to play</b>`+HOWL("charades"))}<div style="text-align:center"><button class=back onclick="go(ADM?'adm':'alog')">🔒 Admin</button><div class=mu style="font-size:11px;opacity:.7;margin-top:2px">Playnest version ${APPV}</div></div>`;
 async function goOnline(){V.md="on";V.ust="busy";render();const k=V.k;let ok=0;
   if(sbOn()){CATok=0;await catLoad();ok=CATok;if(ok&&SY.code){await syncNow();if(SY.off)ok=0}}
   if(V.s=="gsel"&&V.k==k){V.ust=ok?"ok":"fail";render()}}
@@ -789,7 +789,7 @@ return h+menu(m,1)};
 const menu=(m,c)=>`${c?`<button class="btn love" onclick="go('love',{tab:'do'})">💖 Love Boost · earn extra points</button>`:""}<button class=btn onclick="go('all',{sel:DB.me})">🏆 Group leaderboard</button>${m.org?`<button class="btn l" onclick="go('gman')">⚙️ Manage group</button>`:""}${SY.code?`<div style="margin-top:14px"><button class="btn l" onclick="cfm('leave',()=>leaveGroup())">${V.cf=="leave"?"Confirm: leave this group":"🚪 Leave group"}</button></div>`:""}`;
 function exCode(t){t=String(t||"").toUpperCase();const m=t.match(/JOIN=([A-Z0-9]{8})/)||t.match(/(?:^|\s)([A-Z0-9]{8})\s*$/)||t.match(/CODE[^A-Z0-9]*([A-Z0-9]{8})(?![A-Z0-9])/)||t.match(/(?:^|[^A-Z0-9])([A-HJ-NP-Z2-9]{8})(?![A-Z0-9])/);return m?m[1]:t.replace(/[^A-Z0-9]/g,"").slice(0,8)}
 function jcIn(el){const v=el.value;if(v.length>8||/[^A-Za-z0-9]/.test(v)){const c=exCode(v);if(c.length==8){el.value=c;toast("Group code found: "+c)}}V.jc=el.value}
-const APPV="5.8";
+const APPV="5.9";
 async function verChk(){try{if(!/^https?:$/.test(location.protocol)||/claude|localhost/.test(location.hostname))return;const t=await(await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text(),m=t.match(/const APPV="([^"]+)"/);
   if(m&&m[1]!=APPV&&!sessionStorage.getItem("pn_rl_"+m[1])){sessionStorage.setItem("pn_rl_"+m[1],"1");try{const r=await navigator.serviceWorker.getRegistration();r&&await r.update()}catch(e){}location.reload()}}catch(e){}}
 setTimeout(verChk,1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)verChk()});
@@ -1040,7 +1040,7 @@ function rtOpen(code,onMsg){
     ch.subscribe(st=>{if(st==="SUBSCRIBED"&&!done){done=1;clearTimeout(to);res({send:(e,p)=>ch.send({type:"broadcast",event:"m",payload:{e:e,p:p}}),close:()=>{try{sb.removeChannel(ch)}catch(e){}}})}
       else if((st==="CHANNEL_ERROR"||st==="TIMED_OUT")&&!done){done=1;clearTimeout(to);rej(new Error(st))}})}))}
 /* ---- screens ---- */
-S.dhome=()=>{const P=dProf()||{},R=dRooms();return`<button class="back hb" onclick="go('land')">🏡 Home</button><h1>🎨 Draw Drama</h1><p class=mu><b>Bad drawings, big laughs!</b> One person scribbles, everyone else shouts guesses, all live on your phones. Create a room and share the link.</p>${DRULES()}
+S.dhome=()=>{const P=dProf()||{},R=dRooms();return`<button class="back hb" onclick="go('land')">🏡 Home</button><h1>🎨 Draw Drama</h1><p class=mu><b>Bad drawings, big laughs!</b> One person scribbles, everyone else shouts guesses, all live on your phones. Create a room and share the link.</p><button class="opt dteam" onclick="go('chr',{chmode:'draw'})"><span style="font-size:30px">👥</span><span style="flex:1"><b>Play in 2 teams on one phone</b><br><span style="font-size:13px;font-weight:600;opacity:.85">No internet needed · pick, draw, your team guesses</span></span><span class=dtgo>▶</span></button>${DRULES()}
   <div class=card><div class=cue>Create a room, then share the link</div><input id=drn placeholder="Room name, e.g. Friday Night Fun" maxlength=40 value="${E(V.drn||"")}" oninput="V.drn=this.value"><input id=dnm placeholder="Your name" maxlength=24 value="${E(V.dnm!=null?V.dnm:(P.n||(ME&&ME.n)||""))}" oninput="V.dnm=this.value"><div class=mu style="margin:4px 0">Your avatar</div>${davPick(V.dav||P.av||"🐯")}<button class=btn onclick="dCreate()">➕ Create room</button><p class=mu style="font-size:12px;margin:0">These rooms are only for Draw Drama. They're separate from Together Tales groups.</p></div>
   ${R.length?`<h2>Your rooms</h2>${R.map(x=>`<button class="btn l" style="text-align:left;display:flex;gap:10px;align-items:center" onclick="openDraw('${x.c}')"><span style="font-size:22px">🎨</span><span style="flex:1"><b>${E(x.n)}</b><br><small style="font-weight:600">${x.h?"👑 You created it":"Joined"} · code ${x.c}</small></span>›</button>`).join("")}`:""}
   <div class=card><b>Got a code?</b><div style="display:flex;gap:8px"><input id=drc placeholder="Room code" autocapitalize=characters style="flex:1;margin:0"><button class="btn l" style="width:auto;margin:0;padding:0 18px" onclick="openDraw(exCode($('drc').value))">Open</button></div></div>`};
@@ -1056,7 +1056,8 @@ fun:["Pick a game, Bollywood or Hollywood, a category and a level.","One person 
 party:["Pick a game and read each card out loud.","Everyone takes a turn to answer or act it out. 🥳","Reveal shows ideas. Tap <b>+</b> for the best answer.","Works offline too."],
 doodle:["Share the room link. Everyone joins with a name and avatar.","Take turns: pick a word, then draw it in 60s. 🎨","Right guess <b>+10</b>. If everyone gets it, the artist gets <b>+10</b>.","Hint after 30s. First to 100 wins. Drawings are never saved.","✨ Spell check on? Small typos still count."],
 rmcs:["Exactly 4 players, each gets a secret chit. 🤫","👑 Raja shows up, and 🧠 Mantri must find the 🦹 Chor.","Raja 1000 · Mantri 800 · Sipahi 500 · Chor 0.","Wrong guess? The Chor takes the Mantri's 800."],
-charades:["Make 2 teams. Each turn one actor takes the phone.","Pick 1 of 3 movies in 30s. Hints show year, hit or flop and cast.","Act it out without talking! Your team guesses before time runs out. 🎭","Guessed = 1 point. A beep warns you 15s before the end."],
+dteam:["Make 2 teams. Each turn one drawer takes the phone.","Pick 1 of 3 in 30s: movies, objects, professions, muhavare and more.","Hide the word and draw! Your team guesses before time runs out. 🎨","Guessed = 1 point. A beep warns you 15s before the end."],
+charades:["Make 2 teams. Each turn one actor takes the phone.","Pick 1 of 3 in 30s: movies, muhavare, stars or songs, with hints.","Act it out without talking! Your team guesses before time runs out. 🎭","Guessed = 1 point. A beep warns you 15s before the end."],
 npat:["Anyone taps to flip a letter chit. 🔤","30s to fill every category with it: Name, Place, Animal, Thing or your own.","Unique answer <b>10</b>, same as someone else <b>5</b>.","Fastest to submit gets the 🥇.","✨ Spell check on? Small spelling slips count as the same answer."]};
 const HOWL=k=>`<ul class=howl>${HOW[k].map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const HOWTO=(k,op)=>`<details class="card howto" ${op?"open":""}><summary>📜 How to play</summary>${HOWL(k)}</details>`;
@@ -1672,13 +1673,179 @@ const MOV=[
 ];
 const VERD={B:["Blockbuster","#15803d"],S:["Super Hit","#16a34a"],H:["Hit","#0e7490"],A:["Average","#b45309"],F:["Flop","#b91c1c"]};
 
-/* ===================== 🎬 Dumb Charades: Bollywood (one phone, 2 teams) ===================== */
-const CHK="pn_charades",CHPICK=30000;
-let CH=null,CHT=null,CHAC=null,CHWL=null;
-try{CH=JSON.parse(localStorage.getItem(CHK))}catch(e){CH=null}
-const chSave=()=>{try{CH?localStorage.setItem(CHK,JSON.stringify(CH)):localStorage.removeItem(CHK)}catch(e){}};
-const chRecent=()=>{try{return JSON.parse(localStorage.getItem("pn_chr_recent"))||[]}catch(e){return[]}};
-const CHERA={all:["All movies",()=>true],old:["Classics (before 1990)",m=>m[1]<1990],n90:["1990s",m=>m[1]>=1990&&m[1]<2000],n00:["2000s",m=>m[1]>=2000&&m[1]<2010],new:["2010 onwards",m=>m[1]>=2010]};
+/* Dumb Charades extra types */
+/* Hindi muhavare: [roman, devanagari, meaning] */
+const MUH=[
+["Naach na jaane aangan tedha","नाच न जाने आँगन टेढ़ा","Blaming others for your own lack of skill"],
+["Oont ke munh mein jeera","ऊँट के मुँह में जीरा","Far too little for the need"],
+["Ab pachhtaye hot kya jab chidiya chug gayi khet","अब पछताए होत क्या जब चिड़िया चुग गई खेत","No use regretting after the damage is done"],
+["Bandar kya jaane adrak ka swaad","बंदर क्या जाने अदरक का स्वाद","A fool can't value something precious"],
+["Door ke dhol suhaane","दूर के ढोल सुहाने","Things look better from far away"],
+["Jal mein reh kar magar se bair","जल में रहकर मगर से बैर","Fighting with the powerful person you depend on"],
+["Kabhi naav gaadi par, kabhi gaadi naav par","कभी नाव गाड़ी पर, कभी गाड़ी नाव पर","Everyone needs help at some time"],
+["Ulta chor kotwal ko daante","उल्टा चोर कोतवाल को डाँटे","The guilty one scolds the innocent"],
+["Aasmaan se gira, khajoor mein atka","आसमान से गिरा, खजूर में अटका","Out of one trouble, into another"],
+["Ghar ki murgi daal barabar","घर की मुर्गी दाल बराबर","What we have at home is never valued"],
+["Hathi ke daant khaane ke aur, dikhane ke aur","हाथी के दाँत खाने के और, दिखाने के और","Saying one thing, doing another"],
+["Jiski laathi uski bhains","जिसकी लाठी उसकी भैंस","Might is right"],
+["Andhon mein kaana raja","अंधों में काना राजा","A little skill looks great among the unskilled"],
+["Kahan Raja Bhoj, kahan Gangu Teli","कहाँ राजा भोज, कहाँ गंगू तेली","Comparing two very unequal people"],
+["Thotha chana baaje ghana","थोथा चना बाजे घना","Empty vessels make the most noise"],
+["Ek anaar sau beemar","एक अनार सौ बीमार","One thing, too many people wanting it"],
+["Doodh ka jala chhaachh bhi phoonk phoonk kar peeta hai","दूध का जला छाछ भी फूँक-फूँककर पीता है","Once bitten, twice shy"],
+["Aa bail mujhe maar","आ बैल मुझे मार","Inviting trouble yourself"],
+["Haath kangan ko aarsi kya","हाथ कंगन को आरसी क्या","The obvious needs no proof"],
+["Naam bade aur darshan chhote","नाम बड़े और दर्शन छोटे","Big name, little substance"],
+["Saanp bhi mar jaaye aur laathi bhi na toote","साँप भी मर जाए और लाठी भी न टूटे","Solving a problem with no loss"],
+["Ek teer se do shikaar","एक तीर से दो शिकार","Killing two birds with one stone"],
+["Khisiyani billi khamba noche","खिसियानी बिल्ली खंभा नोचे","Taking out embarrassment on something else"],
+["Chor ki daadhi mein tinka","चोर की दाढ़ी में तिनका","A guilty person gives himself away"],
+["Muh mein Ram, bagal mein chhuri","मुँह में राम, बगल में छुरी","Sweet words, evil intentions"],
+["Aankh ka taara","आँख का तारा","Someone very dear"],
+["Naak mein dum karna","नाक में दम करना","To harass someone a lot"],
+["Ungli par nachana","उँगली पर नचाना","To control someone completely"],
+["Pet mein chuhe daudna","पेट में चूहे दौड़ना","To be very hungry"],
+["Hawa mein mahal banana","हवा में महल बनाना","Daydreaming, building castles in the air"],
+["Ghode bech kar sona","घोड़े बेचकर सोना","To sleep deeply without worry"],
+["Ulti ganga bahana","उल्टी गंगा बहाना","Doing things the opposite way"],
+["Daal mein kuch kaala hai","दाल में कुछ काला है","Something is fishy"],
+["Apne munh miyan mitthu","अपने मुँह मियाँ मिट्ठू","Praising yourself"],
+["Ek aur ek gyarah","एक और एक ग्यारह","Unity is strength"],
+["Nau do gyarah hona","नौ दो ग्यारह होना","To run away quickly"],
+["Lohe ke chane chabana","लोहे के चने चबाना","Doing something very difficult"],
+["Til ka taad banana","तिल का ताड़ बनाना","Making a mountain out of a molehill"],
+["Gadhe ko baap banana","गधे को बाप बनाना","Flattering a fool to get work done"],
+["Bhains ke aage been bajana","भैंस के आगे बीन बजाना","Wasting advice on someone who won't understand"],
+["Aankhon mein dhool jhonkna","आँखों में धूल झोंकना","To deceive someone"],
+["Paani paani hona","पानी-पानी होना","To be very embarrassed"],
+["Haathon ke tote udna","हाथों के तोते उड़ना","To be shocked and panic"],
+["Kaan bharna","कान भरना","Poisoning someone's mind against another"],
+["Seena taan kar chalna","सीना तानकर चलना","Walking with pride"],
+["Gangaa nahaana","गंगा नहाना","Finishing a big responsibility"],
+["Eid ka chaand hona","ईद का चाँद होना","Seen very rarely"],
+["Aag mein ghee daalna","आग में घी डालना","Making a fight worse"],
+["Ghaav par namak chhidakna","घाव पर नमक छिड़कना","Making someone's pain worse"],
+["Sau sunaar ki, ek lohaar ki","सौ सुनार की, एक लोहार की","One strong blow beats many small ones"],
+["Jaisi karni waisi bharni","जैसी करनी वैसी भरनी","As you sow, so shall you reap"],
+["Kaala akshar bhains barabar","काला अक्षर भैंस बराबर","Completely illiterate"],
+["Bagule bhagat","बगुला भगत","A hypocrite who looks innocent"],
+["Kooan mein bhaang padna","कुएँ में भाँग पड़ना","Everyone has gone mad"],
+["Mungerilal ke haseen sapne","मुंगेरीलाल के हसीन सपने","Impossible daydreams"],
+["Billi ke bhaagon chheenka toota","बिल्ली के भागों छींका टूटा","Getting lucky without any effort"],
+["Angoor khatte hain","अंगूर खट्टे हैं","Sour grapes: calling something bad because you can't have it"],
+["Pagdi uchhalna","पगड़ी उछालना","Insulting someone publicly"],
+["Haath peele karna","हाथ पीले करना","To get a daughter married"],
+["Aasteen ka saanp","आस्तीन का साँप","A traitor close to you"],
+["Akal par patthar padna","अक्ल पर पत्थर पड़ना","To lose your good sense"],
+["Chikna ghada","चिकना घड़ा","Someone nothing affects"],
+["Dhobi ka kutta, na ghar ka na ghaat ka","धोबी का कुत्ता, न घर का न घाट का","Belonging nowhere"],
+["Jaan hai to jahaan hai","जान है तो जहान है","Health and life come first"],
+["Bhagwan ke ghar der hai, andher nahin","भगवान के घर देर है, अंधेर नहीं","Justice comes late, but it comes"],
+["Boond boond se ghada bharta hai","बूँद-बूँद से घड़ा भरता है","Small savings add up"],
+["Kar bhala ho bhala","कर भला हो भला","Do good, and good comes back"],
+["Neem hakeem khatra-e-jaan","नीम हकीम खतरा-ए-जान","Half knowledge is dangerous"],
+["Der aaye durust aaye","देर आए दुरुस्त आए","Better late than never"]
+];
+/* Actors & actresses: [name, "Actor"/"Actress", Hindi film debut year, famous films] */
+const ACT=[
+["Amitabh Bachchan","Actor",1969,"Sholay, Deewaar, Don"],["Shah Rukh Khan","Actor",1992,"DDLJ, Kuch Kuch Hota Hai, Jawan"],["Salman Khan","Actor",1988,"Maine Pyar Kiya, Bajrangi Bhaijaan, Dabangg"],
+["Aamir Khan","Actor",1988,"Lagaan, 3 Idiots, Dangal"],["Akshay Kumar","Actor",1991,"Hera Pheri, Khiladi, Welcome"],["Ajay Devgn","Actor",1991,"Singham, Drishyam, Golmaal"],
+["Hrithik Roshan","Actor",2000,"Kaho Naa Pyaar Hai, Krrish, War"],["Ranbir Kapoor","Actor",2007,"Barfi, Sanju, Animal"],["Ranveer Singh","Actor",2010,"Padmaavat, Gully Boy, Dhurandhar"],
+["Dilip Kumar","Actor",1944,"Mughal-e-Azam, Devdas, Naya Daur"],["Raj Kapoor","Actor",1935,"Awaara, Shree 420, Mera Naam Joker"],["Dev Anand","Actor",1946,"Guide, Jewel Thief, Hare Rama Hare Krishna"],
+["Rajesh Khanna","Actor",1966,"Anand, Aradhana, Kati Patang"],["Dharmendra","Actor",1960,"Sholay, Chupke Chupke, Yaadon Ki Baaraat"],["Shashi Kapoor","Actor",1961,"Deewaar, Kabhi Kabhie, Namak Halaal"],
+["Rishi Kapoor","Actor",1970,"Bobby, Karz, Kapoor & Sons"],["Mithun Chakraborty","Actor",1976,"Disco Dancer, Agneepath, The Kashmir Files"],["Anil Kapoor","Actor",1979,"Mr. India, Tezaab, Welcome"],
+["Jackie Shroff","Actor",1982,"Hero, Rangeela, Devdas"],["Sanjay Dutt","Actor",1981,"Munna Bhai MBBS, Khalnayak, Vaastav"],["Sunny Deol","Actor",1983,"Gadar, Border, Ghayal"],
+["Govinda","Actor",1986,"Hero No. 1, Raja Babu, Partner"],["Nana Patekar","Actor",1978,"Krantiveer, Welcome, Parinda"],["Naseeruddin Shah","Actor",1975,"Sparsh, A Wednesday, Masoom"],
+["Om Puri","Actor",1976,"Ardh Satya, Jaane Bhi Do Yaaro, Malamaal Weekly"],["Paresh Rawal","Actor",1984,"Hera Pheri, OMG, Sanju"],["Amrish Puri","Actor",1971,"Mr. India, DDLJ, Karan Arjun"],
+["Saif Ali Khan","Actor",1993,"Dil Chahta Hai, Omkara, Tanhaji"],["Sunil Shetty","Actor",1992,"Mohra, Hera Pheri, Border"],["Abhishek Bachchan","Actor",2000,"Dhoom, Guru, Bunty Aur Babli"],
+["Shahid Kapoor","Actor",2003,"Jab We Met, Kabir Singh, Haider"],["John Abraham","Actor",2003,"Dhoom, Pathaan, Madras Cafe"],["Emraan Hashmi","Actor",2003,"Murder, Jannat, Tiger 3"],
+["Varun Dhawan","Actor",2012,"Badlapur, Judwaa 2, October"],["Tiger Shroff","Actor",2014,"Baaghi, War, Heropanti"],["Kartik Aaryan","Actor",2011,"Pyaar Ka Punchnama, Bhool Bhulaiyaa 2, Chandu Champion"],
+["Ayushmann Khurrana","Actor",2012,"Vicky Donor, Andhadhun, Dream Girl"],["Rajkummar Rao","Actor",2010,"Stree, Newton, Shahid"],["Vicky Kaushal","Actor",2015,"Uri, Sanju, Chhaava"],
+["Sidharth Malhotra","Actor",2012,"Shershaah, Student of the Year, Kapoor & Sons"],["Pankaj Tripathi","Actor",2004,"Mirzapur, Stree, OMG 2"],["Nawazuddin Siddiqui","Actor",1999,"Gangs of Wasseypur, Bajrangi Bhaijaan, Sacred Games"],
+["Irrfan Khan","Actor",1988,"Piku, The Lunchbox, Hindi Medium"],["Manoj Bajpayee","Actor",1994,"Satya, The Family Man, Gangs of Wasseypur"],["Sushant Singh Rajput","Actor",2013,"M.S. Dhoni, Chhichhore, Kai Po Che"],
+["Bobby Deol","Actor",1995,"Soldier, Barsaat, Animal"],["Arshad Warsi","Actor",1996,"Munna Bhai MBBS, Golmaal, Jolly LLB"],["Kader Khan","Actor",1973,"Coolie No. 1, Hero No. 1, Raja Babu"],
+["Johnny Lever","Actor",1982,"Baazigar, Golmaal 3, Raja Hindustani"],["Shatrughan Sinha","Actor",1969,"Kalicharan, Kaala Patthar, Dostana"],["Vinod Khanna","Actor",1968,"Amar Akbar Anthony, Qurbani, Mere Apne"],
+["Madhubala","Actress",1942,"Mughal-e-Azam, Chalti Ka Naam Gaadi, Howrah Bridge"],["Nargis","Actress",1935,"Mother India, Awaara, Shree 420"],["Meena Kumari","Actress",1939,"Pakeezah, Sahib Bibi Aur Ghulam, Baiju Bawra"],
+["Waheeda Rehman","Actress",1956,"Guide, Pyaasa, Kaagaz Ke Phool"],["Sharmila Tagore","Actress",1964,"Aradhana, Amar Prem, Kashmir Ki Kali"],["Hema Malini","Actress",1968,"Sholay, Seeta Aur Geeta, Baghban"],
+["Rekha","Actress",1970,"Umrao Jaan, Silsila, Khoobsurat"],["Zeenat Aman","Actress",1971,"Don, Qurbani, Satyam Shivam Sundaram"],["Jaya Bachchan","Actress",1971,"Guddi, Abhimaan, Kabhi Khushi Kabhie Gham"],
+["Sridevi","Actress",1979,"Mr. India, Chandni, English Vinglish"],["Madhuri Dixit","Actress",1984,"Tezaab, Hum Aapke Hain Koun, Devdas"],["Juhi Chawla","Actress",1986,"Qayamat Se Qayamat Tak, Darr, Yes Boss"],
+["Kajol","Actress",1992,"DDLJ, Kuch Kuch Hota Hai, Baazigar"],["Karisma Kapoor","Actress",1991,"Raja Hindustani, Dil To Pagal Hai, Biwi No.1"],["Raveena Tandon","Actress",1991,"Mohra, Andaz Apna Apna, KGF 2"],
+["Aishwarya Rai","Actress",1997,"Hum Dil De Chuke Sanam, Devdas, Jodhaa Akbar"],["Rani Mukerji","Actress",1996,"Kuch Kuch Hota Hai, Black, Mardaani"],["Preity Zinta","Actress",1998,"Kal Ho Naa Ho, Veer-Zaara, Koi Mil Gaya"],
+["Kareena Kapoor","Actress",2000,"Jab We Met, 3 Idiots, Kabhi Khushi Kabhie Gham"],["Priyanka Chopra","Actress",2003,"Barfi, Mary Kom, Bajirao Mastani"],["Katrina Kaif","Actress",2003,"Ek Tha Tiger, Namastey London, Zindagi Na Milegi Dobara"],
+["Vidya Balan","Actress",2005,"Kahaani, The Dirty Picture, Bhool Bhulaiyaa"],["Deepika Padukone","Actress",2007,"Om Shanti Om, Padmaavat, Pathaan"],["Anushka Sharma","Actress",2008,"Rab Ne Bana Di Jodi, PK, Sultan"],
+["Kangana Ranaut","Actress",2006,"Queen, Tanu Weds Manu, Manikarnika"],["Alia Bhatt","Actress",2012,"Raazi, Gangubai Kathiawadi, Gully Boy"],["Shraddha Kapoor","Actress",2010,"Aashiqui 2, Stree, Ek Villain"],
+["Taapsee Pannu","Actress",2013,"Pink, Thappad, Badla"],["Kriti Sanon","Actress",2014,"Bareilly Ki Barfi, Mimi, Crew"],["Kiara Advani","Actress",2014,"Kabir Singh, Shershaah, Good Newwz"],
+["Sara Ali Khan","Actress",2018,"Kedarnath, Simmba, Atrangi Re"],["Tabu","Actress",1985,"Andhadhun, Drishyam, Maqbool"],["Shilpa Shetty","Actress",1993,"Baazigar, Dhadkan, Life in a... Metro"],
+["Sonam Kapoor","Actress",2007,"Neerja, Raanjhanaa, Delhi-6"],["Bipasha Basu","Actress",2001,"Raaz, Jism, No Entry"],["Parineeti Chopra","Actress",2011,"Ishaqzaade, Hasee Toh Phasee, Golmaal Again"],
+["Bhumi Pednekar","Actress",2015,"Dum Laga Ke Haisha, Toilet, Badhaai Do"],["Triptii Dimri","Actress",2017,"Animal, Bulbbul, Laila Majnu"],["Rashmika Mandanna","Actress",2022,"Animal, Chhaava, Goodbye"]
+];
+/* Famous Bollywood songs: [song, film, year, singers] */
+const SNG=[
+["Pyar Kiya To Darna Kya","Mughal-e-Azam",1960,"Lata Mangeshkar"],["Mera Joota Hai Japani","Shree 420",1955,"Mukesh"],["Awaara Hoon","Awaara",1951,"Mukesh"],
+["Ek Ladki Bheegi Bhaagi Si","Chalti Ka Naam Gaadi",1958,"Kishore Kumar"],["Yahoo! Chahe Koi Mujhe Junglee Kahe","Junglee",1961,"Mohammed Rafi"],["Aaj Phir Jeene Ki Tamanna Hai","Guide",1965,"Lata Mangeshkar"],
+["Gaata Rahe Mera Dil","Guide",1965,"Kishore Kumar, Lata Mangeshkar"],["Mere Sapno Ki Rani","Aradhana",1969,"Kishore Kumar"],["Ek Chatur Naar","Padosan",1968,"Kishore Kumar, Manna Dey"],
+["Zindagi Kaisi Hai Paheli","Anand",1971,"Manna Dey"],["Chalte Chalte","Pakeezah",1972,"Lata Mangeshkar"],["Hum Tum Ek Kamre Mein Band Ho","Bobby",1973,"Lata Mangeshkar, Shailendra Singh"],
+["Yeh Dosti","Sholay",1975,"Kishore Kumar, Manna Dey"],["Mehbooba Mehbooba","Sholay",1975,"R. D. Burman"],["Kabhi Kabhi Mere Dil Mein","Kabhi Kabhie",1976,"Mukesh, Lata Mangeshkar"],
+["My Name Is Anthony Gonsalves","Amar Akbar Anthony",1977,"Kishore Kumar, Amitabh Bachchan"],["Khaike Paan Banaraswala","Don",1978,"Kishore Kumar"],["Rote Hue Aate Hain Sab","Muqaddar Ka Sikandar",1978,"Kishore Kumar"],
+["Om Shanti Om","Karz",1980,"Kishore Kumar"],["Rang Barse","Silsila",1981,"Amitabh Bachchan"],["I Am a Disco Dancer","Disco Dancer",1982,"Vijay Benedict"],
+["Pag Ghungroo Baandh","Namak Halaal",1982,"Kishore Kumar"],["Hawa Hawai","Mr. India",1987,"Kavita Krishnamurthy"],["Papa Kehte Hain","Qayamat Se Qayamat Tak",1988,"Udit Narayan"],
+["Ek Do Teen","Tezaab",1988,"Alka Yagnik"],["Dil Deewana","Maine Pyar Kiya",1989,"Lata Mangeshkar, S. P. Balasubrahmanyam"],["Mere Haathon Mein Nau Nau Chooriyan","Chandni",1989,"Lata Mangeshkar"],
+["My Name Is Lakhan","Ram Lakhan",1989,"Mohammed Aziz"],["Tirchhi Topiwale","Tridev",1989,"Amit Kumar, Sapna Mukherjee"],["Mujhe Neend Na Aaye","Dil",1990,"Udit Narayan, Anuradha Paudwal"],
+["Dheere Dheere Se","Aashiqui",1990,"Kumar Sanu, Anuradha Paudwal"],["Dhak Dhak Karne Laga","Beta",1992,"Anuradha Paudwal, Udit Narayan"],["Choli Ke Peeche Kya Hai","Khalnayak",1993,"Alka Yagnik, Ila Arun"],
+["Ye Kaali Kaali Aankhen","Baazigar",1993,"Kumar Sanu"],["Jaadu Teri Nazar","Darr",1993,"Udit Narayan"],["Didi Tera Devar Deewana","Hum Aapke Hain Koun..!",1994,"Lata Mangeshkar, S. P. Balasubrahmanyam"],
+["Tu Cheez Badi Hai Mast Mast","Mohra",1994,"Udit Narayan, Kavita Krishnamurthy"],["Tujhe Dekha To","Dilwale Dulhania Le Jayenge",1995,"Kumar Sanu, Lata Mangeshkar"],["Mehndi Laga Ke Rakhna","Dilwale Dulhania Le Jayenge",1995,"Lata Mangeshkar, Udit Narayan"],
+["Rangeela Re","Rangeela",1995,"Asha Bhosle"],["Tanha Tanha","Rangeela",1995,"Asha Bhosle"],["Pardesi Pardesi","Raja Hindustani",1996,"Udit Narayan, Alka Yagnik"],
+["Sandese Aate Hai","Border",1997,"Sonu Nigam, Roop Kumar Rathod"],["Dil To Pagal Hai","Dil To Pagal Hai",1997,"Lata Mangeshkar, Udit Narayan"],["Chhaiyya Chhaiyya","Dil Se..",1998,"Sukhwinder Singh, Sapna Awasthi"],
+["Kuch Kuch Hota Hai","Kuch Kuch Hota Hai",1998,"Udit Narayan, Alka Yagnik"],["Koi Mil Gaya","Kuch Kuch Hota Hai",1998,"Udit Narayan, Alka Yagnik, Kavita Krishnamurthy"],["Makhna","Bade Miyan Chote Miyan",1998,"Sudesh Bhosle"],
+["Chand Chhupa Badal Mein","Hum Dil De Chuke Sanam",1999,"Udit Narayan, Alka Yagnik"],["Nimbooda","Hum Dil De Chuke Sanam",1999,"Kavita Krishnamurthy"],["Taal Se Taal Mila","Taal",1999,"Alka Yagnik, Udit Narayan"],
+["Ek Pal Ka Jeena","Kaho Naa... Pyaar Hai",2000,"Lucky Ali"],["Humko Humise Chura Lo","Mohabbatein",2000,"Lata Mangeshkar, Udit Narayan"],["Mitwa","Lagaan",2001,"Sukhwinder Singh, Udit Narayan"],
+["Radha Kaise Na Jale","Lagaan",2001,"Asha Bhosle, Udit Narayan"],["Bole Chudiyan","Kabhi Khushi Kabhie Gham",2001,"Kavita Krishnamurthy, Udit Narayan, Alka Yagnik"],["Shava Shava","Kabhi Khushi Kabhie Gham",2001,"Sudesh Bhosle, Sunidhi Chauhan"],
+["Dil Chahta Hai","Dil Chahta Hai",2001,"Shankar Mahadevan"],["Udja Kale Kawan","Gadar: Ek Prem Katha",2001,"Udit Narayan"],["Dola Re Dola","Devdas",2002,"Kavita Krishnamurthy, Shreya Ghoshal"],
+["Kal Ho Naa Ho","Kal Ho Naa Ho",2003,"Sonu Nigam"],["It's the Time to Disco","Kal Ho Naa Ho",2003,"Shaan, Vasundhara Das"],["Main Hoon Na","Main Hoon Na",2004,"Sonu Nigam, Shreya Ghoshal"],
+["Dhoom Machale","Dhoom",2004,"Sunidhi Chauhan"],["Kajra Re","Bunty Aur Babli",2005,"Alisha Chinai, Shankar Mahadevan, Javed Ali"],["Beedi","Omkara",2006,"Sukhwinder Singh, Sunidhi Chauhan"],
+["Masti Ki Paathshala","Rang De Basanti",2006,"Naresh Iyer, Blaaze"],["Rang De Basanti","Rang De Basanti",2006,"Daler Mehndi"],["Main Agar Kahoon","Om Shanti Om",2007,"Sonu Nigam, Shreya Ghoshal"],
+["Dard-e-Disco","Om Shanti Om",2007,"Sukhwinder Singh"],["Chak De India","Chak De! India",2007,"Sukhwinder Singh"],["Maa","Taare Zameen Par",2007,"Shankar Mahadevan"],
+["Mauja Hi Mauja","Jab We Met",2007,"Mika Singh"],["Tum Se Hi","Jab We Met",2007,"Mohit Chauhan"],["Singh Is Kinng","Singh Is Kinng",2008,"Snoop Dogg, RDB"],
+["Guzarish","Ghajini",2008,"Javed Ali, Sonu Nigam"],["Haule Haule","Rab Ne Bana Di Jodi",2008,"Sukhwinder Singh"],["Pappu Can't Dance","Jaane Tu... Ya Jaane Na",2008,"Benny Dayal, Anupama Deshpande"],
+["All Izz Well","3 Idiots",2009,"Sonu Nigam, Shaan, Swanand Kirkire"],["Give Me Some Sunshine","3 Idiots",2009,"Suraj Jagan, Sharman Joshi"],["Chor Bazaari","Love Aaj Kal",2009,"Neeraj Shridhar, Sunidhi Chauhan"],
+["Munni Badnaam Hui","Dabangg",2010,"Mamta Sharma, Aishwarya Nigam"],["Sheila Ki Jawani","Tees Maar Khan",2010,"Sunidhi Chauhan, Vishal Dadlani"],["Ainvayi Ainvayi","Band Baaja Baaraat",2010,"Salim Merchant, Sunidhi Chauhan"],
+["Chammak Challo","Ra.One",2011,"Akon, Hamsika Iyer"],["Senorita","Zindagi Na Milegi Dobara",2011,"Farhan Akhtar, Hrithik Roshan, Abhay Deol"],["Nadaan Parinde","Rockstar",2011,"A. R. Rahman, Mohit Chauhan"],
+["Teri Meri","Bodyguard",2011,"Rahat Fateh Ali Khan, Shreya Ghoshal"],["Mashallah","Ek Tha Tiger",2012,"Wajid, Shreya Ghoshal"],["Chikni Chameli","Agneepath",2012,"Shreya Ghoshal"],
+["Fevicol Se","Dabangg 2",2012,"Mamta Sharma, Wajid"],["Ala Barfi","Barfi!",2012,"Mohit Chauhan"],["Tum Hi Ho","Aashiqui 2",2013,"Arijit Singh"],
+["Badtameez Dil","Yeh Jawaani Hai Deewani",2013,"Benny Dayal, Shefali Alvares"],["Balam Pichkari","Yeh Jawaani Hai Deewani",2013,"Vishal Dadlani, Shalmali Kholgade"],["Lungi Dance","Chennai Express",2013,"Yo Yo Honey Singh"],
+["Nagada Sang Dhol","Goliyon Ki Raasleela Ram-Leela",2013,"Shreya Ghoshal, Osman Mir"],["London Thumakda","Queen",2014,"Labh Janjua, Sonu Kakkar, Neha Kakkar"],["Jumme Ki Raat","Kick",2014,"Mika Singh, Palak Muchhal"],
+["Love Me Thoda Aur","Yaariyan",2014,"Arijit Singh, Monali Thakur"],["Bhar Do Jholi Meri","Bajrangi Bhaijaan",2015,"Adnan Sami"],["Malhari","Bajirao Mastani",2015,"Vishal Dadlani"],
+["Deewani Mastani","Bajirao Mastani",2015,"Shreya Ghoshal"],["Gerua","Dilwale",2015,"Arijit Singh, Antara Mitra"],["Dangal","Dangal",2016,"Daler Mehndi"],
+["Kar Gayi Chull","Kapoor & Sons",2016,"Badshah, Fazilpuria, Sukriti Kakar"],["Channa Mereya","Ae Dil Hai Mushkil",2016,"Arijit Singh"],["Baby Ko Bass Pasand Hai","Sultan",2016,"Vishal Dadlani, Badshah, Shalmali"],
+["Swag Se Swagat","Tiger Zinda Hai",2017,"Vishal Dadlani, Neha Bhasin"],["The Humma Song","OK Jaanu",2017,"Badshah, Shashaa Tirupati"],["Ghoomar","Padmaavat",2018,"Shreya Ghoshal, Swaroop Khan"],
+["Khalibali","Padmaavat",2018,"Shivam Pathak, Shail Hada"],["Aankh Marey","Simmba",2018,"Neha Kakkar, Mika Singh, Kumar Sanu"],["Kamariya","Stree",2018,"Aastha Gill, Divya Kumar"],
+["Apna Time Aayega","Gully Boy",2019,"Ranveer Singh, DIVINE"],["Ghungroo","War",2019,"Arijit Singh, Shilpa Rao"],["Bekhayali","Kabir Singh",2019,"Sachet Tandon"],
+["Kesariya","Brahmastra Part One: Shiva",2022,"Arijit Singh"],["Jhoome Jo Pathaan","Pathaan",2023,"Arijit Singh, Sukriti Kakar"],["Besharam Rang","Pathaan",2023,"Shilpa Rao"],
+["Zinda Banda","Jawan",2023,"Anirudh Ravichander"],["Chaleya","Jawan",2023,"Arijit Singh, Shilpa Rao"],["What Jhumka?","Rocky Aur Rani Kii Prem Kahaani",2023,"Arijit Singh, Jonita Gandhi"],
+["Jamal Kudu","Animal",2023,"Harshavardhan Rameshwar"],["Arjan Vailly","Animal",2023,"Bhupinder Babbal"],["Aaj Ki Raat","Stree 2",2024,"Madhubanti Bagchi, Divya Kumar"],
+["Ami Je Tomar 3.0","Bhool Bhulaiyaa 3",2024,"Shreya Ghoshal"],["Saiyaara","Saiyaara",2025,"Faheem Abdullah, Arslan Nizami"]
+];
+
+/* ===================== 🎬 Dumb Charades + 🎨 Draw Drama team mode (one phone, 2 teams, offline) ===================== */
+const CHPICK=30000;
+let CH=null,CHM=null,CHAC=null,CHWL=null,CHS=[],CHPEN={c:"#1d1340",w:5};
+const chKey=m=>m=="draw"?"pn_dteam":"pn_charades";
+const chSave=()=>{try{CH?localStorage.setItem(chKey(CH.mode),JSON.stringify(CH)):localStorage.removeItem(chKey(CHM))}catch(e){}};
+function chLoad(m){CHM=m;try{CH=JSON.parse(localStorage.getItem(chKey(m)))}catch(e){CH=null}if(CH){CH.mode=m;CH.types=CH.types||["m"];CH.used=(CH.used||[]).map(x=>typeof x=="number"?"m:"+x:x);if(typeof CH.pick=="number")CH.pick="m:"+CH.pick;CH.opts=(CH.opts||[]).map(x=>typeof x=="number"?"m:"+x:x);(CH.hist||[]).forEach(h=>{if(typeof h.m=="number")h.m="m:"+h.m})}}
+const chRK=()=>"pn_chr_recent_"+(CHM||"act");
+const chRecent=()=>{try{return(JSON.parse(localStorage.getItem(chRK()))||[]).filter(x=>typeof x=="string")}catch(e){return[]}};
+const CHERA={all:["All years",()=>true],old:["Before 1990",y=>y<1990],n90:["1990s",y=>y>=1990&&y<2000],n00:["2000s",y=>y>=2000&&y<2010],new:["2010 onwards",y=>y>=2010]};
+/* item types */
+const CHTY={m:{n:"Bollywood Movies",e:"🎬",c:"#dc2626",L:()=>MOV,y:x=>x[1]},i:{n:"Hindi Muhavare",e:"💬",c:"#7c3aed",L:()=>MUH},a:{n:"Actors & Actresses",e:"🌟",c:"#d97706",L:()=>ACT},s:{n:"Bollywood Songs",e:"🎵",c:"#0891b2",L:()=>SNG,y:x=>x[2]}};
+const chDC=()=>DCATS.filter(c=>!["bmov","bact","bsong"].includes(c.id));
+const chTypes=m=>m=="draw"?["m","i","a","s"].concat(chDC().map(c=>"d"+c.id)):["m","i","a","s"];
+const chTyInfo=t=>t[0]=="d"&&t.length>1?(()=>{const c=DCATS.find(x=>"d"+x.id==t);return c?{n:c.n,e:c.e,c:"#16a34a",L:()=>c.w}:null})():CHTY[t];
+function chIt(id){const p=id.indexOf(":"),t=id.slice(0,p),n=+id.slice(p+1),T=chTyInfo(t),x=T?T.L()[n]:null;if(!x)return{t:"?",h:"",ty:T||{n:"",e:"",c:"#999"}};
+  if(t=="m")return{ty:T,t:x[0],h:`<div class=chmh><span>📅 ${x[1]}</span>${chVb(x[2])}</div><div class=chmc>⭐ ${E(x[3])}</div>`};
+  if(t=="i")return{ty:T,t:x[0],h:`<div class=chmc style="font-size:15px;font-weight:800">${E(x[1])}</div><div class=chmc>💡 Meaning: ${E(x[2])}</div>`};
+  if(t=="a")return{ty:T,t:x[0],h:`<div class=chmh><span>${x[1]=="Actress"?"👩 Actress":"👨 Actor"}</span><span>🎬 Debut ${x[2]}</span></div><div class=chmc>⭐ Famous for: ${E(x[3])}</div>`};
+  if(t=="s")return{ty:T,t:x[0],h:`<div class=chmh><span>🎬 ${E(x[1])}</span><span>📅 ${x[2]}</span></div><div class=chmc>🎤 ${E(x[3])}</div>`};
+  return{ty:T,t:String(x),h:`<div class=chmc>${T.e} ${E(T.n)}</div>`}}
 /* ---- sounds (made in the app, no internet needed) ---- */
 function chAudio(){try{if(!CHAC)CHAC=new(window.AudioContext||window.webkitAudioContext)();if(CHAC.state=="suspended")CHAC.resume()}catch(e){}return CHAC}
 function chTone(f0,f1,t,d,type,vol){const a=chAudio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type||"sine";o.frequency.setValueAtTime(f0,s);if(f1)o.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol||.35,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)}
@@ -1692,44 +1859,67 @@ function chEnd(){const a=chAudio();if(!a)return;/* sad trombone: wah wah wah waa
 function chYay(){[523,659,784,1047].forEach((f,i)=>chTone(f,0,i*.09,.18,"triangle",.28))}
 async function chWake(on){try{if(on&&!CHWL&&navigator.wakeLock)CHWL=await navigator.wakeLock.request("screen");if(!on&&CHWL){CHWL.release();CHWL=null}}catch(e){}}
 /* ---- game flow ---- */
+const chSel=()=>{const m=CHM||"act";V.chty=V.chty||{};if(!V.chty[m])V.chty[m]=m=="draw"?["m","dobj","dani","djob","i"].filter(t=>chTyInfo(t)):["m"];return V.chty[m]};
+function chTog(t){const L=chSel(),i=L.indexOf(t);if(i>=0){if(L.length<=1)return toast("Pick at least one type");L.splice(i,1)}else L.push(t);render()}
 function chStart(){const t1=($("cht1").value||"").trim()||"Team A",t2=($("cht2").value||"").trim()||"Team B",r=Math.max(1,Math.min(20,+$("chr").value||5)),mins=+(V.chm||2);
-  chAudio();CH={t:[t1.slice(0,20),t2.slice(0,20)],sc:[0,0],rounds:r,secs:Math.round(mins*60),era:V.chera||"all",r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:[],hist:[],w:0,e:0};chSave();render()}
-function chPool(){const f=CHERA[CH.era]?CHERA[CH.era][1]:()=>true,rec=chRecent();let L=MOV.map((m,i)=>i).filter(i=>f(MOV[i])&&!CH.used.includes(i));const fresh=L.filter(i=>!rec.includes(i));if(fresh.length>=3)L=fresh;if(L.length<3)L=MOV.map((m,i)=>i).filter(i=>!CH.used.includes(i));return L}
-function chShow(){chAudio();const L=chPool(),o=[];while(o.length<3&&L.length){o.push(L.splice(Math.floor(Math.random()*L.length),1)[0])}CH.opts=o;CH.ph="pick";CH.t0=Date.now();chSave();render()}
-function chPick(i){if(!CH||CH.ph!="pick")return;CH.pick=i;CH.used.push(i);CH.opts.filter(x=>x!=i).forEach(x=>{});CH.ph="act";CH.t0=Date.now();CH.pa=0;CH.w=0;CH.e=0;CH.hide=0;
-  try{const rec=chRecent().filter(x=>x!=i);rec.unshift(i);localStorage.setItem("pn_chr_recent",JSON.stringify(rec.slice(0,150)))}catch(e){}chWake(1);chSave();render()}
+  chAudio();CH={mode:CHM||"act",types:chSel().slice(),t:[t1.slice(0,20),t2.slice(0,20)],sc:[0,0],rounds:r,secs:Math.round(mins*60),era:V.chera||"all",r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:[],hist:[],w:0,e:0};chSave();render()}
+function chPool(){const f=CHERA[CH.era]?CHERA[CH.era][1]:()=>true,rec=chRecent(),by={};
+  CH.types.forEach(t=>{const T=chTyInfo(t);if(!T)return;by[t]=T.L().map((x,i)=>t+":"+i).filter((id,i)=>!CH.used.includes(id)&&(!T.y||f(T.y(T.L()[i]))));if(by[t].filter(id=>!rec.includes(id)).length>=3)by[t]=by[t].filter(id=>!rec.includes(id))});return by}
+function chShow(){chAudio();const by=chPool(),ks=Object.keys(by).filter(k=>by[k].length).sort(()=>Math.random()-.5),o=[];
+  for(let n=0;o.length<3&&n<30;n++){const k=ks[n%Math.max(1,ks.length)];if(!k)break;const L=by[k];if(!L.length)continue;o.push(L.splice(Math.floor(Math.random()*L.length),1)[0])}
+  if(o.length<3){CH.used=[];return chShow()}CH.opts=o;CH.ph="pick";CH.t0=Date.now();chSave();render()}
+function chPick(id){if(!CH||CH.ph!="pick")return;CH.pick=id;CH.used.push(id);CH.ph="act";CH.t0=Date.now();CH.pa=0;CH.w=0;CH.e=0;CH.hide=0;CHS=[];
+  try{const rec=chRecent().filter(x=>x!=id);rec.unshift(id);localStorage.setItem(chRK(),JSON.stringify(rec.slice(0,200)))}catch(e){}chWake(1);chSave();render()}
 function chLeft(){if(!CH)return 0;if(CH.ph=="pick")return CHPICK-(Date.now()-CH.t0);if(CH.ph=="act")return CH.secs*1000-((CH.pa||Date.now())-CH.t0);return 0}
 function chPause(){if(!CH||CH.ph!="act")return;if(CH.pa){CH.t0+=Date.now()-CH.pa;CH.pa=0}else CH.pa=Date.now();chSave();render()}
-function chMark(ok){if(!CH||CH.ph!="act")return;const m=MOV[CH.pick];CH.hist.push({tm:CH.turn,m:CH.pick,ok:ok?1:0,s:Math.min(CH.secs,Math.round(((CH.pa||Date.now())-CH.t0)/1000))});if(ok){CH.sc[CH.turn]++;chYay()}
-  chWake(0);CH.pick=null;CH.opts=[];CH.pa=0;if(CH.turn==1){CH.r++}CH.turn=1-CH.turn;CH.ph=CH.r>CH.rounds?"over":"ready";chSave();render();toast(ok?"✅ +1 for "+CH.t[CH.hist[CH.hist.length-1].tm]:"❌ No point this time")}
+function chMark(ok){if(!CH||CH.ph!="act")return;CH.hist.push({tm:CH.turn,m:CH.pick,ok:ok?1:0,s:Math.min(CH.secs,Math.round(((CH.pa||Date.now())-CH.t0)/1000))});if(ok){CH.sc[CH.turn]++;chYay()}
+  chWake(0);CH.pick=null;CH.opts=[];CH.pa=0;CHS=[];if(CH.turn==1){CH.r++}CH.turn=1-CH.turn;CH.ph=CH.r>CH.rounds?"over":"ready";chSave();render();toast(ok?"✅ +1 for "+CH.t[CH.hist[CH.hist.length-1].tm]:"❌ No point this time")}
 function chQuit(){CH=null;chSave();chWake(0);render()}
-function chAgain(){const o=CH;CH={t:o.t,sc:[0,0],rounds:o.rounds,secs:o.secs,era:o.era,r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:o.used.slice(-60),hist:[],w:0,e:0};chSave();render()}
+function chAgain(){const o=CH;CH={mode:o.mode,types:o.types,t:o.t,sc:[0,0],rounds:o.rounds,secs:o.secs,era:o.era,r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:o.used.slice(-80),hist:[],w:0,e:0};chSave();render()}
 const chFmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function chTick(){if(V.s!="chr"||!CH)return;const left=chLeft(),el=$("chr-t");
-  if(CH.ph=="pick"){if(el)el.textContent=Math.max(0,Math.ceil(left/1000))+"s";if(left<=0){const i=CH.opts[Math.floor(Math.random()*CH.opts.length)];toast("⏰ Time's up, a movie was picked for you");chPick(i)}return}
+  if(CH.ph=="pick"){if(el)el.textContent=Math.max(0,Math.ceil(left/1000))+"s";if(left<=0){const i=CH.opts[Math.floor(Math.random()*CH.opts.length)];toast("⏰ Time's up, one was picked for you");chPick(i)}return}
   if(CH.ph=="act"&&!CH.pa){if(el){el.textContent=chFmt(left);el.classList.toggle("warn",left<=15000&&left>0);el.classList.toggle("up",left<=0)}
     if(!CH.w&&left<=15000&&CH.secs>15){CH.w=1;chSave();chWarn();toast("⚠️ 15 seconds left!")}
     if(!CH.e&&left<=0){CH.e=1;chSave();chEnd();const u=$("chr-up");if(u)u.style.display="block"}}}
 if(!window.__chrT)window.__chrT=setInterval(chTick,200);
+/* ---- offline drawing board (team mode) ---- */
+function chMount(){const cv=$("chcv");if(!cv)return;const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const x=cv.getContext("2d");x.scale(dpr,dpr);x.lineCap="round";x.lineJoin="round";
+  const W=r.width,H=r.height,seg=s=>{x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();s.p.forEach((q,i)=>i?x.lineTo(q[0]*W,q[1]*H):x.moveTo(q[0]*W,q[1]*H));if(s.p.length==1)x.lineTo(s.p[0][0]*W+.1,s.p[0][1]*H);x.stroke()};
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);CHS.forEach(seg);let cur=null;
+  const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:CHPEN.c,w:CHPEN.w,p:[pt(e)]};CHS.push(cur);seg(cur)};
+  cv.onpointermove=e=>{if(!cur)return;e.preventDefault();cur.p.push(pt(e));x.strokeStyle=cur.c;x.lineWidth=cur.w;x.beginPath();const n=cur.p.length;x.moveTo(cur.p[n-2][0]*W,cur.p[n-2][1]*H);x.lineTo(cur.p[n-1][0]*W,cur.p[n-1][1]*H);x.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{cur=null}}
+function chPen(c,w){CHPEN={c:c,w:w||CHPEN.w};document.querySelectorAll(".chcol").forEach(b=>b.classList.toggle("on",b.dataset.c==c))}
+function chWipe(){CHS=[];chMount()}
+function chUndo(){CHS.pop();chMount()}
 /* ---- screens ---- */
 const chVb=c=>`<span class=chvb style="background:${VERD[c][1]}">${VERD[c][0]}</span>`;
+const chTag=T=>`<span class=chty style="background:${T.c}">${T.e} ${E(T.n)}</span>`;
 function chBoard(){return`<div class=chsb>${[0,1].map(i=>`<div class="chtm ${CH.ph!="over"&&CH.turn==i?"on":""}"><div class=chtn>${E(CH.t[i])}</div><div class=chts>${CH.sc[i]}</div></div>`).join(`<div class=chvs>${CH.ph=="over"?"🏁":"<span>Round<br><b style='font-size:15px'>"+Math.min(CH.r,CH.rounds)+"/"+CH.rounds+"</b></span>"}</div>`)}</div>`}
-S.chr=()=>{const back=`<button class="back hb" onclick="go('land')">🏡 Home</button>`;
-  if(!CH){const m=V.chm||2,era=V.chera||"all";return back+`<div class=gbadge>🎬 Dumb Charades</div><h1 style="margin:4px 0 2px">Bollywood Charades</h1><p class=mu style="margin-top:0">Act out movie names without talking. 2 teams, one phone, ${MOV.length} movies.</p>${HOWTO("charades",1)}
+S.chr=()=>{const md=V.chmode=="draw"?"draw":"act",dr=md=="draw";if(CHM!=md||(CH&&CH.mode!=md))chLoad(md);
+  const back=dr?`<button class="back hb" onclick="go('land')">🏡 Home</button> <button class=back onclick="go('dhome')">← Draw Drama</button>`:`<button class="back hb" onclick="go('land')">🏡 Home</button>`,badge=dr?`<div class=gbadge>🎨 Draw Drama · 2 teams</div>`:`<div class=gbadge>🎬 Dumb Charades</div>`;
+  const W=dr?{who:"drawer",do:"Draw",now:"🎨 DRAW NOW!",em:"✏️",ic:"🎨"}:{who:"actor",do:"Act",now:"🎭 ACT NOW!",em:"🎭",ic:"🎭"};
+  if(!CH){const m=V.chm||2,era=V.chera||"all",sel=chSel(),hasY=sel.includes("m")||sel.includes("s");
+    return back+badge+`<h1 style="margin:4px 0 2px">${dr?"Draw & guess in teams":"Bollywood Charades"}</h1><p class=mu style="margin-top:0">${dr?"One phone, no internet. The drawer draws, their team guesses.":"Act it out without talking. 2 teams, one phone, no internet."}</p>${HOWTO(dr?"dteam":"charades",1)}
     <div class=card><div class=cue>Set up your game</div><label class=mu>Team 1 name</label><input id=cht1 maxlength=20 value="${E(V.cht1||"Team A")}" oninput="V.cht1=this.value"><label class=mu>Team 2 name</label><input id=cht2 maxlength=20 value="${E(V.cht2||"Team B")}" oninput="V.cht2=this.value">
-    <label class=mu>Rounds (each team acts once per round)</label><input id=chr type=number min=1 max=20 value="${V.chrn||5}" oninput="V.chrn=this.value">
-    <div class=mu style="margin:8px 0 4px">Time to guess each movie</div><div class=chips>${[1,1.5,2,3,4,5].map(x=>`<button class="chip ${m==x?"on":""}" onclick="V.chm=${x};render()">${x<1.5||x>1.5?x+" min":"1½ min"}</button>`).join("")}</div>
-    <div class=mu style="margin:8px 0 4px">Movies from</div><div class=chips>${Object.keys(CHERA).map(k=>`<button class="chip ${era==k?"on":""}" onclick="V.chera='${k}';render()">${CHERA[k][0]}</button>`).join("")}</div>
-    <button class=btn style="margin-top:12px" onclick="chStart()">🎬 Start game</button></div>`}
-  let h=back+`<div class=gbadge>🎬 Dumb Charades</div>`+chBoard();
-  if(CH.ph=="ready"){h+=`<div class=cue>${E(CH.t[CH.turn])}: pick an actor and hand them the phone</div><div class=card style="text-align:center"><div style="font-size:54px">🎭</div><p style="margin:4px 0 10px;font-weight:700">Only the actor should look at the screen now!</p><button class=btn onclick="chShow()">🙈 I'm the actor: show me 3 movies</button></div>`}
-  else if(CH.ph=="pick"){h+=`<div class=cue>Pick 1 movie to act, quick!</div><div class=chclock><div id=chr-t class=chpk>${Math.ceil(chLeft()/1000)}s</div></div>`+CH.opts.map(i=>{const m=MOV[i];return`<button class="opt chmv" onclick="chPick(${i})"><div class=chmt>${E(m[0])}</div><div class=chmh><span>📅 ${m[1]}</span>${chVb(m[2])}</div><div class=chmc>⭐ ${E(m[3])}</div><div class=chgo>🎭 Act this movie ▶</div></button>`}).join("")}
-  else if(CH.ph=="act"){const m=MOV[CH.pick],left=chLeft();h+=`<div class=chclock><div id=chr-t class="${left<=0?"up":left<=15000?"warn":""}">${chFmt(left)}</div><div id=chr-up class=chup style="display:${left<=0?"block":"none"}">⏰ Time's up!</div></div>
-    <div class="card chact">${CH.hide?`<button class="btn l" onclick="CH.hide=0;render()">👁 Show movie name</button>`:`<div class=chnow>🎭 ACT NOW!</div><div class=chmt style="font-size:26px">${E(m[0])}</div><div class=chmh><span>📅 ${m[1]}</span>${chVb(m[2])}</div><div class=chmc>⭐ ${E(m[3])}</div><button class="chip" style="margin-top:8px" onclick="CH.hide=1;render()">🙈 Hide name</button>`}</div>
-    <div class=chbtns><button class="btn chok" onclick="chMark(1)">✅ Guessed! +1</button><button class="btn chno" onclick="chMark(0)">❌ Not guessed</button></div>
-    <button class="btn l" onclick="chPause()">${CH.pa?"▶ Resume timer":"⏸ Pause timer"}</button>`}
+    <label class=mu>Rounds (each team ${dr?"draws":"acts"} once per round)</label><input id=chr type=number min=1 max=20 value="${V.chrn||5}" oninput="V.chrn=this.value">
+    <div class=mu style="margin:8px 0 4px"><b>What to ${dr?"draw":"act"}</b> · tap to pick one or more</div><div class=chips>${chTypes(md).map(t=>{const T=chTyInfo(t);return T?`<button class="chip ${sel.includes(t)?"on":""}" onclick="chTog('${t}')">${sel.includes(t)?"✓ ":""}${T.e} ${E(T.n)}</button>`:""}).join("")}</div>
+    <div class=mu style="margin:8px 0 4px">Time to guess each one</div><div class=chips>${[1,1.5,2,3,4,5].map(x=>`<button class="chip ${m==x?"on":""}" onclick="V.chm=${x};render()">${x==1.5?"1½ min":x+" min"}</button>`).join("")}</div>
+    ${hasY?`<div class=mu style="margin:8px 0 4px">Movies & songs from</div><div class=chips>${Object.keys(CHERA).map(k=>`<button class="chip ${era==k?"on":""}" onclick="V.chera='${k}';render()">${CHERA[k][0]}</button>`).join("")}</div>`:""}
+    <button class=btn style="margin-top:12px" onclick="chStart()">${W.ic} Start game</button></div>`}
+  let h=back+badge+chBoard();
+  if(CH.ph=="ready"){h+=`<div class=cue>${E(CH.t[CH.turn])}: pick a ${W.who} and hand them the phone</div><div class=card style="text-align:center"><div style="font-size:54px">${dr?"🖍️":"🎭"}</div><p style="margin:4px 0 10px;font-weight:700">Only the ${W.who} should look at the screen now!</p><button class=btn onclick="chShow()">🙈 I'm the ${W.who}: show me 3 options</button></div>`}
+  else if(CH.ph=="pick"){h+=`<div class=cue>Pick 1 to ${W.do.toLowerCase()}, quick!</div><div class=chclock><div id=chr-t class=chpk>${Math.ceil(chLeft()/1000)}s</div></div>`+CH.opts.map(id=>{const it=chIt(id);return`<button class="opt chmv" onclick="chPick('${id}')">${chTag(it.ty)}<div class=chmt>${E(it.t)}</div>${it.h}<div class=chgo>${W.em} ${W.do} this ▶</div></button>`}).join("")}
+  else if(CH.ph=="act"){const it=chIt(CH.pick),left=chLeft(),clk=`<div class=chclock><div id=chr-t class="${left<=0?"up":left<=15000?"warn":""}">${chFmt(left)}</div><div id=chr-up class=chup style="display:${left<=0?"block":"none"}">⏰ Time's up!</div></div>`;
+    if(dr&&CH.hide){h+=clk.replace("class=chclock","class=\"chclock chsm\"")+`<div class=chdraw><canvas id=chcv></canvas></div><div class=chtools>${["#1d1340","#dc2626","#2563eb","#16a34a","#f59e0b","#7c3aed"].map(c=>`<button class="chcol ${CHPEN.c==c?"on":""}" data-c="${c}" aria-label="Colour" style="background:${c}" onclick="chPen('${c}')"></button>`).join("")}<button class="chcol ${CHPEN.c=="#ffffff"?"on":""}" data-c="#ffffff" aria-label="Eraser" style="background:#fff" onclick="chPen('#ffffff',22)">🧽</button><button class=chip onclick="chPen(CHPEN.c,CHPEN.w==5?11:5)">✏️/🖌️</button><button class=chip onclick="chUndo()">↩️</button><button class=chip onclick="chWipe()">🗑️</button></div>
+      <button class="chip" style="margin:6px 0" onpointerdown="$('chpk').style.display='block'" onpointerup="$('chpk').style.display='none'" onpointerleave="$('chpk').style.display='none'">👁 Hold to peek the word</button><div id=chpk class=chpeek style="display:none">${it.ty.e} ${E(it.t)}</div>`;setTimeout(chMount,0)}
+    else h+=clk+`<div class="card chact"><div class=chnow>${W.now}</div><div>${chTag(it.ty)}</div><div class=chmt style="font-size:26px">${E(it.t)}</div>${it.h}${dr?`<button class=btn style="margin-top:10px" onclick="CH.hide=1;chSave();render()">✏️ Hide word & start drawing</button>`:CH.hide?"":`<button class="chip" style="margin-top:8px" onclick="CH.hide=1;render()">🙈 Hide name</button>`}</div>`;
+    if(!dr&&CH.hide)h=h.replace(`<div class="card chact">`,`<div class="card chact" style="display:none">`)+`<button class="btn l" onclick="CH.hide=0;render()">👁 Show the name again</button>`;
+    h+=`<div class=chbtns><button class="btn chok" onclick="chMark(1)">✅ Guessed! +1</button><button class="btn chno" onclick="chMark(0)">❌ Not guessed</button></div><button class="btn l" onclick="chPause()">${CH.pa?"▶ Resume timer":"⏸ Pause timer"}</button>`}
   else if(CH.ph=="over"){const w=CH.sc[0]==CH.sc[1]?-1:CH.sc[0]>CH.sc[1]?0:1;h+=`<div class="card" style="text-align:center"><div style="font-size:56px">${w<0?"🤝":"🏆"}</div><h2 style="margin:4px 0">${w<0?"It's a tie!":E(CH.t[w])+" wins!"}</h2><p class=mu>${CH.sc[0]} : ${CH.sc[1]}</p></div>
-    <div class=card><b>Movies played</b>${CH.hist.map(x=>`<div class=sbr style="padding:5px 0"><span style="flex:1">${x.ok?"✅":"❌"} ${E(MOV[x.m][0])} <span class=mu style="font-size:12px">· ${E(CH.t[x.tm])} · ${x.s}s</span></span></div>`).join("")}</div>
+    <div class=card><b>Played</b>${CH.hist.map(x=>{const it=chIt(x.m);return`<div class=sbr style="padding:5px 0"><span style="flex:1">${x.ok?"✅":"❌"} ${it.ty.e} ${E(it.t)} <span class=mu style="font-size:12px">· ${E(CH.t[x.tm])} · ${x.s}s</span></span></div>`}).join("")}</div>
     <button class=btn onclick="chAgain()">🔁 Play again (same teams)</button><button class="btn l" onclick="chQuit()">⚙️ New game setup</button>`}
   if(CH.ph!="over")h+=`<button class="btn l" style="margin-top:14px" onclick="cfm('chq',chQuit)">${V.cf=="chq"?"Confirm: end this game":"🛑 End game"}</button>`;
   return h};
@@ -1765,6 +1955,11 @@ render();
 .chnow{display:inline-block;margin:0 0 8px;padding:7px 18px;border-radius:99px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;font-size:18px;font-weight:900;letter-spacing:1px;box-shadow:0 4px 0 rgba(127,29,29,.45);animation:chpulse .8s infinite alternate}
 .chclock{text-align:center;margin:6px 0}#chr-t{display:inline-block;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px}#chr-t.warn{color:#f59e0b;animation:chpulse .6s infinite alternate}#chr-t.up{color:#dc2626}#chr-t.chpk{font-size:44px}@keyframes chpulse{to{transform:scale(1.08)}}.chup{font-size:20px;font-weight:900;color:#dc2626}
 .chact{text-align:center}.chact .chmh{justify-content:center}.chbtns{display:flex;gap:8px}.chbtns .btn{flex:1;margin:8px 0}.btn.chok{background:#15803d!important}.btn.chno{background:#b91c1c!important}
+.chty{display:inline-block;color:#fff;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:99px;margin-bottom:4px}
+.chclock.chsm #chr-t{font-size:40px}.chdraw{background:#fff;border-radius:16px;border:2px solid var(--bd);overflow:hidden;touch-action:none}.chdraw canvas{display:block;width:100%;aspect-ratio:4/3;touch-action:none}
+.chtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:8px}.chcol{width:34px;height:34px;border-radius:50%;border:2px solid #ccc;font-size:15px}.chcol.on{border:3px solid #7c3aed;transform:scale(1.1)}
+.chpeek{text-align:center;font-size:22px;font-weight:900;padding:8px;border-radius:12px;background:#fde68a;color:#3b2a00}
+.opt.dteam{display:flex!important;align-items:center;gap:12px;border:2px solid #16a34a!important}.dtgo{flex:0 0 40px;height:40px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
 .sgtag{display:inline-block;padding:2px 9px;border-radius:99px;background:#7c3aed;color:#fff;font-size:13px;font-weight:900;margin:0 2px}
 .shcard{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 12px 12px 14px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#a855f7,#7c3aed 60%,#6d28d9);box-shadow:0 8px 18px -6px rgba(124,58,237,.55)}
 .shcard.shc2{flex-direction:column;align-items:stretch;gap:10px}.shtop{display:flex;align-items:center;gap:10px}.shrow{display:flex;flex-direction:column;gap:8px;align-items:stretch}.shrow .shbtn{width:100%}

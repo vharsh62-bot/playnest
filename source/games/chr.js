@@ -1,11 +1,24 @@
 
-/* ===================== 🎬 Dumb Charades: Bollywood (one phone, 2 teams) ===================== */
-const CHK="pn_charades",CHPICK=30000;
-let CH=null,CHT=null,CHAC=null,CHWL=null;
-try{CH=JSON.parse(localStorage.getItem(CHK))}catch(e){CH=null}
-const chSave=()=>{try{CH?localStorage.setItem(CHK,JSON.stringify(CH)):localStorage.removeItem(CHK)}catch(e){}};
-const chRecent=()=>{try{return JSON.parse(localStorage.getItem("pn_chr_recent"))||[]}catch(e){return[]}};
-const CHERA={all:["All movies",()=>true],old:["Classics (before 1990)",m=>m[1]<1990],n90:["1990s",m=>m[1]>=1990&&m[1]<2000],n00:["2000s",m=>m[1]>=2000&&m[1]<2010],new:["2010 onwards",m=>m[1]>=2010]};
+/* ===================== 🎬 Dumb Charades + 🎨 Draw Drama team mode (one phone, 2 teams, offline) ===================== */
+const CHPICK=30000;
+let CH=null,CHM=null,CHAC=null,CHWL=null,CHS=[],CHPEN={c:"#1d1340",w:5};
+const chKey=m=>m=="draw"?"pn_dteam":"pn_charades";
+const chSave=()=>{try{CH?localStorage.setItem(chKey(CH.mode),JSON.stringify(CH)):localStorage.removeItem(chKey(CHM))}catch(e){}};
+function chLoad(m){CHM=m;try{CH=JSON.parse(localStorage.getItem(chKey(m)))}catch(e){CH=null}if(CH){CH.mode=m;CH.types=CH.types||["m"];CH.used=(CH.used||[]).map(x=>typeof x=="number"?"m:"+x:x);if(typeof CH.pick=="number")CH.pick="m:"+CH.pick;CH.opts=(CH.opts||[]).map(x=>typeof x=="number"?"m:"+x:x);(CH.hist||[]).forEach(h=>{if(typeof h.m=="number")h.m="m:"+h.m})}}
+const chRK=()=>"pn_chr_recent_"+(CHM||"act");
+const chRecent=()=>{try{return(JSON.parse(localStorage.getItem(chRK()))||[]).filter(x=>typeof x=="string")}catch(e){return[]}};
+const CHERA={all:["All years",()=>true],old:["Before 1990",y=>y<1990],n90:["1990s",y=>y>=1990&&y<2000],n00:["2000s",y=>y>=2000&&y<2010],new:["2010 onwards",y=>y>=2010]};
+/* item types */
+const CHTY={m:{n:"Bollywood Movies",e:"🎬",c:"#dc2626",L:()=>MOV,y:x=>x[1]},i:{n:"Hindi Muhavare",e:"💬",c:"#7c3aed",L:()=>MUH},a:{n:"Actors & Actresses",e:"🌟",c:"#d97706",L:()=>ACT},s:{n:"Bollywood Songs",e:"🎵",c:"#0891b2",L:()=>SNG,y:x=>x[2]}};
+const chDC=()=>DCATS.filter(c=>!["bmov","bact","bsong"].includes(c.id));
+const chTypes=m=>m=="draw"?["m","i","a","s"].concat(chDC().map(c=>"d"+c.id)):["m","i","a","s"];
+const chTyInfo=t=>t[0]=="d"&&t.length>1?(()=>{const c=DCATS.find(x=>"d"+x.id==t);return c?{n:c.n,e:c.e,c:"#16a34a",L:()=>c.w}:null})():CHTY[t];
+function chIt(id){const p=id.indexOf(":"),t=id.slice(0,p),n=+id.slice(p+1),T=chTyInfo(t),x=T?T.L()[n]:null;if(!x)return{t:"?",h:"",ty:T||{n:"",e:"",c:"#999"}};
+  if(t=="m")return{ty:T,t:x[0],h:`<div class=chmh><span>📅 ${x[1]}</span>${chVb(x[2])}</div><div class=chmc>⭐ ${E(x[3])}</div>`};
+  if(t=="i")return{ty:T,t:x[0],h:`<div class=chmc style="font-size:15px;font-weight:800">${E(x[1])}</div><div class=chmc>💡 Meaning: ${E(x[2])}</div>`};
+  if(t=="a")return{ty:T,t:x[0],h:`<div class=chmh><span>${x[1]=="Actress"?"👩 Actress":"👨 Actor"}</span><span>🎬 Debut ${x[2]}</span></div><div class=chmc>⭐ Famous for: ${E(x[3])}</div>`};
+  if(t=="s")return{ty:T,t:x[0],h:`<div class=chmh><span>🎬 ${E(x[1])}</span><span>📅 ${x[2]}</span></div><div class=chmc>🎤 ${E(x[3])}</div>`};
+  return{ty:T,t:String(x),h:`<div class=chmc>${T.e} ${E(T.n)}</div>`}}
 /* ---- sounds (made in the app, no internet needed) ---- */
 function chAudio(){try{if(!CHAC)CHAC=new(window.AudioContext||window.webkitAudioContext)();if(CHAC.state=="suspended")CHAC.resume()}catch(e){}return CHAC}
 function chTone(f0,f1,t,d,type,vol){const a=chAudio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type||"sine";o.frequency.setValueAtTime(f0,s);if(f1)o.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol||.35,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)}
@@ -19,44 +32,67 @@ function chEnd(){const a=chAudio();if(!a)return;/* sad trombone: wah wah wah waa
 function chYay(){[523,659,784,1047].forEach((f,i)=>chTone(f,0,i*.09,.18,"triangle",.28))}
 async function chWake(on){try{if(on&&!CHWL&&navigator.wakeLock)CHWL=await navigator.wakeLock.request("screen");if(!on&&CHWL){CHWL.release();CHWL=null}}catch(e){}}
 /* ---- game flow ---- */
+const chSel=()=>{const m=CHM||"act";V.chty=V.chty||{};if(!V.chty[m])V.chty[m]=m=="draw"?["m","dobj","dani","djob","i"].filter(t=>chTyInfo(t)):["m"];return V.chty[m]};
+function chTog(t){const L=chSel(),i=L.indexOf(t);if(i>=0){if(L.length<=1)return toast("Pick at least one type");L.splice(i,1)}else L.push(t);render()}
 function chStart(){const t1=($("cht1").value||"").trim()||"Team A",t2=($("cht2").value||"").trim()||"Team B",r=Math.max(1,Math.min(20,+$("chr").value||5)),mins=+(V.chm||2);
-  chAudio();CH={t:[t1.slice(0,20),t2.slice(0,20)],sc:[0,0],rounds:r,secs:Math.round(mins*60),era:V.chera||"all",r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:[],hist:[],w:0,e:0};chSave();render()}
-function chPool(){const f=CHERA[CH.era]?CHERA[CH.era][1]:()=>true,rec=chRecent();let L=MOV.map((m,i)=>i).filter(i=>f(MOV[i])&&!CH.used.includes(i));const fresh=L.filter(i=>!rec.includes(i));if(fresh.length>=3)L=fresh;if(L.length<3)L=MOV.map((m,i)=>i).filter(i=>!CH.used.includes(i));return L}
-function chShow(){chAudio();const L=chPool(),o=[];while(o.length<3&&L.length){o.push(L.splice(Math.floor(Math.random()*L.length),1)[0])}CH.opts=o;CH.ph="pick";CH.t0=Date.now();chSave();render()}
-function chPick(i){if(!CH||CH.ph!="pick")return;CH.pick=i;CH.used.push(i);CH.opts.filter(x=>x!=i).forEach(x=>{});CH.ph="act";CH.t0=Date.now();CH.pa=0;CH.w=0;CH.e=0;CH.hide=0;
-  try{const rec=chRecent().filter(x=>x!=i);rec.unshift(i);localStorage.setItem("pn_chr_recent",JSON.stringify(rec.slice(0,150)))}catch(e){}chWake(1);chSave();render()}
+  chAudio();CH={mode:CHM||"act",types:chSel().slice(),t:[t1.slice(0,20),t2.slice(0,20)],sc:[0,0],rounds:r,secs:Math.round(mins*60),era:V.chera||"all",r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:[],hist:[],w:0,e:0};chSave();render()}
+function chPool(){const f=CHERA[CH.era]?CHERA[CH.era][1]:()=>true,rec=chRecent(),by={};
+  CH.types.forEach(t=>{const T=chTyInfo(t);if(!T)return;by[t]=T.L().map((x,i)=>t+":"+i).filter((id,i)=>!CH.used.includes(id)&&(!T.y||f(T.y(T.L()[i]))));if(by[t].filter(id=>!rec.includes(id)).length>=3)by[t]=by[t].filter(id=>!rec.includes(id))});return by}
+function chShow(){chAudio();const by=chPool(),ks=Object.keys(by).filter(k=>by[k].length).sort(()=>Math.random()-.5),o=[];
+  for(let n=0;o.length<3&&n<30;n++){const k=ks[n%Math.max(1,ks.length)];if(!k)break;const L=by[k];if(!L.length)continue;o.push(L.splice(Math.floor(Math.random()*L.length),1)[0])}
+  if(o.length<3){CH.used=[];return chShow()}CH.opts=o;CH.ph="pick";CH.t0=Date.now();chSave();render()}
+function chPick(id){if(!CH||CH.ph!="pick")return;CH.pick=id;CH.used.push(id);CH.ph="act";CH.t0=Date.now();CH.pa=0;CH.w=0;CH.e=0;CH.hide=0;CHS=[];
+  try{const rec=chRecent().filter(x=>x!=id);rec.unshift(id);localStorage.setItem(chRK(),JSON.stringify(rec.slice(0,200)))}catch(e){}chWake(1);chSave();render()}
 function chLeft(){if(!CH)return 0;if(CH.ph=="pick")return CHPICK-(Date.now()-CH.t0);if(CH.ph=="act")return CH.secs*1000-((CH.pa||Date.now())-CH.t0);return 0}
 function chPause(){if(!CH||CH.ph!="act")return;if(CH.pa){CH.t0+=Date.now()-CH.pa;CH.pa=0}else CH.pa=Date.now();chSave();render()}
-function chMark(ok){if(!CH||CH.ph!="act")return;const m=MOV[CH.pick];CH.hist.push({tm:CH.turn,m:CH.pick,ok:ok?1:0,s:Math.min(CH.secs,Math.round(((CH.pa||Date.now())-CH.t0)/1000))});if(ok){CH.sc[CH.turn]++;chYay()}
-  chWake(0);CH.pick=null;CH.opts=[];CH.pa=0;if(CH.turn==1){CH.r++}CH.turn=1-CH.turn;CH.ph=CH.r>CH.rounds?"over":"ready";chSave();render();toast(ok?"✅ +1 for "+CH.t[CH.hist[CH.hist.length-1].tm]:"❌ No point this time")}
+function chMark(ok){if(!CH||CH.ph!="act")return;CH.hist.push({tm:CH.turn,m:CH.pick,ok:ok?1:0,s:Math.min(CH.secs,Math.round(((CH.pa||Date.now())-CH.t0)/1000))});if(ok){CH.sc[CH.turn]++;chYay()}
+  chWake(0);CH.pick=null;CH.opts=[];CH.pa=0;CHS=[];if(CH.turn==1){CH.r++}CH.turn=1-CH.turn;CH.ph=CH.r>CH.rounds?"over":"ready";chSave();render();toast(ok?"✅ +1 for "+CH.t[CH.hist[CH.hist.length-1].tm]:"❌ No point this time")}
 function chQuit(){CH=null;chSave();chWake(0);render()}
-function chAgain(){const o=CH;CH={t:o.t,sc:[0,0],rounds:o.rounds,secs:o.secs,era:o.era,r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:o.used.slice(-60),hist:[],w:0,e:0};chSave();render()}
+function chAgain(){const o=CH;CH={mode:o.mode,types:o.types,t:o.t,sc:[0,0],rounds:o.rounds,secs:o.secs,era:o.era,r:1,turn:0,ph:"ready",opts:[],pick:null,t0:0,pa:0,used:o.used.slice(-80),hist:[],w:0,e:0};chSave();render()}
 const chFmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function chTick(){if(V.s!="chr"||!CH)return;const left=chLeft(),el=$("chr-t");
-  if(CH.ph=="pick"){if(el)el.textContent=Math.max(0,Math.ceil(left/1000))+"s";if(left<=0){const i=CH.opts[Math.floor(Math.random()*CH.opts.length)];toast("⏰ Time's up, a movie was picked for you");chPick(i)}return}
+  if(CH.ph=="pick"){if(el)el.textContent=Math.max(0,Math.ceil(left/1000))+"s";if(left<=0){const i=CH.opts[Math.floor(Math.random()*CH.opts.length)];toast("⏰ Time's up, one was picked for you");chPick(i)}return}
   if(CH.ph=="act"&&!CH.pa){if(el){el.textContent=chFmt(left);el.classList.toggle("warn",left<=15000&&left>0);el.classList.toggle("up",left<=0)}
     if(!CH.w&&left<=15000&&CH.secs>15){CH.w=1;chSave();chWarn();toast("⚠️ 15 seconds left!")}
     if(!CH.e&&left<=0){CH.e=1;chSave();chEnd();const u=$("chr-up");if(u)u.style.display="block"}}}
 if(!window.__chrT)window.__chrT=setInterval(chTick,200);
+/* ---- offline drawing board (team mode) ---- */
+function chMount(){const cv=$("chcv");if(!cv)return;const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const x=cv.getContext("2d");x.scale(dpr,dpr);x.lineCap="round";x.lineJoin="round";
+  const W=r.width,H=r.height,seg=s=>{x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();s.p.forEach((q,i)=>i?x.lineTo(q[0]*W,q[1]*H):x.moveTo(q[0]*W,q[1]*H));if(s.p.length==1)x.lineTo(s.p[0][0]*W+.1,s.p[0][1]*H);x.stroke()};
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);CHS.forEach(seg);let cur=null;
+  const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:CHPEN.c,w:CHPEN.w,p:[pt(e)]};CHS.push(cur);seg(cur)};
+  cv.onpointermove=e=>{if(!cur)return;e.preventDefault();cur.p.push(pt(e));x.strokeStyle=cur.c;x.lineWidth=cur.w;x.beginPath();const n=cur.p.length;x.moveTo(cur.p[n-2][0]*W,cur.p[n-2][1]*H);x.lineTo(cur.p[n-1][0]*W,cur.p[n-1][1]*H);x.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{cur=null}}
+function chPen(c,w){CHPEN={c:c,w:w||CHPEN.w};document.querySelectorAll(".chcol").forEach(b=>b.classList.toggle("on",b.dataset.c==c))}
+function chWipe(){CHS=[];chMount()}
+function chUndo(){CHS.pop();chMount()}
 /* ---- screens ---- */
 const chVb=c=>`<span class=chvb style="background:${VERD[c][1]}">${VERD[c][0]}</span>`;
-function chBoard(){return`<div class=chsb>${[0,1].map(i=>`<div class="chtm ${CH.ph!="over"&&CH.turn==i?"on":""}"><div class=chtn>${E(CH.t[i])}</div><div class=chts>${CH.sc[i]}</div></div>`).join(`<div class=chvs>${CH.ph=="over"?"🏁":"Round<br><b>"+Math.min(CH.r,CH.rounds)+"/"+CH.rounds+"</b>"}</div>`)}</div>`}
-S.chr=()=>{const back=`<button class="back hb" onclick="go('land')">🏡 Home</button>`;
-  if(!CH){const m=V.chm||2,era=V.chera||"all";return back+`<div class=gbadge>🎬 Dumb Charades</div><h1 style="margin:4px 0 2px">Bollywood Charades</h1><p class=mu style="margin-top:0">Act out movie names without talking. 2 teams, one phone, ${MOV.length} movies.</p>${HOWTO("charades",1)}
+const chTag=T=>`<span class=chty style="background:${T.c}">${T.e} ${E(T.n)}</span>`;
+function chBoard(){return`<div class=chsb>${[0,1].map(i=>`<div class="chtm ${CH.ph!="over"&&CH.turn==i?"on":""}"><div class=chtn>${E(CH.t[i])}</div><div class=chts>${CH.sc[i]}</div></div>`).join(`<div class=chvs>${CH.ph=="over"?"🏁":"<span>Round<br><b style='font-size:15px'>"+Math.min(CH.r,CH.rounds)+"/"+CH.rounds+"</b></span>"}</div>`)}</div>`}
+S.chr=()=>{const md=V.chmode=="draw"?"draw":"act",dr=md=="draw";if(CHM!=md||(CH&&CH.mode!=md))chLoad(md);
+  const back=dr?`<button class="back hb" onclick="go('land')">🏡 Home</button> <button class=back onclick="go('dhome')">← Draw Drama</button>`:`<button class="back hb" onclick="go('land')">🏡 Home</button>`,badge=dr?`<div class=gbadge>🎨 Draw Drama · 2 teams</div>`:`<div class=gbadge>🎬 Dumb Charades</div>`;
+  const W=dr?{who:"drawer",do:"Draw",now:"🎨 DRAW NOW!",em:"✏️",ic:"🎨"}:{who:"actor",do:"Act",now:"🎭 ACT NOW!",em:"🎭",ic:"🎭"};
+  if(!CH){const m=V.chm||2,era=V.chera||"all",sel=chSel(),hasY=sel.includes("m")||sel.includes("s");
+    return back+badge+`<h1 style="margin:4px 0 2px">${dr?"Draw & guess in teams":"Bollywood Charades"}</h1><p class=mu style="margin-top:0">${dr?"One phone, no internet. The drawer draws, their team guesses.":"Act it out without talking. 2 teams, one phone, no internet."}</p>${HOWTO(dr?"dteam":"charades",1)}
     <div class=card><div class=cue>Set up your game</div><label class=mu>Team 1 name</label><input id=cht1 maxlength=20 value="${E(V.cht1||"Team A")}" oninput="V.cht1=this.value"><label class=mu>Team 2 name</label><input id=cht2 maxlength=20 value="${E(V.cht2||"Team B")}" oninput="V.cht2=this.value">
-    <label class=mu>Rounds (each team acts once per round)</label><input id=chr type=number min=1 max=20 value="${V.chrn||5}" oninput="V.chrn=this.value">
-    <div class=mu style="margin:8px 0 4px">Time to guess each movie</div><div class=chips>${[1,1.5,2,3,4,5].map(x=>`<button class="chip ${m==x?"on":""}" onclick="V.chm=${x};render()">${x<1.5||x>1.5?x+" min":"1½ min"}</button>`).join("")}</div>
-    <div class=mu style="margin:8px 0 4px">Movies from</div><div class=chips>${Object.keys(CHERA).map(k=>`<button class="chip ${era==k?"on":""}" onclick="V.chera='${k}';render()">${CHERA[k][0]}</button>`).join("")}</div>
-    <button class=btn style="margin-top:12px" onclick="chStart()">🎬 Start game</button></div>`}
-  let h=back+`<div class=gbadge>🎬 Dumb Charades</div>`+chBoard();
-  if(CH.ph=="ready"){h+=`<div class=cue>${E(CH.t[CH.turn])}: pick an actor and hand them the phone</div><div class=card style="text-align:center"><div style="font-size:54px">🎭</div><p style="margin:4px 0 10px;font-weight:700">Only the actor should look at the screen now!</p><button class=btn onclick="chShow()">🙈 I'm the actor: show me 3 movies</button></div>`}
-  else if(CH.ph=="pick"){h+=`<div class=cue><span>Pick 1 movie to act · <b id=chr-t>${Math.ceil(chLeft()/1000)}s</b></span></div>`+CH.opts.map(i=>{const m=MOV[i];return`<button class="opt chmv" onclick="chPick(${i})"><div class=chmt>${E(m[0])}</div><div class=chmh><span>📅 ${m[1]}</span>${chVb(m[2])}</div><div class=chmc>⭐ ${E(m[3])}</div><div class=chgo>Act this ▶</div></button>`}).join("")}
-  else if(CH.ph=="act"){const m=MOV[CH.pick],left=chLeft();h+=`<div class=chclock><div id=chr-t class="${left<=0?"up":left<=15000?"warn":""}">${chFmt(left)}</div><div id=chr-up class=chup style="display:${left<=0?"block":"none"}">⏰ Time's up!</div></div>
-    <div class="card chact">${CH.hide?`<button class="btn l" onclick="CH.hide=0;render()">👁 Show movie name</button>`:`<div class=mu style="font-size:12px">Act this movie</div><div class=chmt style="font-size:26px">${E(m[0])}</div><div class=chmh><span>📅 ${m[1]}</span>${chVb(m[2])}</div><div class=chmc>⭐ ${E(m[3])}</div><button class="chip" style="margin-top:8px" onclick="CH.hide=1;render()">🙈 Hide name</button>`}</div>
-    <div class=chbtns><button class="btn chok" onclick="chMark(1)">✅ Guessed! +1</button><button class="btn chno" onclick="chMark(0)">❌ Not guessed</button></div>
-    <button class="btn l" onclick="chPause()">${CH.pa?"▶ Resume timer":"⏸ Pause timer"}</button>`}
+    <label class=mu>Rounds (each team ${dr?"draws":"acts"} once per round)</label><input id=chr type=number min=1 max=20 value="${V.chrn||5}" oninput="V.chrn=this.value">
+    <div class=mu style="margin:8px 0 4px"><b>What to ${dr?"draw":"act"}</b> · tap to pick one or more</div><div class=chips>${chTypes(md).map(t=>{const T=chTyInfo(t);return T?`<button class="chip ${sel.includes(t)?"on":""}" onclick="chTog('${t}')">${sel.includes(t)?"✓ ":""}${T.e} ${E(T.n)}</button>`:""}).join("")}</div>
+    <div class=mu style="margin:8px 0 4px">Time to guess each one</div><div class=chips>${[1,1.5,2,3,4,5].map(x=>`<button class="chip ${m==x?"on":""}" onclick="V.chm=${x};render()">${x==1.5?"1½ min":x+" min"}</button>`).join("")}</div>
+    ${hasY?`<div class=mu style="margin:8px 0 4px">Movies & songs from</div><div class=chips>${Object.keys(CHERA).map(k=>`<button class="chip ${era==k?"on":""}" onclick="V.chera='${k}';render()">${CHERA[k][0]}</button>`).join("")}</div>`:""}
+    <button class=btn style="margin-top:12px" onclick="chStart()">${W.ic} Start game</button></div>`}
+  let h=back+badge+chBoard();
+  if(CH.ph=="ready"){h+=`<div class=cue>${E(CH.t[CH.turn])}: pick a ${W.who} and hand them the phone</div><div class=card style="text-align:center"><div style="font-size:54px">${dr?"🖍️":"🎭"}</div><p style="margin:4px 0 10px;font-weight:700">Only the ${W.who} should look at the screen now!</p><button class=btn onclick="chShow()">🙈 I'm the ${W.who}: show me 3 options</button></div>`}
+  else if(CH.ph=="pick"){h+=`<div class=cue>Pick 1 to ${W.do.toLowerCase()}, quick!</div><div class=chclock><div id=chr-t class=chpk>${Math.ceil(chLeft()/1000)}s</div></div>`+CH.opts.map(id=>{const it=chIt(id);return`<button class="opt chmv" onclick="chPick('${id}')">${chTag(it.ty)}<div class=chmt>${E(it.t)}</div>${it.h}<div class=chgo>${W.em} ${W.do} this ▶</div></button>`}).join("")}
+  else if(CH.ph=="act"){const it=chIt(CH.pick),left=chLeft(),clk=`<div class=chclock><div id=chr-t class="${left<=0?"up":left<=15000?"warn":""}">${chFmt(left)}</div><div id=chr-up class=chup style="display:${left<=0?"block":"none"}">⏰ Time's up!</div></div>`;
+    if(dr&&CH.hide){h+=clk.replace("class=chclock","class=\"chclock chsm\"")+`<div class=chdraw><canvas id=chcv></canvas></div><div class=chtools>${["#1d1340","#dc2626","#2563eb","#16a34a","#f59e0b","#7c3aed"].map(c=>`<button class="chcol ${CHPEN.c==c?"on":""}" data-c="${c}" aria-label="Colour" style="background:${c}" onclick="chPen('${c}')"></button>`).join("")}<button class="chcol ${CHPEN.c=="#ffffff"?"on":""}" data-c="#ffffff" aria-label="Eraser" style="background:#fff" onclick="chPen('#ffffff',22)">🧽</button><button class=chip onclick="chPen(CHPEN.c,CHPEN.w==5?11:5)">✏️/🖌️</button><button class=chip onclick="chUndo()">↩️</button><button class=chip onclick="chWipe()">🗑️</button></div>
+      <button class="chip" style="margin:6px 0" onpointerdown="$('chpk').style.display='block'" onpointerup="$('chpk').style.display='none'" onpointerleave="$('chpk').style.display='none'">👁 Hold to peek the word</button><div id=chpk class=chpeek style="display:none">${it.ty.e} ${E(it.t)}</div>`;setTimeout(chMount,0)}
+    else h+=clk+`<div class="card chact"><div class=chnow>${W.now}</div><div>${chTag(it.ty)}</div><div class=chmt style="font-size:26px">${E(it.t)}</div>${it.h}${dr?`<button class=btn style="margin-top:10px" onclick="CH.hide=1;chSave();render()">✏️ Hide word & start drawing</button>`:CH.hide?"":`<button class="chip" style="margin-top:8px" onclick="CH.hide=1;render()">🙈 Hide name</button>`}</div>`;
+    if(!dr&&CH.hide)h=h.replace(`<div class="card chact">`,`<div class="card chact" style="display:none">`)+`<button class="btn l" onclick="CH.hide=0;render()">👁 Show the name again</button>`;
+    h+=`<div class=chbtns><button class="btn chok" onclick="chMark(1)">✅ Guessed! +1</button><button class="btn chno" onclick="chMark(0)">❌ Not guessed</button></div><button class="btn l" onclick="chPause()">${CH.pa?"▶ Resume timer":"⏸ Pause timer"}</button>`}
   else if(CH.ph=="over"){const w=CH.sc[0]==CH.sc[1]?-1:CH.sc[0]>CH.sc[1]?0:1;h+=`<div class="card" style="text-align:center"><div style="font-size:56px">${w<0?"🤝":"🏆"}</div><h2 style="margin:4px 0">${w<0?"It's a tie!":E(CH.t[w])+" wins!"}</h2><p class=mu>${CH.sc[0]} : ${CH.sc[1]}</p></div>
-    <div class=card><b>Movies played</b>${CH.hist.map(x=>`<div class=sbr style="padding:5px 0"><span style="flex:1">${x.ok?"✅":"❌"} ${E(MOV[x.m][0])} <span class=mu style="font-size:12px">· ${E(CH.t[x.tm])} · ${x.s}s</span></span></div>`).join("")}</div>
+    <div class=card><b>Played</b>${CH.hist.map(x=>{const it=chIt(x.m);return`<div class=sbr style="padding:5px 0"><span style="flex:1">${x.ok?"✅":"❌"} ${it.ty.e} ${E(it.t)} <span class=mu style="font-size:12px">· ${E(CH.t[x.tm])} · ${x.s}s</span></span></div>`}).join("")}</div>
     <button class=btn onclick="chAgain()">🔁 Play again (same teams)</button><button class="btn l" onclick="chQuit()">⚙️ New game setup</button>`}
   if(CH.ph!="over")h+=`<button class="btn l" style="margin-top:14px" onclick="cfm('chq',chQuit)">${V.cf=="chq"?"Confirm: end this game":"🛑 End game"}</button>`;
   return h};
