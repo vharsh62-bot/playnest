@@ -789,7 +789,7 @@ return h+menu(m,1)};
 const menu=(m,c)=>`${c?`<button class="btn love" onclick="go('love',{tab:'do'})">💖 Love Boost · earn extra points</button>`:""}<button class=btn onclick="go('all',{sel:DB.me})">🏆 Group leaderboard</button>${m.org?`<button class="btn l" onclick="go('gman')">⚙️ Manage group</button>`:""}${SY.code?`<div style="margin-top:14px"><button class="btn l" onclick="cfm('leave',()=>leaveGroup())">${V.cf=="leave"?"Confirm: leave this group":"🚪 Leave group"}</button></div>`:""}`;
 function exCode(t){t=String(t||"").toUpperCase();const m=t.match(/JOIN=([A-Z0-9]{8})/)||t.match(/(?:^|\s)([A-Z0-9]{8})\s*$/)||t.match(/CODE[^A-Z0-9]*([A-Z0-9]{8})(?![A-Z0-9])/)||t.match(/(?:^|[^A-Z0-9])([A-HJ-NP-Z2-9]{8})(?![A-Z0-9])/);return m?m[1]:t.replace(/[^A-Z0-9]/g,"").slice(0,8)}
 function jcIn(el){const v=el.value;if(v.length>8||/[^A-Za-z0-9]/.test(v)){const c=exCode(v);if(c.length==8){el.value=c;toast("Group code found: "+c)}}V.jc=el.value}
-const APPV="6.0";
+const APPV="6.1";
 async function verChk(){try{if(!/^https?:$/.test(location.protocol)||/claude|localhost/.test(location.hostname))return;const t=await(await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text(),m=t.match(/const APPV="([^"]+)"/);
   if(m&&m[1]!=APPV&&!sessionStorage.getItem("pn_rl_"+m[1])){sessionStorage.setItem("pn_rl_"+m[1],"1");try{const r=await navigator.serviceWorker.getRegistration();r&&await r.update()}catch(e){}location.reload()}}catch(e){}}
 setTimeout(verChk,1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)verChk()});
@@ -2031,9 +2031,9 @@ body.kb .dgcv{width:var(--kbw)!important}body.kb .dgrow{margin-top:4px}
 
 .chips.fill{gap:8px}.chips.fill .chip{flex:1 1 auto;text-align:center;padding:9px 12px}.chips.fill.measure .chip{flex:0 0 auto}
 #bg3d,#fx3d{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
-#bg3d{z-index:-1;opacity:.65}#fx3d{z-index:20}
-:root[data-theme="dark"] #bg3d{opacity:.8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bg3d{opacity:.8}}
+#bg3d{z-index:-1;opacity:.2;filter:blur(.6px) saturate(.8)}#fx3d{z-index:20}
+:root[data-theme="dark"] #bg3d{opacity:.24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bg3d{opacity:.24}}
 /* screens flip in from below, in 3D */
 @keyframes in3d{from{opacity:0;transform:perspective(900px) translateY(30px) rotateX(-32deg) scale(.95)}to{opacity:1;transform:perspective(900px)}}
 #app>*{animation:in3d .65s cubic-bezier(.2,1.25,.4,1) backwards;transform-origin:50% 0}
@@ -2342,7 +2342,7 @@ function frame(dt){
   bx.clearRect(0,0,W,H);SC[cur].draw(bx,dt);
 }
 let last=performance.now(),running=false;
-function loop(){running=true;requestAnimationFrame(function f(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+function loop(){running=true;requestAnimationFrame(function f(now){const dt=Math.min(.05,(now-last)/1000)*.4;last=now;T+=dt;
   if(!document.hidden){if(!RM){frame(dt);tilt()}drawFx()}
   if(!RM||parts.length)requestAnimationFrame(f);else running=false})}
 scan();
