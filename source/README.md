@@ -9,7 +9,7 @@ The website at the top of this repo (`index.html`, `sw.js`) is **generated** fro
 | `tools/buildweb.py <ver>` | Turns `playnest.html` into the website `index.html` + `sw.js` (cache `playnest-v<ver>`). |
 | `tools/patches/` | One-time scripts used to add earlier features (history). |
 | `tests/` | Browser tests (Playwright + Python). `mock.py` is a fake in-memory Supabase, so tests never touch real data. |
-| `android/` | Android app wrapper: manifest, icons, prebuilt `classes.dex` (WebView + share button), and `build-apk.sh`. |
+| `android/` | Android app: manifest, icons, Java source `src/app/playnest/MainActivity.java` (WebView, share, Smart View/Cast opener, TV detection, keep-screen-on, full screen) and `build-apk.sh`. `classes.dex` is the last compiled copy. |
 
 ## Games
 Dumb Charades (Bollywood, 2 teams, one phone, offline) · Together Tales · Fun on Run · Party Sharty · Draw Drama (live) · Childhood Classics: Raja Mantri Chor Sipahi and Alphabet Panic! (Name Place Animal Thing with custom categories, live).

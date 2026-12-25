@@ -21,7 +21,7 @@ async def run():
             await aud('cast');await pg.screenshot(path=f'cast_card_{sch}.png',full_page=True)
             await pg.click("text=It's on the TV: start timer");await pg.wait_for_timeout(1600);print(' after confirm: board',await pg.evaluate("!!$('chcv')"),'timer',await T(),'| peek button hidden:',await pg.evaluate("!document.body.innerText.includes('Show word 2s')"))
             await pg.screenshot(path=f'cast_draw_{sch}.png',full_page=True)
-            await pg.evaluate("chMark(1)");await pg.wait_for_timeout(200);print(' ready screen reminder:',await pg.evaluate("document.body.innerText.includes('Stop it now')"));await aud('ready')
+            await pg.evaluate("chMark(1)");await pg.wait_for_timeout(200);print(' no warning on ready screen:',await pg.evaluate("!document.body.innerText.includes('Stop it now')"));await aud('ready')
             await pg.evaluate("chShow();chPick(CH.opts[0]);chDraw()");await pg.wait_for_timeout(200);await pg.click('text=Skip TV, start timer');await pg.wait_for_timeout(1300);print(' skip this turn -> timer',await T(),'| TV mode still on:',await pg.evaluate("CH.tvm"))
             await pg.evaluate("chMark(0);chShow();chPick(CH.opts[0]);chDraw()");await pg.wait_for_timeout(200);await pg.click('text=Turn off TV for this game');await pg.wait_for_timeout(300);print(' turn off TV -> tvm',await pg.evaluate("CH.tvm"),'timer running:',await pg.evaluate("!CH.pa"))
             await pg.evaluate("chMark(0);chShow();chPick(CH.opts[0]);chDraw()");await pg.wait_for_timeout(300);print(' next turn goes straight to drawing:',await pg.evaluate("!!$('chcv')"),'| peek back:',await pg.evaluate("document.body.innerText.includes('Show word 2s')"))

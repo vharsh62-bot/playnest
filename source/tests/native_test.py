@@ -1,0 +1,35 @@
+import asyncio,sys
+sys.path.insert(0,'/home/claude/pn/tests')
+from mock import DB,handler
+from playwright.async_api import async_playwright
+MOCK="""window.__tv=0;window.__cast=0;window.__opened=0;window.__awake=null;window.__fs=[];window.PlaynestApp={share(){},tvCount:()=>window.__tv,castState:()=>window.__cast,openCast(){window.__opened++},keepAwake(b){window.__awake=b},fullscreen(b){window.__fs.push(b)},version:()=>'2'};"""
+async def run():
+    async with async_playwright() as p:
+        b=await p.chromium.launch()
+        c=await b.new_context(viewport={'width':390,'height':844});await c.route('**/*supabase.co/**',handler);await c.add_init_script(MOCK)
+        pg=await c.new_page();e=[];pg.on('pageerror',lambda x:e.append(str(x)));await pg.goto('file:///home/claude/pn/playnest.html');await pg.wait_for_timeout(800)
+        T=lambda: pg.evaluate("($('chr-t')||{}).textContent")
+        await pg.evaluate("go('chr',{chmode:'draw'})");await pg.wait_for_timeout(200);await pg.evaluate("V.chsurf='phone';render()");await pg.click('text=Start game');await pg.wait_for_timeout(300)
+        print('full screen asked:',await pg.evaluate("__fs.slice(-1)[0]"))
+        await pg.evaluate("chDnd();chShow();chPick(CH.opts[0])");await pg.wait_for_timeout(300)
+        print('a) NO TV nearby: tap Start drawing');await pg.click('text=Start drawing');await pg.wait_for_timeout(1300)
+        print('   -> board:',await pg.evaluate("!!$('chcv')"),'| cast screen:',await pg.evaluate("!!document.querySelector('.chcast')"),'| Smart View opened:',await pg.evaluate("__opened"),'| timer',await T(),'| screen kept on:',await pg.evaluate("__awake"))
+        await pg.evaluate("chMark(1)");await pg.wait_for_timeout(1200);print('   turn over -> screen kept on:',await pg.evaluate("__awake"))
+        print('b) TV found (not sharing yet)');await pg.evaluate("__tv=1;chShow();chPick(CH.opts[0])");await pg.wait_for_timeout(200);await pg.click('text=Start drawing');await pg.wait_for_timeout(1300)
+        print('   -> Smart View opened:',await pg.evaluate("__opened"),'| card:',await pg.evaluate("(document.querySelector('.chcast b')||{}).textContent"),'| timer waits:',await T())
+        await pg.screenshot(path='nat_card.png',full_page=True)
+        print('   TV starts showing the screen...');await pg.evaluate("__cast=1");await pg.wait_for_timeout(1500)
+        print('   -> board:',await pg.evaluate("!!$('chcv')"),'| timer running:',await T())
+        print('c) turn ends while still sharing');await pg.evaluate("chMark(0)");await pg.wait_for_timeout(1000)
+        print('   -> Smart View opened to stop:',await pg.evaluate("__opened"),'| any warning card:',await pg.evaluate("!!$('chsc')||document.body.innerText.includes('Still sharing')"))
+        await pg.click("text=show me 3 options");await pg.wait_for_timeout(500)
+        print('   tap show options while TV still on -> options shown:',await pg.evaluate("CH.ph=='pick'"),'| button says:',await pg.evaluate("document.querySelector('.card .btn').textContent"))
+        await pg.screenshot(path='nat_ready.png',full_page=True)
+        await pg.evaluate("__cast=0");await pg.wait_for_timeout(700);print('   sharing stopped -> options appear by themselves:',await pg.evaluate("CH.ph=='pick'"))
+        await pg.evaluate("chPick(CH.opts[0])");await pg.wait_for_timeout(200);await pg.evaluate("__cast=1");await pg.evaluate("chFlash()");await pg.wait_for_timeout(300)
+        print('   word flash blocked while sharing:',await pg.evaluate("!document.querySelector('#app').innerText.includes(chIt(CH.pick).t)"));await pg.evaluate("__cast=0;chMark(0)")
+        print('d) TV connected before Start drawing');await pg.evaluate("chShow();chPick(CH.opts[0]);__cast=1");await pg.wait_for_timeout(200);o=await pg.evaluate("__opened");await pg.click('text=Start drawing');await pg.wait_for_timeout(1200)
+        print('   -> straight to drawing:',await pg.evaluate("!!$('chcv')"),'| timer',await T(),'| no extra Smart View:',await pg.evaluate("__opened")==o)
+        await pg.evaluate("go('land')");await pg.wait_for_timeout(1200);print('left game -> full screen off:',await pg.evaluate("__fs.slice(-1)[0]")==False,'| screen kept on:',await pg.evaluate("__awake"))
+        print('errors',e);await b.close()
+asyncio.run(run())
