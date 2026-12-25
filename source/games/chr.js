@@ -30,7 +30,7 @@ function chEnd(){const a=chAudio();if(!a)return;/* sad trombone: wah wah wah waa
     g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.05);g.gain.setValueAtTime(.3,s+d-.12);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(lp);lp.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)});
   try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){}}
 function chYay(){[523,659,784,1047].forEach((f,i)=>chTone(f,0,i*.09,.18,"triangle",.28))}
-async function chWake(on){try{if(on&&!CHWL&&navigator.wakeLock)CHWL=await navigator.wakeLock.request("screen");if(!on&&CHWL){CHWL.release();CHWL=null}}catch(e){}}
+function chWake(on){setTimeout(awkUpd,0)}
 /* ---- game flow ---- */
 const chSel=()=>{const m=CHM||"act";V.chty=V.chty||{};if(!V.chty[m])V.chty[m]=m=="draw"?["m","dobj","dani","djob","i"].filter(t=>chTyInfo(t)):["m"];return V.chty[m]};
 function chTog(t){const L=chSel(),i=L.indexOf(t);if(i>=0){if(L.length<=1)return toast("Pick at least one type");L.splice(i,1)}else L.push(t);render()}
