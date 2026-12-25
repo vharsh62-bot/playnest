@@ -14,7 +14,7 @@ async def run():
             async def aud(n):
                 await pg.evaluate("document.querySelectorAll('#app *').forEach(x=>x.style.animation='none')");bad.extend(await pg.evaluate(AUDIT,n))
             # ---- charades with all 4 types
-            await pg.evaluate("document.querySelectorAll('.tile').forEach(t=>{if(t.textContent.includes('Dumb Charades'))t.click()})");await pg.wait_for_timeout(400)
+            await pg.evaluate("gOpen('charades')");await pg.wait_for_timeout(400)
             await pg.evaluate("chTog('i');chTog('a');chTog('s')");await pg.wait_for_timeout(200);await aud('chr-setup');await pg.screenshot(path=f'c2_setup_{sch}.png',full_page=True)
             print(sch,'charades types picked:',await pg.evaluate("chSel()"))
             await pg.fill('#chr','2');await pg.evaluate("chStart()");types=set()
