@@ -38,7 +38,7 @@ async def run():
             for i in range(20):await pg.mouse.move(bx['x']+40+i*12,bx['y']+40+i*6)
             await pg.mouse.up();await pg.evaluate("chPen('#dc2626')");await pg.mouse.move(bx['x']+200,bx['y']+200);await pg.mouse.down();await pg.mouse.move(bx['x']+300,bx['y']+120);await pg.mouse.up()
             print(' strokes drawn:',await pg.evaluate("CHS.length"),'| word hidden:',await pg.evaluate("$('chpk').style.display"))
-            await pg.click('text=Show word for 2 seconds');print(' peek shows:',await pg.evaluate("$('chpk').style.display+' '+$('chpk').textContent"))
+            await pg.click('text=Show word 2s');print(' peek shows:',await pg.evaluate("$('chpk').style.display+' '+$('chpk').textContent"))
             await aud('dt-draw');await pg.screenshot(path=f'c2_ddraw_{sch}.png',full_page=True)
             await pg.evaluate("CH.t0-=106000");await pg.wait_for_timeout(500);await pg.evaluate("CH.t0-=15000");await pg.wait_for_timeout(500);print(' sounds:',await pg.evaluate("__snd.slice(-2)"),'| drawing survived:',await pg.evaluate("CHS.length"))
             await pg.evaluate("chMark(1)");print(' score:',await pg.evaluate("CH.sc"),'turn',await pg.evaluate("CH.t[CH.turn]"))

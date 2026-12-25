@@ -27,7 +27,7 @@ async def run():
                 print(f'{sch} {tag:11} hidden at start: {not a} | shown after tap: {bb} | hidden again after 2s: {not cc}')
                 if surf=='phone':
                     await pg.click('text=Start drawing');await pg.wait_for_timeout(300);print('   drawing board:',await pg.evaluate("!!$('chcv')"))
-                    await pg.click('text=Show word for 2 seconds');await pg.wait_for_timeout(300);x=await pg.evaluate("$('chpk').style.display");await pg.wait_for_timeout(2000);y=await pg.evaluate("$('chpk').style.display")
+                    await pg.click('text=Show word 2s');await pg.wait_for_timeout(300);x=await pg.evaluate("$('chpk').style.display");await pg.wait_for_timeout(2000);y=await pg.evaluate("$('chpk').style.display")
                     print('   peek while drawing:',x,'->',y,'| drawing kept:',await pg.evaluate("!!$('chcv')"))
                 await pg.evaluate("chQuit()")
             for x in bad:print('  LOW',x['s'],x['c'],x['fg'],x['bg'],x['t'])
