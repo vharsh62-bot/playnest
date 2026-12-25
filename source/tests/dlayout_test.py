@@ -17,7 +17,7 @@ async def run():
             for i in range(1,11):await pg.mouse.move(cv[0]+cv[2]*(.2+.06*i),cv[1]+cv[3]*(.2+.06*i))
             await pg.mouse.up();await pg.screenshot(path=f'dl_portrait_{sch}.png')
             bad=await pg.evaluate(AUDIT,'portrait')
-            await pg.set_viewport_size({'width':844,'height':390});await pg.wait_for_timeout(700)
+            await pg.evaluate("document.fullscreenElement&&document.exitFullscreen()");await pg.wait_for_timeout(300);await pg.set_viewport_size({'width':844,'height':390});await pg.wait_for_timeout(700)
             cv2=await box('#chcv');s=await box('.chdside');g2=await box('.chok')
             print('  LANDSCAPE board:',cv2,'| side column:',s,'| Guessed visible:',g2[1]+g2[3]<=390,'| strokes kept:',await pg.evaluate("CHS.length"))
             # drawn line should still be a 45-degree-ish diagonal (shape kept)
