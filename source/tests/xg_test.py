@@ -18,7 +18,7 @@ with sync_playwright() as p:
     g.click('#yes'); g.wait_for_timeout(700); print('awake',g.evaluate('awkNeed()'))
     print('tally',g.inner_text('#tally')); g.click('#pause'); g.click('#stop'); print(g.inner_text('#list').replace('\n',' | ')); g.click('#next')
     g.evaluate('render()'); print('kept', g.locator('#who').inner_text())
-    g.click('text=Home'); g.wait_for_timeout(300); print('closed',g.evaluate("!document.getElementById('xgo')"))
+    g.click('#xgo .back'); g.wait_for_timeout(300); print('closed',g.evaluate("!document.getElementById('xgo')"))
     for k,nm in (('dedh','Dedh Shaana'),('filmy','Filmy Shaana')):
         g.evaluate(f"gTap('{k}')"); g.click(f'text=Open {nm}'); g.wait_for_timeout(300); shot()
         g.click('[data-a=start]'); g.click('[data-a=roll]'); g.click('[data-a=clue]'); g.click('[data-a=peek]'); shot(); g.click('[data-a=yes] >> nth=0')
@@ -27,10 +27,12 @@ with sync_playwright() as p:
             if g.locator('[data-a=fy]').is_visible() if g.locator('[data-a=fy]').count() else False: g.click('[data-a=fy]')
             elif g.locator('[data-a=yes]').count(): g.locator('[data-a=yes]:enabled').first.click()
             else: g.click('[data-a=roll]')
-        print(g.inner_text('#panel h2')); g.click('text=Home'); g.wait_for_timeout(200)
+        print(g.inner_text('#panel h2')); g.click('#xgo .back'); g.wait_for_timeout(200)
     g.evaluate("go('xg',{xk:'sar'})"); g.wait_for_timeout(200); print('resumed',g.locator('#who').is_visible(), g.inner_text('#p0'))
     g.evaluate("go('land')")
     for s in ["go('chr',{chmode:'act'})","go('gsel',{k:'fun',pl:[]})","go('gsel',{k:'party',pl:[]})","go('dhome')","go('chome')","openTT()","go('land')"]:
         g.evaluate(s); g.wait_for_timeout(150); print(s,len(g.inner_text('#app')))
+    g.evaluate("go('xg',{xk:'dedh'})"); g.wait_for_timeout(200)
+    assert g.evaluate("(function(){var b=document.querySelector('#app .back');if(b){b.click();return 1}return 0})()")==1; g.wait_for_timeout(100); assert g.evaluate("V.s=='land'&&!XG")  # Android Back
     print('w',g.evaluate('document.documentElement.scrollWidth'),'errors',er)
 assert not er

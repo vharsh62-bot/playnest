@@ -790,7 +790,7 @@ return h+menu(m,1)};
 const menu=(m,c)=>`${c?`<button class="btn love" onclick="go('love',{tab:'do'})">💖 Love Boost · earn extra points</button>`:""}<button class=btn onclick="go('all',{sel:DB.me})">🏆 Group leaderboard</button>${m.org?`<button class="btn l" onclick="go('gman')">⚙️ Manage group</button>`:""}${SY.code?`<div style="margin-top:14px"><button class="btn l" onclick="cfm('leave',()=>leaveGroup())">${V.cf=="leave"?"Confirm: leave this group":"🚪 Leave group"}</button></div>`:""}`;
 function exCode(t){t=String(t||"").toUpperCase();const m=t.match(/JOIN=([A-Z0-9]{8})/)||t.match(/(?:^|\s)([A-Z0-9]{8})\s*$/)||t.match(/CODE[^A-Z0-9]*([A-Z0-9]{8})(?![A-Z0-9])/)||t.match(/(?:^|[^A-Z0-9])([A-HJ-NP-Z2-9]{8})(?![A-Z0-9])/);return m?m[1]:t.replace(/[^A-Z0-9]/g,"").slice(0,8)}
 function jcIn(el){const v=el.value;if(v.length>8||/[^A-Za-z0-9]/.test(v)){const c=exCode(v);if(c.length==8){el.value=c;toast("Group code found: "+c)}}V.jc=el.value}
-const APPV="7.5";
+const APPV="7.6";
 /* ---- keep the screen awake while any game timer runs (Android + iPhone) ---- */
 const AWK={wl:null,vid:null,on:false};
 const awkNeed=()=>{try{if(document.hidden)return false;
@@ -1094,7 +1094,7 @@ const GAMES=[
 {k:"sar",n:"Sar Pe Naam",e:"🤳",c:"#b45309",d:"Phone on your forehead, your team gives clues: 2 teams, 11 desi decks",o:"go('xg',{xk:'sar'})",x:()=>`<b>📜 How to play</b>`+HOWL("sar")},
 {k:"dedh",n:"Dedh Shaana",e:"🛺",c:"#1d4ed8",d:"The desi know-it-all race: hear the clues, shout first, get your auto home",o:"go('xg',{xk:'dedh'})",x:()=>`<b>📜 How to play</b>`+HOWL("dedh")},
 {k:"filmy",n:"Filmy Shaana",e:"🍿",c:"#be185d",d:"The Bollywood know-it-all race to the premiere: stars, films and characters",o:"go('xg',{xk:'filmy'})",x:()=>`<b>📜 How to play</b>`+HOWL("filmy")}];
-S.xg=()=>{setTimeout(()=>{if(V.s=="xg")xgOpen(V.xk)},0);return""};
+S.xg=()=>{setTimeout(()=>{if(V.s=="xg")xgOpen(V.xk)},0);return`<button class=back onclick="go('land')">🏡 Home</button>`}; /* sits under the game; the Android Back button clicks it */
 let GTP={};
 const gSel=()=>{try{const k=localStorage.getItem("pn_gsel");if(k=="none")return"";if(GAMES.some(g=>g.k==k))return k}catch(e){}return"tt"};
 function gOpen(k){const g=GAMES.find(x=>x.k==k);if(g)(new Function(g.o))()}
