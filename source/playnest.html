@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Playnest</title>
+<meta name="claude:search" content="A colourful collection of nine family party games on one home screen: group trivia, song and movie guessing, conversation cards, drawing, paper chit games, dumb charades, a forehead guessing game, and two desi trivia board races. Friends and family pick a game and play on one phone or in live rooms. Bright, playful cartoon look.">
 <style>
 :root{--bg:#f7f5ff;--card:#fff;--tx:#1b1b2f;--mu:#6b6b80;--pr:#6c47ff;--pl:#efeaff;--lv:#d6336c;--bd:#ddd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121f;--card:#1f1c2e;--tx:#f1eff9;--mu:#a29fb8;--pl:#2c2745;--bd:#3a3552}}
@@ -170,7 +171,7 @@ const rk=(a,f)=>a.map(x=>Object.assign({},x,{r:1+a.filter(y=>f(y)>f(x)).length})
 const inp=(id,ph,t,v)=>`<input id="${id}" type="${t||"text"}" placeholder="${ph}" value="${E(v||"")}">`,v=id=>$(id).value.trim(),isLate=d=>d>t_();
 let NAV=1,LASTS="";const go=(s,o)=>{V=Object.assign({s:s},o||{});NAV=1;render();scrollTo(0,0)};
 const FAMS=["home","quiz","res","love","all","manage","admin"];
-function render(){document.body.classList.remove("chd");if(V.s!="chr"&&typeof chFull=="function"&&(document.fullscreenElement||document.webkitFullscreenElement||window.PlaynestApp))chFull(0);if(V.s!="draw"){document.body.classList.remove("kb");if(typeof DG!="undefined"&&DG)dLeave()}if(V.s!="chit"&&typeof CG!="undefined"&&CG)cLeave();if(sbOn()&&(FAMS.includes(V.s)||V.s=="who")){if(!SY.code)V.s="tjoin";else if(!DB.fam)V.s=SY.ok?"tjoin":"tload"}
+function render(){if(V.s!="xg"&&typeof xgClose=="function")xgClose();document.body.classList.remove("chd");if(V.s!="chr"&&typeof chFull=="function"&&(document.fullscreenElement||document.webkitFullscreenElement||window.PlaynestApp))chFull(0);if(V.s!="draw"){document.body.classList.remove("kb");if(typeof DG!="undefined"&&DG)dLeave()}if(V.s!="chit"&&typeof CG!="undefined"&&CG)cLeave();if(sbOn()&&(FAMS.includes(V.s)||V.s=="who")){if(!SY.code)V.s="tjoin";else if(!DB.fam)V.s=SY.ok?"tjoin":"tload"}
 if(FAMS.includes(V.s)&&DB.fam){ensureMore();ensureMonths()}if(FAMS.includes(V.s)){if(!DB.fam)V.s="setup";else if(!me())V.s="who"}if(V.s=="who"&&!DB.fam)V.s="setup";{const ap=$("app"),quiet=!NAV&&LASTS==V.s,op=quiet?[...ap.querySelectorAll("details")].map(d=>d.open):[],sy=scrollY;ap.classList.toggle("quiet",quiet);ap.innerHTML=S[V.s]();if(quiet){ap.querySelectorAll("details").forEach((d,i)=>{if(op[i])d.open=true});if(scrollY!=sy)scrollTo(0,sy)}NAV=0;LASTS=V.s;packChips()}
 if(sbOn()&&SY.code&&TCTX.includes(V.s)&&roT())$("app").insertAdjacentHTML("afterbegin",`<div class=card style="border:2px solid #f97316;padding:10px 14px;font-size:14px">📡 <b>${SY.off?"No internet":"Connecting…"}</b> · ${SY.off?"You're seeing the last saved scores. Changes can't be saved until you're back online.":"Showing the last saved scores while Playnest connects."} <a href="#" style="color:var(--pr)" onclick="syncNow();return false">Try again</a></div>`)}
 const TCTX=["home","quiz","res","love","all","manage","admin","who","rename","gman","qman","gdel"],roT=()=>!SY.ok||SY.off;
@@ -779,10 +780,11 @@ return h+menu(m,1)};
 const menu=(m,c)=>`${c?`<button class="btn love" onclick="go('love',{tab:'do'})">💖 Love Boost · earn extra points</button>`:""}<button class=btn onclick="go('all',{sel:DB.me})">🏆 Group leaderboard</button>${m.org?`<button class="btn l" onclick="go('gman')">⚙️ Manage group</button>`:""}${SY.code?`<div style="margin-top:14px"><button class="btn l" onclick="cfm('leave',()=>leaveGroup())">${V.cf=="leave"?"Confirm: leave this group":"🚪 Leave group"}</button></div>`:""}`;
 function exCode(t){t=String(t||"").toUpperCase();const m=t.match(/JOIN=([A-Z0-9]{8})/)||t.match(/(?:^|\s)([A-Z0-9]{8})\s*$/)||t.match(/CODE[^A-Z0-9]*([A-Z0-9]{8})(?![A-Z0-9])/)||t.match(/(?:^|[^A-Z0-9])([A-HJ-NP-Z2-9]{8})(?![A-Z0-9])/);return m?m[1]:t.replace(/[^A-Z0-9]/g,"").slice(0,8)}
 function jcIn(el){const v=el.value;if(v.length>8||/[^A-Za-z0-9]/.test(v)){const c=exCode(v);if(c.length==8){el.value=c;toast("Group code found: "+c)}}V.jc=el.value}
-const APPV="7.1";
+const APPV="7.2";
 /* ---- keep the screen awake while any game timer runs (Android + iPhone) ---- */
 const AWK={wl:null,vid:null,on:false};
 const awkNeed=()=>{try{if(document.hidden)return false;
+  if(V.s=="xg"&&typeof XG!="undefined"&&XG&&XG.g&&XG.g.busy())return true;
   if(V.s=="chr"&&typeof CH!="undefined"&&CH&&(CH.ph=="pick"||CH.ph=="act"))return true;
   if(V.s=="draw"&&typeof DG!="undefined"&&DG&&DG.st&&!["lobby","over"].includes(DG.st.phase))return true;
   if(V.s=="chit"&&typeof CG!="undefined"&&CG&&CG.st&&!["lobby","over","results"].includes(CG.st.phase))return true}catch(e){}return false};
@@ -1057,7 +1059,10 @@ async function dCreate(){const rn=(V.drn||$("drn").value||"").trim(),nm=($("dnm"
     const w=await rpc("put_state",{p_code:code,p_state:{room:{name:rn,at:fmt(new Date()),hk:hsh(tok)},S:dBlank()},p_expected:g?g.version:0});if(w&&w.ok)ok=1}catch(e){}}
   if(!ok)return toast("Couldn't create the room. Check your internet.");
   try{localStorage.setItem("pn_dhost_"+code,tok)}catch(e){}dSetProf({n:nm,av:av});dRoomAdd(code,rn,1);openDraw(code)}
-const HOW={tt:["Create a group or join from the link. The people in it are the answer choices.","Answer fun questions about each other: <b>+10</b> each.","Pick the same person as others? Everyone who matched gets <b>10 × matches</b>.","Answers show when all have played. 💖 Love Boosts add extra points."],
+const HOW={sar:["Make 2 teams. One player holds the phone sideways on their forehead, screen facing the team.","The team acts, sings or describes the word without saying it.","Right thumb = correct, left thumb = pass. Each correct word is 1 point.","Add your own deck of family names and inside jokes."],
+dedh:["2 to 6 players or teams share one phone. The reader rolls and reads clues, hardest first.","First right shout moves the dice number. A wrong shout locks you out of that card.","Right in the first 2 clues? Move <b>2 extra</b>.","Gali: ahead 3. Jam: back 2. Fatafat: a quick question. First auto home wins. 🏠"],
+filmy:["2 to 6 players or teams share one phone. The reader rolls and reads clues, hardest first.","First right shout moves the dice number. A wrong shout locks you out of that card.","Right in the first 2 clues? Move <b>2 extra</b>.","Superhit: ahead 3. Flop: back 2. Fatafat: a quick question. First to the Premiere wins. 🎬"],
+tt:["Create a group or join from the link. The people in it are the answer choices.","Answer fun questions about each other: <b>+10</b> each.","Pick the same person as others? Everyone who matched gets <b>10 × matches</b>.","Answers show when all have played. 💖 Love Boosts add extra points."],
 fun:["Pick a game, Bollywood or Hollywood, a category and a level.","One person reads the clue, everyone shouts the answer. 🚗","Stuck? Show a hint, then reveal. Tap <b>+</b> to give points.","Works offline too."],
 party:["Pick a game and read each card out loud.","Everyone takes a turn to answer or act it out. 🥳","Reveal shows ideas. Tap <b>+</b> for the best answer.","Works offline too."],
 doodle:["Share the room link. Everyone joins with a name and avatar.","Take turns: pick a word, then draw it in 60s. 🎨","Right guess <b>+10</b>. If everyone gets it, the artist gets <b>+10</b>.","Hint after 30s. First to 100 wins. Drawings are never saved.","✨ Spell check on? Small typos still count."],
@@ -1075,7 +1080,11 @@ const GAMES=[
 {k:"party",n:"Party Sharty",e:"🥳",sh:"balloon",c:"#db2777",d:"Conversation and fun party games",o:"go('gsel',{k:'party',pl:[]})",x:()=>`<b>📜 How to play</b>`+HOWL("party")},
 {k:"doodle",n:"Draw Drama",e:"🎨",sh:"blob",c:"#0891b2",d:"Bad drawings, big laughs! Draw and guess live, or in 2 teams on one phone",o:"go('dhome')",x:()=>`<b>📜 How to play</b>`+HOWL("doodle")},
 {k:"chit",n:"Childhood Classics",e:"🎴",sh:"chit",c:"#16a34a",d:"Raja Mantri Chor Sipahi · Alphabet Panic!",o:"go('chome')",x:()=>`<h4>👑 Raja Mantri Chor Sipahi</h4>`+HOWL("rmcs")+`<h4>🔤 Alphabet Panic!</h4>`+HOWL("npat")},
-{k:"charades",n:"Dumb Charades",e:"🎬",sh:"star",c:"#dc2626",d:"Act out Bollywood movies, songs, stars and muhavare: 2 teams, one phone",o:"go('chr',{chmode:'act'})",x:()=>`<b>📜 How to play</b>`+HOWL("charades")}];
+{k:"charades",n:"Dumb Charades",e:"🎬",sh:"star",c:"#dc2626",d:"Act out Bollywood movies, songs, stars and muhavare: 2 teams, one phone",o:"go('chr',{chmode:'act'})",x:()=>`<b>📜 How to play</b>`+HOWL("charades")},
+{k:"sar",n:"Sar Pe Naam",e:"🤳",sh:"balloon",c:"#b45309",d:"Phone on your forehead, your team gives clues: 2 teams, 11 desi decks",o:"go('xg',{xk:'sar'})",x:()=>`<b>📜 How to play</b>`+HOWL("sar")},
+{k:"dedh",n:"Dedh Shaana",e:"🛺",sh:"wheel",c:"#1d4ed8",d:"The desi know-it-all race: hear the clues, shout first, get your auto home",o:"go('xg',{xk:'dedh'})",x:()=>`<b>📜 How to play</b>`+HOWL("dedh")},
+{k:"filmy",n:"Filmy Shaana",e:"🍿",sh:"blob",c:"#be185d",d:"The Bollywood know-it-all race to the premiere: stars, films and characters",o:"go('xg',{xk:'filmy'})",x:()=>`<b>📜 How to play</b>`+HOWL("filmy")}];
+S.xg=()=>{setTimeout(()=>{if(V.s=="xg")xgOpen(V.xk)},0);return""};
 let GTP={};
 const gSel=()=>{try{const k=localStorage.getItem("pn_gsel");if(k=="none")return"";if(GAMES.some(g=>g.k==k))return k}catch(e){}return"tt"};
 function gOpen(k){const g=GAMES.find(x=>x.k==k);if(g)(new Function(g.o))()}
@@ -2314,7 +2323,7 @@ SC.party={init(){const L=[],n=W<500?1:1.3;
   burst:["🎈","🎉","🎶"]};
 
 /* ---- which game are we in? ---- */
-function themeOf(){try{const s=V.s;if(s=="land")return"land";if(s=="gsel"||s=="game")return V.k=="party"?"party":"fun";if(s=="dhome"||s=="draw"||s=="chome"||s=="chit"||s=="chr")return"party";return"tales"}catch(e){return"land"}}
+function themeOf(){try{const s=V.s;if(s=="land")return"land";if(s=="gsel"||s=="game")return V.k=="party"?"party":"fun";if(s=="dhome"||s=="draw"||s=="chome"||s=="chit"||s=="chr"||s=="xg")return"party";return"tales"}catch(e){return"land"}}
 let cur=null,want="land",fade=0;
 function setTheme(){want=themeOf();document.body.classList.remove("t-land","t-tales","t-fun","t-party");document.body.classList.add("t-"+want);if(!cur){cur=want;SC[cur].init()}}
 
@@ -2389,5 +2398,652 @@ scan();
 if(RM){new MutationObserver(()=>frame(0)).observe(document.getElementById("app"),{childList:true});frame(0)}
 loop();
 })();
+</script>
+
+
+<style>
+#xgo{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#xgo>nav{flex:none;padding:6px 12px;background:var(--bg)}
+#xgo>div{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+</style>
+<template id="xg-sar"><style>
+:host{color-scheme:light dark;--bg:light-dark(#ffc21a,#3a0614);--ink:light-dark(#3b0713,#ffedc2);--red:#c8102e;--deep:#7d0a1e;--gold:#ffc21a;--cream:#fff6dc;--blue:#0b5fb0;--ok:#0b7350;--pass:#c2410c}
+:host([data-theme=light]){color-scheme:light}:host([data-theme=dark]){color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+.gb{min-height:100%;margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:Modak,"Baloo 2",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:760px;margin:auto;padding:14px 16px 40px}
+main section{display:grid;gap:18px}
+.go{background:var(--red);color:#fff;font-weight:800;font-size:22px;padding:12px 20px;width:100%;box-shadow:0 5px 0 var(--deep)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+.quiet{background:none;text-decoration:underline;text-underline-offset:4px;padding:8px 12px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><div class="gb">
+<main>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;min-height:44px}
+h1{font-size:40px}
+.truck{position:relative;margin-bottom:22px}
+.truck .crown{height:26px;background:radial-gradient(circle at 50% 100%,var(--gold) 0 7px,var(--blue) 7.5px 12px,var(--cream) 12.5px 15px,#0000 15.5px) 50% 0/30px 26px repeat-x}
+.bed{background:var(--red);border:6px solid var(--deep);border-radius:10px 10px 0 0;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.horn{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--gold);font:400 25px/1.1 Modak,sans-serif;text-align:center}
+.horn svg{width:44px;flex:none}
+.panel{background:var(--cream);color:#3b0713;border:4px solid var(--gold);outline:3px solid var(--blue);border-radius:16px;padding:10px;text-align:center;display:grid;align-content:center;gap:2px;min-height:128px}
+.panel label{font-size:15px;font-weight:700}
+.panel input{width:100%;height:48px;border:2px solid #3b0713;border-radius:10px;background:#fff;text-align:center;font-weight:800;font-size:16px;padding:0 2px}
+.panel b{font-weight:800;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+.panel .big{font-size:64px;color:var(--red)}
+.panel.on{background:var(--blue);color:#fff}.panel.on .big{color:var(--gold)}
+.bump{height:46px;background:#26262b;border-radius:0 0 8px 8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.bump i{width:44px;height:20px;border-radius:5px;background:linear-gradient(90deg,#ff9d1c 50%,#ff3b30 50%);box-shadow:inset 0 3px 0 #fff6}
+.bump span{background:var(--gold);color:#201400;border:2px solid #201400;border-radius:5px;padding:1px 12px;font-weight:800;font-size:16px}
+.truck::after,.truck::before{content:"";position:absolute;bottom:-20px;width:62px;height:22px;background:#17171a;border-radius:0 0 10px 10px}
+.truck::before{left:26px}.truck::after{right:26px}
+</style>
+<header><h1>Sar pe naam</h1></header>
+<div class="truck"><div class="crown"></div><div class="bed">
+<div class="horn"><svg viewBox="0 0 60 40" aria-hidden="true"><g id="lotus"><path fill="#ff8fb0" d="M30 38C8 38 2 26 2 18c10 0 18 6 28 20C40 24 48 18 58 18c0 8-6 20-28 20Z"/><path fill="#ffd0de" d="M30 38C16 30 12 18 15 8c9 5 14 16 15 30 1-14 6-25 15-30 3 10-1 22-15 30Z"/><path fill="#fff" d="M30 38c-8-10-8-24 0-36 8 12 8 26 0 36Z"/></g></svg><span id="horn">Horn OK please</span><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#lotus"/></svg></div>
+<div class="panel" id="p0"></div><div class="panel" id="p1"></div></div>
+<div class="bump"><i></i><span id="plate"></span><i></i></div></div>
+
+<style>
+fieldset{border:0;padding:0;margin:0}legend{font-weight:800;padding:0;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{background:var(--cream);color:#3b0713;font-weight:700;border:3px solid #3b0713}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+ol{margin:0;padding-left:1.3em}li{margin-bottom:4px}
+textarea{width:100%;min-height:120px;background:var(--cream);color:#3b0713;border:3px solid #3b0713;border-radius:12px;padding:10px;font-size:17px}
+summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+summary::before{content:"+";font-size:26px;width:26px}details[open] summary::before{content:"–"}
+</style>
+<section id="home">
+<div class="pair"><fieldset><legend>Seconds per turn</legend><div class="seg" id="secs"></div></fieldset>
+<fieldset><legend>Turns per team</legend><div class="seg" id="rounds"></div></fieldset></div>
+<button class="go" id="start">Start the game</button>
+<div><h2 style="font-size:28px;margin-bottom:8px">How to play</h2><ol>
+<li>One player holds the phone sideways on their forehead, screen facing their team.</li>
+<li>The team acts, sings or describes the word. Don’t say any part of it, or translate it.</li>
+<li>Guessed it? The player taps with their right thumb. To pass, the left thumb. Each correct word is one point.</li>
+<li>When time runs out, hand the phone to the other team.</li></ol></div>
+<details id="own"><summary>Add your own deck</summary><label for="custom">One word or name per line, at least 5. Try family members, neighbours or inside jokes.</label><textarea id="custom" placeholder="Chintu&#10;Pinky aunty&#10;Our Goa trip"></textarea></details>
+</section>
+
+<style>
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.decks button{color:#fff;text-align:left;padding:12px;display:grid;gap:4px;align-content:space-between;min-height:124px;font-weight:800;font-size:19px;line-height:1.1;border-radius:16px;box-shadow:inset 0 0 0 3px #ffffff59}
+.decks svg{width:54px;height:54px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+</style>
+<section id="hub" hidden><h2 id="who" style="font-size:32px"></h2><div class="decks" id="decks"></div>
+<div class="row"><button class="quiet" id="fix">Fix last turn</button><button class="quiet" id="quit">End game</button></div></section>
+
+<style>
+#list{display:grid;gap:8px}
+#list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:8px 14px;color:#fff;background:var(--ok);font-weight:700;min-height:50px}
+#list button.no{background:var(--cream);color:#3b0713}
+#list span:last-child{flex:none;font-size:15px}
+</style>
+<section id="result" hidden><div><h2 id="got" style="font-size:36px"></h2><p style="margin:4px 0 0">Tap a word to change it between correct and missed.</p></div><div id="list"></div><button class="go" id="next"></button></section>
+
+<style>#final{text-align:center}#final h2{font-size:46px;overflow-wrap:anywhere}#hist{display:grid;gap:6px;text-align:left}#hist div{display:grid;grid-template-columns:1fr auto;gap:12px;border-bottom:2px solid;padding:6px 0;font-weight:700}</style>
+<section id="final" hidden><h2 id="win"></h2><div id="hist"></div><button class="go" id="again">Play again</button><button class="quiet" id="extra">Play one more turn each</button></section>
+</main>
+
+<style>
+#stage{position:fixed;z-index:9;inset:0;overflow:hidden;background:var(--blue)}
+#rot{position:absolute;color:#fff;user-select:none;-webkit-user-select:none;display:grid;place-items:center}
+#rot>div{position:absolute;inset:0}
+.msg{display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:20px 8%}
+.msg .big{font-size:40px}.msg p{margin:0;font-size:18px;max-width:34em}
+.msg .go{width:auto;min-width:220px}.msg .quiet{color:#fff}
+#count{font-size:150px}
+#play{display:grid;grid-template-columns:84px minmax(0,1fr) 84px}
+#play>button{border-radius:0;font-weight:800;font-size:18px;color:#fff;height:100%;padding:4px}
+#yes{background:var(--ok)}#no{background:var(--pass)}
+#mid{display:grid;grid-template-rows:auto minmax(0,1fr) 12px;text-align:center;overflow:hidden}
+#top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
+#clock{font-size:42px;color:var(--gold);font-variant-numeric:tabular-nums}
+#top button{background:#0005;color:#fff;font-weight:700;padding:0 16px}
+#word{display:grid;place-items:center;font-weight:800;line-height:1.05;padding:0 14px;overflow:hidden}
+#bar{background:var(--gold);transform-origin:left}
+.hit{background:var(--ok)}.miss{background:var(--pass)}
+#paused{background:#3a0614}
+</style>
+<div id="stage" hidden><div id="rot">
+<div id="ready" class="msg"><div class="big" id="rt"></div><p>Hold it sideways on your forehead, screen facing your team. Right thumb for correct, left thumb to pass. On phones that allow it, nod down for correct or tip back to pass.</p><button class="go" id="begin">I’m ready</button><button class="quiet" id="back">Choose another deck</button></div>
+<div id="cd" class="msg"><div class="big" id="count" aria-live="assertive"></div></div>
+<div id="play"><button id="yes">Sahi! Correct</button><div id="mid"><div id="top"><b id="tally"></b><span class="big" id="clock"></span><button id="pause">Pause</button></div><div id="word" aria-live="assertive"></div><div id="bar"></div></div><button id="no">Pass</button></div>
+<div id="paused" class="msg"><div class="big">Chai break</div><p id="pleft"></p><button class="go" id="resume">Resume</button><button class="quiet" id="stop">End this turn</button></div>
+</div></div>
+
+</div></template>
+<template id="xg-dedh"><style>
+:host{color-scheme:light dark;--bg:light-dark(#ffc526,#141c52);--ink:light-dark(#1a1440,#fff3cf);--panel:light-dark(#1d2f9e,#26389f);--red:#d81f35;--paper:#fff8e4;--dark:#1a1440}
+:host([data-theme=light]){color-scheme:light}:host([data-theme=dark]){color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+.gb{min-height:100%;margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;min-height:46px;border-radius:12px}
+button{border:0;padding:6px 16px;font-weight:700;cursor:pointer;background:var(--paper);color:var(--dark)}
+button.go{background:var(--red);color:#fff;font-size:20px;width:100%;min-height:56px;box-shadow:0 4px 0 #860d1e}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 #860d1e}
+button.line{background:none;color:inherit;border:2px solid currentColor}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ff7ab0;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><div class="gb">
+<style>
+header{padding:18px 16px 12px;text-align:center}
+h1{font-size:clamp(38px,9vw,52px)}
+header p{margin:2px 0 0}
+main{display:grid;gap:18px;max-width:1080px;margin:auto;padding:0 16px 24px}
+#board{display:block;width:100%;border-radius:20px;border:6px solid var(--red);background:#2f9d5c}
+#board text{font-family:"Baloo 2",sans-serif;font-weight:700;text-anchor:middle}
+.auto{transition:transform .8s ease-in-out}
+#panel{background:var(--panel);color:#fff;border-radius:20px;padding:20px;align-self:start}
+#panel h2{font-size:28px;margin-bottom:8px}
+@media(min-width:800px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+</style>
+<header><h1>Dedh Shaana</h1><p>The desi know-it-all race. First to shout, first to get home.</p></header>
+<main>
+<svg id="board" viewBox="0 0 500 612" role="img" aria-label="Game board: a road of 25 spaces from the chai stall to home">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h500v140H0z"/><circle cx="135" cy="78" r="36" fill="#fff0b3"/>
+<path fill="#e87b62" d="M0 140V98h30V80q18-26 36 0v18h40V70h8V58l6-10 6 10v12h8v28h70V78q32-52 64 0v20h26V62l7-12 7 12v36h60V84h50v14h82v42z"/>
+<path fill="#247f4a" d="M0 118q90-26 190 4t310-10v40H0z"/>
+<g fill="none" stroke="#6b3b22" stroke-width="7" stroke-linecap="round"><path d="M42 134q8-40-2-76"/><path d="M330 130q-6-34 4-62"/></g>
+<g fill="none" stroke="#175c36" stroke-width="8" stroke-linecap="round"><path d="M40 58q-22-16-34 6M40 58q-10-26-30-20M40 58q14-24 32-10M40 58q24-4 28 16"/><path d="M334 68q-20-12-30 6M334 68q-6-20-24-18M334 68q14-20 28-6M334 68q20 0 22 16"/></g>
+<g id="road"></g><g id="cells"></g><g id="autos"></g>
+</svg>
+<section id="panel" aria-live="polite"></section>
+</main>
+<style>
+.rules{background:var(--red);color:#fff;padding:26px 16px 34px}
+.rules>div{max-width:1048px;margin:auto}
+.rules h2{font-size:32px;margin-bottom:10px}
+.rules ul{margin:0;padding-left:20px;display:grid;gap:6px 40px}
+@media(min-width:800px){.rules ul{grid-template-columns:1fr 1fr}}
+</style>
+<section class="rules"><div><h2>How to play</h2><ul>
+<li>Pass the phone to the reader. They roll, then read the clues aloud one by one, hardest first.</li>
+<li>Everyone else shouts. First correct answer moves the number on the dice.</li>
+<li>A wrong shout locks you out until the next card.</li>
+<li>Get it in the first two clues and you move 2 extra. That is the dedh shaana bonus.</li>
+<li>If nobody gets it, the reader moves 1.</li>
+<li>Gali shortcut: ahead 3. Traffic jam: back 2. Fatafat: one quick question, worth 2 more.</li>
+<li>The colour the reader is parked on picks the card: blue for Kaun (who), pink for Kya (what), orange for Kahan (where). On other spaces it is random.</li>
+<li>First auto to reach Ghar wins. Best with 3 to 6 players or teams.</li>
+</ul></div></section>
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(560px,100%);max-width:100%;max-height:100%;height:auto;background:var(--paper);color:var(--dark);border-radius:20px;overflow:auto}
+dialog::backdrop{background:#120d33d9}
+@media(max-width:600px){dialog{width:100%;height:100%;border-radius:0}}
+.top{color:#fff;padding:16px 18px}.top h2{font-size:32px}.top p{margin:4px 0 0}
+.in{padding:16px 18px 24px;display:grid;gap:14px}
+.in ol{margin:0;padding-left:26px;display:grid;gap:8px}.in li:last-child{font-size:20px;font-weight:700;line-height:1.3}
+.ans{background:#ffe08a;text-align:left;width:100%}
+.who{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.who b{overflow-wrap:anywhere;border-left:0}.who .yes{background:#147a43;color:#fff}.who .no{background:#eadfc0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 46px;gap:8px;align-items:center;margin-bottom:8px}
+.row input{border:0;padding:6px 12px;font-size:17px;background:var(--paper);color:var(--dark);width:100%}
+.row svg,.st svg{width:44px;height:38px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.st b{overflow-wrap:anywhere}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+<dialog id="dlg" aria-label="Clue card"></dialog>
+</div></template>
+<template id="xg-filmy"><style>
+:host{color-scheme:light dark;--bg:light-dark(#ff5c9a,#4a0830);--ink:light-dark(#2b0620,#ffe3ee);--panel:light-dark(#6d0c46,#7d1452);--red:#d81f35;--paper:#fff8e4;--dark:#2b0620}
+:host([data-theme=light]){color-scheme:light}:host([data-theme=dark]){color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+.gb{min-height:100%;margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;min-height:46px;border-radius:12px}
+button{border:0;padding:6px 16px;font-weight:700;cursor:pointer;background:var(--paper);color:var(--dark)}
+button.go{background:#ffc93c;color:#2b0620;font-size:20px;width:100%;min-height:56px;box-shadow:0 4px 0 #b37a00}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b37a00}
+button.line{background:none;color:inherit;border:2px solid currentColor}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ff7ab0;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><div class="gb">
+<style>
+header{padding:18px 16px 12px;text-align:center}
+h1{font-size:clamp(38px,9vw,52px)}
+header p{margin:2px 0 0}
+main{display:grid;gap:18px;max-width:1080px;margin:auto;padding:0 16px 24px}
+#board{display:block;width:100%;border-radius:20px;border:6px solid #ffc93c;background:#b3154f}
+#board text{font-family:"Baloo 2",sans-serif;font-weight:700;text-anchor:middle}
+.auto{transition:transform .8s ease-in-out}
+#panel{background:var(--panel);color:#fff;border-radius:20px;padding:20px;align-self:start}
+#panel h2{font-size:28px;margin-bottom:8px}
+@media(min-width:800px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+</style>
+<header><h1>Filmy Shaana</h1><p>The Bollywood know-it-all race. Shout first, reach the premiere first.</p></header>
+<main>
+<svg id="board" viewBox="0 0 500 612" role="img" aria-label="Game board: a road of 25 spaces from the audition to the premiere">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8a1a5e"/><stop offset="1" stop-color="#ff8f6b"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h500v140H0z"/>
+<path fill="#ffe9a8" opacity=".55" d="M120 140L20 0h70zM300 140L400 0h-70z"/>
+<path fill="#7d0f3f" d="M0 140v-34h40V88h34v18h30V92h26v48zM290 140V96h30v14h30V84h36v56z"/>
+<path fill="#fff8e4" stroke="#2b0620" stroke-width="3" d="M130 140V62h160v78z"/><path fill="#6d0c46" d="M146 140v-34h128v34z"/><path fill="#ffc93c" d="M194 140v-28h32v28z"/>
+<path fill="#d81f35" stroke="#ffc93c" stroke-width="4" d="M118 52h184v40H118z"/><text x="210" y="80" font-size="23" fill="#fff">HOUSEFULL</text>
+<path fill="#ffc93c" d="M210 8l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z"/>
+<path fill="#c41c3b" d="M0 0h500v12q-31 22-62 0-31 22-62 0-31 22-62 0-31 22-62 0-31 22-62 0-31 22-62 0-31 22-62 0-33 22-66 0z"/>
+<g id="road"></g><g id="cells"></g><g id="autos"></g>
+</svg>
+<section id="panel" aria-live="polite"></section>
+</main>
+<style>
+.rules{background:var(--red);color:#fff;padding:26px 16px 34px}
+.rules>div{max-width:1048px;margin:auto}
+.rules h2{font-size:32px;margin-bottom:10px}
+.rules ul{margin:0;padding-left:20px;display:grid;gap:6px 40px}
+@media(min-width:800px){.rules ul{grid-template-columns:1fr 1fr}}
+</style>
+<section class="rules"><div><h2>How to play</h2><ul>
+<li>Pass the phone to the reader. They roll, then read the clues aloud one by one, hardest first.</li>
+<li>Everyone else shouts. First correct answer moves the number on the dice.</li>
+<li>A wrong shout locks you out until the next card.</li>
+<li>Get it in the first two clues and you move 2 extra. That is the filmy shaana bonus.</li>
+<li>If nobody gets it, the reader moves 1.</li>
+<li>Superhit: ahead 3. Flop: back 2. Fatafat: one quick question, worth 2 more.</li>
+<li>The colour the reader is parked on picks the card: blue for Star, green for Film, orange for Kirdaar (character). On other spaces it is random.</li>
+<li>First to reach the Premiere wins. Best with 3 to 6 players or teams.</li>
+</ul></div></section>
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(560px,100%);max-width:100%;max-height:100%;height:auto;background:var(--paper);color:var(--dark);border-radius:20px;overflow:auto}
+dialog::backdrop{background:#120d33d9}
+@media(max-width:600px){dialog{width:100%;height:100%;border-radius:0}}
+.top{color:#fff;padding:16px 18px}.top h2{font-size:32px}.top p{margin:4px 0 0}
+.in{padding:16px 18px 24px;display:grid;gap:14px}
+.in ol{margin:0;padding-left:26px;display:grid;gap:8px}.in li:last-child{font-size:20px;font-weight:700;line-height:1.3}
+.ans{background:#ffe08a;text-align:left;width:100%}
+.who{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.who b{overflow-wrap:anywhere;border-left:0}.who .yes{background:#147a43;color:#fff}.who .no{background:#eadfc0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 46px;gap:8px;align-items:center;margin-bottom:8px}
+.row input{border:0;padding:6px 12px;font-size:17px;background:var(--paper);color:var(--dark);width:100%}
+.row svg,.st svg{width:44px;height:38px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.st b{overflow-wrap:anywhere}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+<dialog id="dlg" aria-label="Clue card"></dialog>
+</div></template>
+<script>
+/* ===== Sar Pe Naam, Dedh Shaana, Filmy Shaana: each runs in its own shadow root, so styles and ids never meet the rest of Playnest ===== */
+const XGAMES={};
+/* ---- sar ---- */
+XGAMES.sar=(R,sig)=>{
+const $=i=>R.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// id, name, colour, icon (48x48), words separated by |
+const D=[
+['film','Bollywood films','#c8102e','<path fill="#fff" d="M5 20h38v22H5z"/><path fill="#ffc21a" d="M4 12 40 4l2 8L6 20z"/><path d="m12 10 6 7m4-9 6 7m4-9 6 6" stroke="#3b0713" stroke-width="4"/><path fill="#c8102e" d="m20 25 11 6-11 6z"/>','Sholay|Dilwale Dulhania Le Jayenge|Lagaan|3 Idiots|Dangal|Mughal-e-Azam|Kuch Kuch Hota Hai|Kabhi Khushi Kabhie Gham|Dil Chahta Hai|Zindagi Na Milegi Dobara|Munna Bhai M.B.B.S.|Lage Raho Munna Bhai|Hera Pheri|Andaz Apna Apna|Gol Maal|Chak De! India|Taare Zameen Par|Rang De Basanti|Swades|Jab We Met|Queen|Barfi!|PK|Bajrangi Bhaijaan|Om Shanti Om|Devdas|Hum Aapke Hain Koun|Mr. India|Don|Deewaar|Gully Boy|Stree|Pathaan|Jawan|Padmaavat|Bajirao Mastani|Welcome|Bhool Bhulaiyaa|Krrish|Dhoom|Singham|Dabangg|Drishyam|Andhadhun|Border|Gadar|Karan Arjun|Baazigar|Maine Pyar Kiya|Yeh Jawaani Hai Deewani|Kal Ho Naa Ho|Veer-Zaara|Mother India|Anand|Chupke Chupke|English Vinglish|Piku|Golmaal|Phir Hera Pheri|Tamasha'],
+['star','Film stars','#b0174f','<path fill="#ffc21a" d="m24 3 6 14 15 1-12 10 4 15-13-8-13 8 4-15L3 18l15-1z"/>','Shah Rukh Khan|Amitabh Bachchan|Salman Khan|Aamir Khan|Rajinikanth|Sridevi|Madhuri Dixit|Deepika Padukone|Ranveer Singh|Priyanka Chopra|Hrithik Roshan|Akshay Kumar|Kajol|Aishwarya Rai|Kareena Kapoor|Ranbir Kapoor|Alia Bhatt|Govinda|Dharmendra|Hema Malini|Rekha|Rajesh Khanna|Dev Anand|Raj Kapoor|Dilip Kumar|Madhubala|Amrish Puri|Johnny Lever|Paresh Rawal|Boman Irani|Nawazuddin Siddiqui|Irrfan Khan|Anil Kapoor|Jackie Shroff|Sunny Deol|Sanjay Dutt|Mithun Chakraborty|Kamal Haasan|Prabhas|Allu Arjun|Ram Charan|Mohanlal|Mammootty|Vidya Balan|Kangana Ranaut|Katrina Kaif|Rani Mukerji|Juhi Chawla|Karisma Kapoor|Farah Khan'],
+['song','Hindi songs','#0b5fb0','<path d="M17 36V9l22-5v27" fill="none" stroke="#ffc21a" stroke-width="5"/><ellipse cx="12" cy="37" rx="8" ry="6" fill="#fff"/><ellipse cx="34" cy="32" rx="8" ry="6" fill="#fff"/>','Chaiyya Chaiyya|Lungi Dance|Sheila Ki Jawani|Munni Badnaam Hui|Kala Chashma|Jai Ho|Tujhe Dekha Toh|Kajra Re|Dola Re Dola|Ek Do Teen|Choli Ke Peeche|Mehbooba Mehbooba|Yeh Dosti|Chura Liya Hai Tumne|Mere Sapno Ki Rani|Pyaar Hua Iqrar Hua|Gallan Goodiyaan|London Thumakda|Badtameez Dil|Balam Pichkari|Ghoomar|Nagada Sang Dhol|Kesariya|Tum Hi Ho|Channa Mereya|Senorita|Koi Mil Gaya|Bole Chudiyan|Maahi Ve|Its the Time to Disco|Desi Girl|Dard-e-Disco|Chammak Challo|Fevicol Se|Chikni Chameli|Beedi|Rang Barse|Papa Kehte Hain|Pehla Nasha|Dhoom Machale|Zinda|Aankh Marey|Jhoome Jo Pathaan|Tip Tip Barsa Paani|Didi Tera Devar Deewana|Mehndi Laga Ke Rakhna|Aap Jaisa Koi|I Am a Disco Dancer|Khaike Paan Banaraswala|Lag Ja Gale'],
+['cric','Cricket','#0b7350','<path fill="#ffc21a" d="m30 3 5 3-6 11-5-3z"/><path fill="#f3d9a4" d="m22 13 9 5-13 25c-3 3-11-1-10-5z"/><circle cx="38" cy="36" r="7" fill="#e0263c"/><path d="M34 32q5 3 6 9" stroke="#fff" stroke-width="1.5" fill="none"/>','Sachin Tendulkar|Virat Kohli|M.S. Dhoni|Rohit Sharma|Kapil Dev|Sunil Gavaskar|Rahul Dravid|Sourav Ganguly|Yuvraj Singh|Virender Sehwag|Anil Kumble|Harbhajan Singh|Zaheer Khan|Jasprit Bumrah|Hardik Pandya|Ravindra Jadeja|R. Ashwin|Rishabh Pant|K.L. Rahul|Shubman Gill|Smriti Mandhana|Harmanpreet Kaur|Mithali Raj|Jhulan Goswami|Ravi Shastri|Navjot Singh Sidhu|Helicopter shot|Super over|Hat-trick|Duck|LBW|Run out|Third umpire|Free hit|Googly|Yorker|Sixer|Stumps|Wicketkeeper|Powerplay|Mumbai Indians|Chennai Super Kings|Kolkata Knight Riders|Royal Challengers|Eden Gardens|Wankhede Stadium|Gully cricket|Tennis ball|Cheerleaders|World Cup trophy|Toss|Commentator|Rain delay|Boundary'],
+['food','Khaana','#c2410c','<path fill="#e8a33d" d="M24 5c3 0 20 28 20 33 0 6-40 6-40 0C4 33 21 5 24 5z"/><path fill="#c97a1f" d="M24 5c3 0 20 28 20 33 0 3-9 4-17 4C34 32 30 16 24 5z"/><path d="m9 38 4-5 4 6 5-6 4 6 5-6 5 5" fill="none" stroke="#fff0c9" stroke-width="2"/>','Samosa|Pani puri|Vada pav|Pav bhaji|Masala dosa|Idli sambar|Butter chicken|Biryani|Chole bhature|Rajma chawal|Dal makhani|Paneer tikka|Gulab jamun|Jalebi|Rasgulla|Rasmalai|Kaju katli|Gajar ka halwa|Kulfi|Falooda|Lassi|Masala chai|Filter coffee|Dhokla|Khandvi|Thepla|Undhiyu|Poha|Upma|Aloo paratha|Naan|Tandoori roti|Papad|Aam ka achaar|Raita|Mango|Jackfruit|Coconut water|Sugarcane juice|Paan|Maggi|Bhel puri|Pakora|Litti chokha|Momos|Hakka noodles|Fish curry|Dahi vada|Misal pav|Modak|Laddoo|Soan papdi|Bhindi|Karela|Green chilli|Malai kofta|Kebab|Puran poli|Payasam|Hajmola'],
+['ghar','Desi ghar','#8a3b12','<path fill="#d9dde2" d="M6 20h30v18q0 5-5 5H11q-5 0-5-5z"/><path fill="#aeb5bd" d="M26 20h10v18q0 5-5 5h-5z"/><path fill="#26262b" d="M4 15h42v6H4z"/><path fill="#e0263c" d="M17 8h8v7h-8z"/><path d="M21 6q-4-3 0-5m6 7q5-1 5-5" stroke="#fff" stroke-width="2.5" fill="none"/>','Pressure cooker|Steel dabba|Masala box|Rolling pin|Hawai chappal|Mosquito racket|Bucket and mug|Jhaadu|Ceiling fan|Inverter|Plastic chair|Remote in plastic cover|Biscuit tin full of thread|Fridge magnet|Water filter|Mixer grinder|Tiffin box|Pickle jar|Charpai|Swing in the balcony|Sofa cover|Old newspapers|Raddiwala|Doodhwala|Dhobi|Kaamwali bai|Watchman|Society meeting|Nosy aunty|Sharma ji ka beta|Mummy ka phone call|Papa switching off lights|Dadi ki kahani|Joint family|Wedding album|Arranged marriage|Rishta|Baraat|Mehndi|Saat phere|Vidaai|Sangeet dance|DJ wale babu|Shagun envelope|Hair oil champi|Haldi doodh|Vicks VapoRub|Boroline|Kabza|Saree|Lungi|Kurta pyjama|Bindi|Mangalsutra|Payal|Evil eye lemon and chilli|Agarbatti|Tulsi plant|Report card|Tuition class'],
+['fest','Festivals','#a61b6b','<path fill="#ffc21a" d="M24 2c8 10 9 15 6 20-3 4-9 4-12 0-3-5-2-10 6-20z"/><path fill="#fff" d="M24 12c4 5 3 9 0 10-3-1-4-5 0-10z"/><path fill="#e07a3a" d="M3 25h42c-2 12-11 18-21 18S5 37 3 25z"/><path fill="#ffd9a0" d="M3 25h42l-2 5H5z"/>','Diwali|Holi|Raksha Bandhan|Ganesh Chaturthi|Navratri|Durga Puja|Dussehra|Eid|Christmas|Onam|Pongal|Baisakhi|Lohri|Makar Sankranti|Janmashtami|Karwa Chauth|Mahashivratri|Bihu|Chhath Puja|Guru Nanak Jayanti|Gudi Padwa|Ugadi|Republic Day parade|Independence Day|Kumbh Mela|Pushkar camel fair|Firecrackers|Sparkler|Diya|Rangoli|Pichkari|Gulaal|Bhang|Water balloon|Rakhi|Dandiya sticks|Garba|Dahi handi|Kite flying|Manjha|Dhol|Burning Ravana|Snake boat race|Pookalam|Bonfire|Mithai box|Card party|Diwali cleaning|Dhanteras gold|Lantern|New clothes|Eidi|Sevaiyan|Visarjan|Prasad|Marigold garland|Bhangra|Jhanki'],
+['place','Places','#0f6a8a','<path fill="#ffe2ae" d="M6 14h36v29H6z"/><path fill="#d6a45c" d="M4 10h40v5H4zM9 4h6v7H9zM33 4h6v7h-6z"/><path fill="#0f6a8a" d="M16 43V29a8 8 0 0 1 16 0v14zM9 43V32q3-4 5 0v11zM34 43V32q3-4 5 0v11z"/>','Taj Mahal|Gateway of India|India Gate|Red Fort|Qutub Minar|Hawa Mahal|Charminar|Golden Temple|Lotus Temple|Victoria Memorial|Howrah Bridge|Mysore Palace|Ajanta caves|Khajuraho|Hampi|Konark Sun Temple|Statue of Unity|Marine Drive|Juhu Beach|Dharavi|Chandni Chowk|Connaught Place|Dal Lake|Leh Ladakh|Shimla|Manali|Darjeeling|Ooty|Goa|Kerala backwaters|Kanyakumari|Andaman Islands|Rann of Kutch|Thar Desert|Sundarbans|Varanasi ghats|Rishikesh|Haridwar|Kedarnath|Vaishno Devi|Tirupati|Jaipur|Udaipur|Jaisalmer|Mumbai|Delhi|Kolkata|Chennai|Bengaluru|Hyderabad|Pondicherry|Cherrapunji|Kaziranga|Himalayas|Ganga|Wagah border|Rashtrapati Bhavan|Sabarmati Ashram|Jantar Mantar|Jog Falls'],
+['road','On the street','#26262b','<path fill="#ffc21a" d="M8 17Q9 6 20 6h12q9 0 10 13z"/><path fill="#128a5f" d="M5 25h38v13H5z"/><path fill="#bfe6ff" d="M10 17h11v9H8zM25 17h14l2 9H25z"/><circle cx="13" cy="39" r="5" fill="#fff"/><circle cx="35" cy="39" r="5" fill="#fff"/>','Auto rickshaw|Cycle rickshaw|Bullock cart|Local train|Rajdhani Express|Upper berth|Ticket collector|Chaiwala|Coolie|Traffic police|Traffic jam|Pothole|Speed breaker|Cow on the road|Stray dog|Monkey stealing food|Snake charmer|Street barber|Shoe polish|Paanwala|Dabbawala|Vegetable cart|Bargaining|Petrol pump|Scooter|Royal Enfield|Ambassador car|Maruti 800|Tata truck|Horn OK Please|Three on one bike|Family on a scooter|Dhaba|Tea stall|Kirana store|Sabzi mandi|Astrologer|Fortune telling parrot|Balloon seller|Kulfi cart|Wedding procession on the road|Brass band|Political rally|Loudspeaker|Film poster|Monsoon flood|Umbrella|Power cut|UPI QR code|Metro card|Toll booth|Overloaded bus|Bus conductor|Railway platform|Level crossing|Pigeon feeding|Morning walk uncles|Laughter club|Chor bazaar|Tempo'],
+['epic','Epics and legends','#9a5a00','<path d="M12 3q26 21 0 42" fill="none" stroke="#ffc21a" stroke-width="5"/><path d="M12 3v42" stroke="#fff" stroke-width="1.5"/><path d="M4 24h34" stroke="#fff" stroke-width="3"/><path fill="#fff" d="m46 24-11-6v12z"/>','Rama|Sita|Lakshmana|Hanuman|Ravana|Kumbhakarna|Shurpanakha|Jatayu|Krishna|Radha|Arjuna|Bhima|Yudhishthira|Draupadi|Karna|Duryodhana|Shakuni|Bhishma|Dronacharya|Ekalavya|Abhimanyu|Gandhari|Dhritarashtra|Kunti|Ganesha|Shiva|Parvati|Durga|Lakshmi|Saraswati|Vishnu|Narada|Vikram aur Betaal|Tenali Raman|Birbal|Akbar|Panchatantra|Golden deer|Bow and arrow|Chariot|Game of dice|Sudarshan Chakra|Trishul|Flute|Peacock feather|Butter thief|Lanka on fire|Bridge to Lanka|Sanjeevani mountain|Swayamvar|Vanvaas|Chakravyuh|Rani Lakshmibai|Shivaji Maharaj|Maharana Pratap|Ashoka|Prithviraj Chauhan|Tipu Sultan|Chanakya|Mirabai'],
+['tv','TV and ads','#5b3a8c','<path d="m16 3 8 9 8-9" fill="none" stroke="#fff" stroke-width="3"/><path fill="#c98a4b" d="M4 12h40v28H4z"/><path fill="#d8f3ff" d="M8 16h24v20H8z"/><circle cx="38" cy="20" r="3" fill="#fff"/><circle cx="38" cy="30" r="3" fill="#fff"/><path fill="#c98a4b" d="M9 40h6v5H9zM33 40h6v5h-6z"/>','Kaun Banega Crorepati|Taarak Mehta Ka Ooltah Chashmah|CID|Bigg Boss|Indian Idol|Ramayan|Mahabharat|Shaktimaan|Kyunki Saas Bhi Kabhi Bahu Thi|Kahaani Ghar Ghar Kii|Sarabhai vs Sarabhai|Khichdi|Dekh Bhai Dekh|Hum Paanch|Office Office|Malgudi Days|Byomkesh Bakshi|Aahat|Naagin|Balika Vadhu|Anupamaa|Koffee with Karan|The Kapil Sharma Show|Shark Tank India|MasterChef India|Roadies|Splitsvilla|Dance India Dance|Jhalak Dikhhla Jaa|Khatron Ke Khiladi|Antakshari|Crime Patrol|Sacred Games|Mirzapur|Panchayat|The Family Man|Scam 1992|Kota Factory|Chhota Bheem|Motu Patlu|Doordarshan|Chitrahaar|Daya, darwaza tod do|Jethalal|Daya Ben|Gopi Bahu washing a laptop|Amul girl|Nirma washing powder|Fevicol|Parle-G|Rasna|Vodafone ZooZoo|Dairy Milk|Lijjat Papad|Bournvita|Saas-bahu drama|News anchor shouting|Breaking news|Commercial break|Live cricket']
+];
+const icon=p=>`<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">${p.replace(/<(path|circle|ellipse) (?![^>]*fill=)/g,'<$1 fill="none" ')}</svg>`;
+const mixIcon='<path fill="#fff" d="m24 4 19 10v20L24 45 5 34V14z"/><path fill="#ffd9a0" d="m24 24 19-10v20L24 45z"/><circle cx="24" cy="14" r="4" fill="#c8102e"/><circle cx="14" cy="29" r="3.5" fill="#c8102e"/><circle cx="30" cy="34" r="3" fill="#c8102e"/><circle cx="37" cy="24" r="3" fill="#c8102e"/>', ownIcon='<path fill="#ffc21a" d="m34 4 10 10-26 26-10-10z"/><path fill="#fff" d="m8 30 10 10L4 44z"/><path fill="#e0263c" d="m34 4 10 10-5 5-10-10z"/>';
+const KEY='sar-pe-naam';
+let S={v:1,names:['Mumbai Masala','Dilli Dhamaka'],secs:60,rounds:3,total:6,first:0,screen:'home',hist:[],used:[],custom:'',deck:'',res:[],word:'',left:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const own=()=>[...new Set(S.custom.split('\n').map(x=>x.trim()).filter(Boolean))];
+const words=id=>id==='own'?own():id==='mix'?D.flatMap(d=>d[4].split('|')):D.find(d=>d[0]===id)[4].split('|');
+const dname=id=>id==='own'?'Our own deck':id==='mix'?'Sab mix':D.find(d=>d[0]===id)[1];
+const pts=r=>r.filter(x=>x.ok).length, team=()=>(S.first+S.hist.length)%2;
+const score=t=>S.hist.reduce((a,h)=>a+(h.t===t?pts(h.res):0),0);
+const nm=t=>S.names[t].trim()||'Team '+(t+1);
+const draw=()=>{const pool=words(S.deck);let free=pool.filter(w=>!S.used.includes(w));
+  if(!free.length){const now=S.res.map(r=>r.w);S.used=S.used.filter(w=>!pool.includes(w));free=pool.filter(w=>!now.includes(w));if(!free.length)free=pool}
+  const w=free[Math.random()*free.length|0];S.used.push(w);return w};
+
+// sound and screen
+let ac,lock;
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch{}};
+const beep=(...n)=>{if(!ac)return;n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.21)})};
+const buzz=n=>{try{navigator.vibrate?.(n)}catch{}};
+
+function truck(){
+  const home=S.screen==='home',fin=S.screen==='final';
+  for(const t of [0,1]){const p=$('p'+t);
+    p.className='panel'+(!home&&!fin&&team()===t?' on':'');
+    if(home){if(!$('name'+t)){p.innerHTML=`<label for="name${t}">Team ${t+1}</label><input id="name${t}" maxlength="18" autocomplete="off">`;$('name'+t).value=S.names[t];$('name'+t).oninput=e=>{S.names[t]=e.target.value;save()}}}
+    else p.innerHTML=`<b>${esc(nm(t))}</b><span class="big">${score(t)}</span>`}
+  $('plate').textContent=home?'2 teams':fin?'Full time':`Turn ${Math.min((S.hist.length>>1)+1,S.total/2)} of ${S.total/2}`;
+}
+function seg(id,opts){$(id).innerHTML=opts.map(o=>`<button id="${id}${o}" aria-pressed="${S[id]===o}">${o}</button>`).join('');opts.forEach(o=>$(id+o).onclick=()=>{S[id]=o;save();seg(id,opts);$(id+o).focus()})}
+function show(s){S.screen=s;save();
+  const st=['ready','cd','play','paused'].includes(s);
+  $('stage').hidden=!st;
+  for(const i of ['ready','cd','play','paused'])$(i).hidden=i!==s;
+  for(const i of ['home','hub','result','final'])$(i).hidden=i!==s;
+  if(st){size();if(s==='ready')$('rt').textContent=nm(team())+', '+dname(S.deck);if(s==='paused')$('pleft').textContent=Math.ceil(S.left/1000)+' seconds left, '+pts(S.res)+' correct so far';return}
+  try{lock?.release()}catch{}
+  truck();R.host.scrollTop=0;
+  if(s==='home'){seg('secs',[60,90,120]);seg('rounds',[2,3,5]);$('custom').value=S.custom}
+  if(s==='hub'){$('who').textContent=nm(team())+', pick a deck';$('fix').hidden=!S.hist.length;$('quit').textContent='End game';
+    const all=[['mix','Sab mix','#7d0a1e',mixIcon],...(own().length>=5?[['own','Our own deck','#0b5fb0',ownIcon]]:[]),...D];
+    $('decks').innerHTML=all.map(d=>`<button data-d="${d[0]}" style="background:${d[2]}">${icon(d[3])}<span>${d[1]}</span></button>`).join('')}
+  if(s==='result')results();
+  if(s==='final'){const a=score(0),b=score(1);
+    $('win').textContent=a===b?'It’s a tie!':nm(a>b?0:1)+' jeet gaye!';
+    $('hist').innerHTML=S.hist.map(h=>`<div><span>${esc(nm(h.t))}, ${esc(dname(h.d))}</span><span>${pts(h.res)}</span></div>`).join('');
+    $('extra').textContent=a===b?'Break the tie: one more turn each':'Play one more turn each'}
+}
+function results(){const n=pts(S.res),last=S.hist.length+1>=S.total;
+  $('got').textContent=`${n} point${n===1?'':'s'} for ${nm(team())}`;
+  $('list').innerHTML=S.res.map((r,i)=>`<button data-i="${i}" class="${r.ok?'':'no'}"><span>${esc(r.w)}</span><span>${r.ok?'Correct':'Missed'}</span></button>`).join('');
+  $('next').textContent=last?'See who won':'Save, then pass to '+nm(1-team())}
+
+// turn: the stage lies sideways when the screen is upright
+function size(){const b=$('stage'),r=$('rot'),w=b.clientWidth,h=b.clientHeight,up=h>w;
+  r.style.cssText=up?`width:${h}px;height:${w}px;left:${w}px;top:0;transform-origin:0 0;transform:rotate(90deg)`:`width:${w}px;height:${h}px;left:0;top:0`;fit()}
+function fit(){const e=$('word');if($('play').hidden||!e.clientWidth)return;let f=110;do{e.style.fontSize=f+'px';f-=4}while(f>20&&(e.scrollWidth>e.clientWidth||e.scrollHeight>e.clientHeight))}
+const ro=new ResizeObserver(()=>{if(!$('stage').hidden)size()});ro.observe($('stage'));
+let tick,end,busy=false,heard,cdT;
+function word(w){$('word').textContent=w;fit()}
+function paint(){const s=Math.ceil(S.left/1000);$('clock').textContent=s;$('bar').style.transform=`scaleX(${Math.max(0,S.left/(S.secs*1000))})`;$('tally').textContent=pts(S.res)+' correct'}
+function run(){show('play');busy=false;$('mid').className='';word(S.word);end=performance.now()+S.left;heard=99;paint();clearInterval(tick);
+  tick=setInterval(()=>{S.left=end-performance.now();const s=Math.ceil(S.left/1000);if(S.left<=0)return over();if(s<=5&&s<heard){heard=s;beep(880)}paint()},100)}
+function over(){clearInterval(tick);if(!busy&&S.word)S.res.push({w:S.word,ok:false});S.word='';busy=true;S.left=0;paint();$('mid').className='miss';word('Time’s up!');beep(392,330,262);buzz(500);setTimeout(()=>show('result'),1300)}
+function mark(ok){if(busy||S.screen!=='play')return;busy=true;S.res.push({w:S.word,ok});S.word='';
+  $('mid').className=ok?'hit':'miss';word(ok?'Sahi!':'Pass');ok?beep(660,990):beep(300);buzz(ok?80:30);paint();
+  setTimeout(()=>{if(S.screen!=='play'||S.left<=0)return;S.word=draw();busy=false;$('mid').className='';word(S.word);save()},550)}
+function pause(){if(S.screen!=='play'||S.left<=0)return;clearInterval(tick);if(!S.word)S.word=draw();show('paused')}
+function count(n){show('cd');$('count').textContent=n;beep(n?523:1046);if(n>1)cdT=setTimeout(()=>count(n-1),900);else cdT=setTimeout(run,900)}
+
+$('start').onclick=()=>{S.hist=[];S.total=S.rounds*2;show('hub')};
+$('custom').oninput=e=>{S.custom=e.target.value;save()};
+$('decks').onclick=e=>{const b=e.target.closest('button');if(b){S.deck=b.dataset.d;show('ready')}};
+$('back').onclick=()=>show('hub');
+$('begin').onclick=()=>{wake();armed=false;try{DeviceOrientationEvent.requestPermission?.().catch(()=>{})}catch{}S.res=[];S.word=draw();S.left=S.secs*1000;count(3)};
+$('yes').onpointerdown=e=>{e.preventDefault();mark(true)};$('no').onpointerdown=e=>{e.preventDefault();mark(false)};
+$('yes').onclick=e=>{if(!e.detail)mark(true)};$('no').onclick=e=>{if(!e.detail)mark(false)};
+addEventListener('keydown',e=>{if(!R.host.isConnected)return;if(e.key==='ArrowLeft')mark(true);if(e.key==='ArrowRight')mark(false);if(e.key==='Escape')pause()},{signal:sig});
+// nod down = correct, tip back = pass, on phones that report how they are held
+let armed=false;addEventListener('deviceorientation',e=>{if(e.beta==null||S.screen!=='play')return;const r=Math.PI/180,n=Math.cos(e.beta*r)*Math.cos(e.gamma*r);if(Math.abs(n)<.35)armed=true;else if(armed&&!busy&&Math.abs(n)>.7){armed=false;mark(n<0)}},{signal:sig});
+$('pause').onclick=pause;$('resume').onclick=()=>{wake();run()};
+$('stop').onclick=()=>{S.word='';show('result')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;if(S.screen==='cd'){clearTimeout(cdT);show('paused')}else pause()},{signal:sig});
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.res[i].ok=!S.res[i].ok;save();results();$('list').children[i].focus()};
+$('next').onclick=()=>{S.hist.push({t:team(),d:S.deck,res:S.res});S.res=[];show(S.hist.length>=S.total?'final':'hub')};
+$('fix').onclick=()=>{const h=S.hist.pop();S.deck=h.d;S.res=h.res;show('result')};
+$('quit').onclick=()=>{if($('quit').textContent==='End game')$('quit').textContent='Tap again to end game';else show('home')};
+$('again').onclick=()=>{S.first=1-S.first;show('home')};
+$('extra').onclick=()=>{S.total+=2;show('hub')};
+
+function start(d){let o=d&&d.v===1?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(o&&o.v===1)S={...S,...o};
+  if(S.screen==='play'||S.screen==='cd'){if(S.left>0){S.word=S.word||draw();S.screen='paused'}else S.screen='result'}
+  show(S.screen);document.fonts?.ready.then(fit)}
+start();
+return{busy:()=>['cd','play'].includes(S.screen),stop(){if(S.screen==='cd'){clearTimeout(cdT);show('paused')}else pause();clearInterval(tick);ro.disconnect()}};
+};
+/* ---- dedh ---- */
+XGAMES.dedh=(R,sig)=>{
+const CAT={who:['Kaun?','Who am I?','#1c5fd1'],what:['Kya?','What am I?','#cf2374'],where:['Kahan?','Where am I?','#b94a00']};
+const CARDS={
+who:[
+['Mahatma Gandhi',['I trained as a lawyer in London.','I spent about 21 years living in South Africa.','I was nominated for the Nobel Peace Prize five times and never won.','In 1930 I walked about 240 miles to the sea.','My birthday, 2 October, is a national holiday.','People call me Bapu, and my face is on Indian banknotes.']],
+['Sachin Tendulkar',['I was named after a music composer.','I made my international debut at 16, in Pakistan.','I was the first sportsperson to receive the Bharat Ratna.','My jersey number was 10.','I scored 100 international centuries.','I am cricket\'s Master Blaster from Mumbai.']],
+['A. P. J. Abdul Kalam',['As a boy I helped distribute newspapers.','I was born in Rameswaram.','I led the project behind India\'s SLV-3 rocket.','I played the veena and loved teaching students.','I wrote Wings of Fire.','I was the Missile Man who became President.']],
+['Rani Lakshmibai',['I was born in Varanasi and named Manikarnika.','My childhood nickname was Manu.','The British refused to accept my adopted son as heir.','I was trained in riding and swordplay.','I died fighting near Gwalior in 1858.','I was the Queen of Jhansi.']],
+['Birbal',['My birth name was Mahesh Das.','I died in 1586 on a military campaign.','I was counted among nine jewels.','In a famous tale, I cook khichdi over a fire that is far too low.','I am known for answering impossible questions.','I was the witty adviser in Akbar\'s court.']],
+['Shah Rukh Khan',['I was born in New Delhi in 1965.','I played a young soldier in the TV series Fauji.','I co-own the Kolkata Knight Riders.','My house is called Mannat.','My signature pose is arms spread wide.','I played Raj in DDLJ, and they call me King Khan.']],
+['Ravana',['I was a scholar and a devotee of Shiva.','I am often linked with the veena.','Kumbhakarna, the great sleeper, was my brother.','I travelled in a flying chariot, the Pushpaka Vimana.','Giant effigies of me burn on Dussehra.','I was the ten-headed king of Lanka.']],
+['Lata Mangeshkar',['I was born in Indore in 1929.','I was the eldest of five musical siblings.','I sang at London\'s Royal Albert Hall in 1974.','I received the Bharat Ratna in 2001.','You heard me in countless films but rarely saw me. Asha is my sister.','I was the Nightingale of India.']],
+['Kalpana Chawla',['I was born in Karnal, Haryana.','I studied aeronautical engineering in Chandigarh.','I earned a PhD in Colorado.','I first went to work above the clouds in 1997.','I flew on the shuttle Columbia.','I was the first woman of Indian origin in space.']],
+['Mother Teresa',['I was born in Skopje in 1910.','I first joined an order of nuns based in Ireland.','I taught at a school in Calcutta.','I founded the Missionaries of Charity.','I won the Nobel Peace Prize in 1979.','I wore a white sari with a blue border.']],
+['Aryabhata',['I was born in 476 CE.','I wrote my great work in verse.','I said the Earth spins on its axis.','I gave pi as roughly 3.1416.','People often link my name with the story of zero.','India\'s first satellite, launched in 1975, was named after me.']],
+['Mary Kom',['I come from a farming family in Manipur.','I kept winning world titles after becoming a mother.','I have served in the Rajya Sabha.','Priyanka Chopra played me in a film.','I won an Olympic bronze in London in 2012.','I am a six-time world champion boxer.']]],
+what:[
+['Pressure cooker',['My ancestor was a 17th-century "steam digester".','I have a rubber ring that always goes missing.','I have a safety valve.','Hawkins and Prestige are two of my famous makers.','I turn hard dal soft in minutes.','Mummy counts my whistles.']],
+['Auto-rickshaw',['My cousins are found in Bangkok, Cairo and Colombo.','I have a handlebar, not a steering wheel.','I have no proper doors.','My meter is somehow always "not working".','I squeeze through gaps no car would try.','I have three wheels and you are racing in me now.']],
+['Mango',['I belong to the same plant family as the cashew.','Pakistan and the Philippines also claim me as a national fruit.','The paisley shape is often compared to mine.','I become panna, pickle and papad.','I am worth waiting for all summer.','Alphonso, Langda and Dasheri are my varieties.']],
+['Samosa',['My ancestors came from Persia and Central Asia.','Ibn Battuta described a version of me at the Delhi court.','I have three corners.','I often turn up at office parties and railway stations.','I am usually filled with potato and peas.','I am deep fried and love green chutney.']],
+['Chess',['My early form was called chaturanga.','I travelled from India to Persia.','I once had chariots and elephants.','I am played on 64 squares.','Viswanathan Anand was world champion at me.','I end with checkmate.']],
+['The monsoon',['My English name traces back to the Arabic for season.','Newspapers track my arrival every year.','I usually reach Kerala around 1 June.','Farmers wait for me and commuters curse me.','I am the best excuse for chai and pakoras.','I bring months of rain.']],
+['Tiffin box (dabba)',['My English name was once slang for a light meal.','A 2013 film with Irrfan Khan is built around a mix-up with me.','I am often round, steel and stacked.','I have clips that must be shut tight.','I leak sambar into school bags.','Mumbai\'s dabbawalas deliver me.']],
+['Rangoli',['I have many names, including alpana, muggu and kolam.','I am usually made on the floor.','In many Tamil homes I appear fresh each morning.','I can be made of rice flour, flowers or powder.','I am often drawn around a grid of dots.','I decorate doorsteps in bright colours at Diwali.']],
+['Sari',['I am one of the world\'s oldest garments still in daily use.','I need no stitching.','I can be draped in dozens of regional styles.','Kanjivaram and Banarasi are types of me.','My loose end is called the pallu.','I am roughly five to nine yards of cloth.']],
+['Turmeric (haldi)',['I belong to the ginger family.','I grow underground.','My active compound is curcumin.','I have a whole pre-wedding ceremony.','Your grandmother stirs me into hot milk.','I stain everything yellow.']],
+['Kabaddi',['I need no bat, ball or net.','I became an Asian Games sport in 1990.','I have seven players a side on the mat.','My professional league began in 2014.','One raider goes in alone and must get back.','You chant my name in one breath.']],
+['The rupee',['My name comes from a Sanskrit word linked with silver.','Sher Shah Suri issued a famous silver version of me.','I was once worth 16 annas.','I went decimal in 1957.','I got my own symbol in 2010.','A hundred paise make one of me.']]],
+where:[
+['Taj Mahal',['I took about 20 years to build.','My gardens are divided into four.','I am closed to tourists on Fridays.','I stand beside the Yamuna.','I seem to change colour with the light.','I am the white marble tomb in Agra.']],
+['Goa',['I was under Portuguese rule until 1961.','I am India\'s smallest state by area.','Feni is made here from cashew apples.','The remains of St Francis Xavier are kept here.','The friends in Dil Chahta Hai holiday here.','I am famous for beaches and parties.']],
+['Varanasi',['Buddha gave his first sermon just outside me.','Shehnai master Bismillah Khan made me his home.','I am famous for silk saris and paan.','I am also called Kashi.','I have more than 80 ghats.','Crowds watch the evening Ganga aarti here.']],
+['Mumbai',['I was once seven islands.','I was part of a Portuguese princess\'s dowry.','My favourite snack is vada pav.','I have a curved seafront called the Queen\'s Necklace.','My local trains are packed beyond belief.','I am the home of Bollywood.']],
+['Golden Temple',['I have entrances on all four sides.','You step down to enter me.','My kitchen feeds tens of thousands free every day.','I stand in the middle of a sacred pool.','I am the holiest gurdwara in Sikhism.','I am covered in gold, in Amritsar.']],
+['Jaipur',['I was founded in 1727.','I was planned on a grid.','I have the world\'s largest stone sundial.','Amber Fort is close by.','The Hawa Mahal is my most photographed front.','I am the Pink City, capital of Rajasthan.']],
+['Kerala',['Vasco da Gama landed on my coast in 1498.','Kathakali was born here.','I am famous for very high literacy.','Snake boats race here around Onam.','You can sleep on a houseboat in my backwaters.','My tourism slogan is God\'s Own Country.']],
+['Ladakh',['I am a cold desert.','I became a Union Territory in 2019.','Khardung La is one of my high passes.','Butter tea and momos keep you warm here.','The ending of 3 Idiots was filmed at my Pangong lake.','My main town is Leh.']],
+['Hyderabad',['I was founded in 1591.','I am known as a city of pearls.','Golconda Fort stands on my edge.','Ramoji Film City is nearby.','My landmark has four minarets.','My biryani starts arguments.']],
+['Kolkata',['I was the capital of British India until 1911.','I have India\'s oldest running tram network.','The Indian Museum is here.','I will argue with Odisha about the rosogolla.','Howrah Bridge brings people into me.','I am world famous for Durga Puja.']],
+['Bengaluru',['Kempe Gowda founded me in the 1500s.','I had electric street lights back in 1905.','Lalbagh is one of my famous gardens.','I am home to ISRO\'s headquarters.','My traffic is a national joke.','I am India\'s Silicon Valley.']],
+['Red Fort',['Shah Jahan built me.','I once held the Peacock Throne.','My main entrance is the Lahori Gate.','Chandni Chowk begins across from me.','The Prime Minister raises the flag here on 15 August.','I am the big red sandstone fort in Delhi.']]]};
+const QUICK=[['How many spokes are on the Ashoka Chakra?','24'],['What is India\'s national animal?','Bengal tiger'],['Who wrote India\'s national anthem?','Rabindranath Tagore'],['In which year did India first win the men\'s Cricket World Cup?','1983'],['Which state is the largest by area?','Rajasthan'],['What is the main flour in a dhokla or a pakora?','Besan (gram flour)'],['Which state celebrates Bihu?','Assam'],['What is India\'s national bird?','Peacock'],['How many zeros are in one crore?','7'],['Who is Basanti\'s horse in Sholay?','Dhanno'],['What is the capital of Tamil Nadu?','Chennai'],['Republic Day falls on which date?','26 January'],['Which mission landed near the Moon\'s south pole in 2023?','Chandrayaan-3'],['What does "chai" mean in English?','Tea'],['In the Mahabharata, how many Pandava brothers are there?','5']];
+const SPEC={3:'fast',5:'gali',10:'jam',12:'fast',13:'gali',18:'jam',19:'fast',22:'jam'};
+const COL=['#e02b3c','#2b6be4','#8b35c9','#f07a13','#0b9a9a','#e83e96'];
+const $=i=>R.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const auto=c=>`<path d="M5 28V13Q6 4 17 4h12q6 0 9 9l5 9v8H5z" fill="${c}" stroke="#1a1440" stroke-width="2"/><path d="M5 13Q6 4 17 4h12q5 0 8 7z" fill="#ffd23c" stroke="#1a1440" stroke-width="2"/><path d="M10 14h9v8h-9zM23 14h11l3 8H23z" fill="#dff4ff"/><circle cx="41" cy="25" r="2.4" fill="#fff3a0"/><g fill="#1a1440"><circle cx="13" cy="31" r="5.5"/><circle cx="36" cy="31" r="5.5"/></g><g fill="#fff"><circle cx="13" cy="31" r="2"/><circle cx="36" cy="31" r="2"/></g>`;
+const pic=c=>`<svg viewBox="0 0 46 38" aria-hidden="true">${auto(c)}</svg>`;
+const xy=i=>{const r=Math.floor(i/5),k=i%5;return[50+100*(r%2?4-k:k),560-r*94]};
+const kind=i=>SPEC[i]||(i===0||i===24?'':['who','what','where'][i%3]);
+let S,undo=[],peek=false,fresh=()=>({phase:'setup',players:['Chintu','Pinky','Bunty','Dolly'].map((n,i)=>({n,c:i,p:0})),reader:0,decks:{},card:null,msg:''});
+
+// Board
+let d='';for(let i=0;i<25;i++)d+=(i?'L':'M')+xy(i).join(' ');
+$('road').innerHTML=`<path d="${d}" fill="none" stroke="#33304a" stroke-width="66" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffe27a" stroke-width="3" stroke-dasharray="12 10"/>`;
+$('cells').innerHTML=Array.from({length:25},(_,i)=>{const[x,y]=xy(i),k=kind(i),c=CAT[k];
+ const f=c?c[2]:{fast:'#ffd23c',gali:'#d8f5c8',jam:'#d81f35'}[k]||'#fff8e4';
+ const t=c?c[0]:{fast:'Fatafat',gali:'Gali +3',jam:'Jam −2'}[k]||(i?'Ghar':'Start');
+ return `<rect x="${x-37}" y="${y-27}" width="74" height="54" rx="12" fill="${f}" stroke="#fff8e4" stroke-width="3"/><text x="${x}" y="${y+6}" font-size="17" fill="${c||k==='jam'?'#fff':'#1a1440'}">${t}</text>`}).join('')+
+ `<path d="M412 156V118l38-30 38 30v38z" fill="#fff8e4" stroke="#1a1440" stroke-width="3"/><path d="M402 122l48-40 48 40" fill="none" stroke="#d81f35" stroke-width="9" stroke-linecap="round"/><path d="M440 156v-26q10-12 20 0v26z" fill="#1d2f9e"/>`;
+
+const save=()=>{try{localStorage.setItem('dedh1',JSON.stringify(S))}catch{}};
+const mark=()=>{undo.push(JSON.stringify(S));if(undo.length>30)undo.shift()};
+const draw=(k,n)=>{let a=S.decks[k];if(!a||!a.length){a=S.decks[k]=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}return a.pop()};
+const next=()=>{S.reader=(S.reader+1)%S.players.length};
+const step=(i,n)=>{const p=S.players[i];p.p=Math.max(0,Math.min(24,p.p+n));if(p.p===24){S.phase='over';S.win=i;return true}};
+function win(i,n,note){ // move, then resolve the space once
+ const p=S.players[i];S.card=null;
+ S.msg=`${p.n} moves ${n}${note||''}.`;
+ if(step(i,n))return;
+ const k=SPEC[p.p];
+ if(k==='gali'){S.msg+=' Gali shortcut, ahead 3!';step(i,3)}
+ if(k==='jam'){S.msg+=' Traffic jam, back 2.';step(i,-2)}
+ if(k==='fast'){S.card={t:'fast',q:draw('fast',QUICK.length),i};return}
+ next();
+}
+function board(){
+ const g=$('autos'),at={};
+ if(g.children.length!==S.players.length||g.dataset.c!==S.players.map(p=>p.c).join())g.innerHTML=S.players.map(p=>`<g class="auto">${auto(COL[p.c])}</g>`).join(''),g.dataset.c=S.players.map(p=>p.c).join();
+ S.players.forEach((p,i)=>{const n=at[p.p]=(at[p.p]??-1)+1,[x,y]=xy(p.p);g.children[i].style.transform=`translate(${x-44+(n%3)*21}px,${y-42+Math.floor(n/3)*34}px)`});
+}
+function panel(){
+ const P=$('panel'),list=()=>S.players.map(p=>`<div class="st">${pic(COL[p.c])}<b>${esc(p.n)}</b><span>${p.p===24?'Home':24-p.p+' to go'}</span></div>`).join('');
+ if(S.phase==='setup')P.innerHTML=`<h2>Who is playing?</h2><p style="margin:0 0 12px">Swap in your own names or teams.</p>`+S.players.map((p,i)=>`<div class="row">${pic(COL[p.c])}<input id="name${i}" data-i="${i}" maxlength="16" value="${esc(p.n)}" aria-label="Player ${i+1} name"><button data-a="del" data-i="${i}" aria-label="Remove ${esc(p.n)}" style="padding:0" ${S.players.length<3?'disabled':''}>×</button></div>`).join('')+`<div class="btns" style="margin-bottom:14px"><button class="line" data-a="add" ${S.players.length>5?'disabled':''}>Add player</button></div><button class="go" data-a="start">Start the race</button>`;
+ else if(S.phase==='over')P.innerHTML=`<h2>${esc(S.players[S.win].n)} is home first!</h2><p>Certified dedh shaana. Everyone else makes the chai.</p>${list()}<div class="btns"></div><button class="go" data-a="again">Play again</button><div class="btns"><button class="line" data-a="undo" ${undo.length?'':'disabled'}>Undo</button></div>`;
+ else P.innerHTML=`<h2>${esc(S.players[S.reader].n)} reads</h2><p style="margin:0 0 12px">${esc(S.msg||'Take the phone and keep the card hidden.')}</p><button class="go" data-a="roll">Roll and draw a card</button><div style="margin-top:14px">${list()}</div><div class="btns"><button class="line" data-a="undo" ${undo.length?'':'disabled'}>Undo</button><button class="line" data-a="again">New game</button></div>`;
+}
+function card(){
+ const D=$('dlg'),c=S.card;
+ if(!c){if(D.open)D.close();D.innerHTML='';return}
+ const ans=a=>`<button class="ans" data-a="peek">${peek?'Answer: '+esc(a):'Reader only: tap to see the answer'}</button>`;
+ if(c.t==='fast'){const[q,a]=QUICK[c.q];D.innerHTML=`<div class="top" style="background:#d81f35"><h2>Fatafat!</h2><p>Only ${esc(S.players[c.i].n)} answers. Five seconds, no thinking.</p></div><div class="in"><div style="font-size:24px;font-weight:700;line-height:1.25">${esc(q)}</div>${ans(a)}<button class="go" data-a="fy">Right, move 2 more</button><button class="line" data-a="fn">Wrong or too slow</button></div>`}
+ else{const[a,cl]=CARDS[c.t][c.q],k=CAT[c.t];
+ D.innerHTML=`<div class="top" style="background:${k[2]}"><h2>${k[0]} ${k[1]}</h2><p>Dice: ${c.n}. ${c.k<=2?`Worth ${c.n+2} steps right now.`:`Worth ${c.n} step${c.n>1?'s':''}.`}</p></div><div class="in"><ol>${cl.slice(0,c.k).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${ans(a)}${c.k<cl.length?`<button class="go" data-a="clue">Next clue (${cl.length-c.k} left)</button>`:''}${S.players.map((p,i)=>i===S.reader?'':`<div class="who"><b>${esc(p.n)}${c.out.includes(i)?' (locked)':''}</b><button class="yes" data-a="yes" data-i="${i}" ${c.out.includes(i)?'disabled':''}>Got it</button><button class="no" data-a="no" data-i="${i}" ${c.out.includes(i)?'disabled':''}>Wrong</button></div>`).join('')}<button class="line" data-a="none">Nobody got it</button></div>`}
+ if(!D.open)D.showModal();
+}
+const render=()=>{board();panel();card();save()};
+const ACT={
+ add(){const u=S.players.map(p=>p.c);S.players.push({n:'Player '+(S.players.length+1),c:COL.findIndex((_,i)=>!u.includes(i)),p:0})},
+ del(i){S.players.splice(i,1)},
+ start(){S.players.forEach((p,i)=>{p.n=p.n.trim()||'Player '+(i+1);p.p=0});S.phase='play';S.reader=0;S.msg='';undo=[]},
+ roll(){mark();peek=false;const k=kind(S.players[S.reader].p),t=CAT[k]?k:['who','what','where'][Math.floor(Math.random()*3)];S.card={t,q:draw(t,CARDS[t].length),n:1+Math.floor(Math.random()*6),k:1,out:[]}},
+ clue(){S.card.k++},
+ peek(){peek=!peek},
+ yes(i){const c=S.card,b=c.k<=2?2:0;peek=false;win(i,c.n+b,b?', bonus included':'')},
+ no(i){S.card.out.push(i);if(S.card.out.length===S.players.length-1)ACT.none()},
+ none(){const a=CARDS[S.card.t][S.card.q][0],r=S.reader;peek=false;win(r,1);S.msg=`It was ${a}. `+S.msg},
+ fy(){const i=S.card.i;S.card=null;peek=false;S.msg=`${S.players[i].n} nailed the Fatafat, 2 more.`;if(!step(i,2))next()},
+ fn(){S.msg=`The answer was ${QUICK[S.card.q][1]}.`;S.card=null;peek=false;next()},
+ undo(){if(undo.length)S=JSON.parse(undo.pop())},
+ again(){if(S.phase==='play'&&!S.sure){S.sure=1;S.msg='Tap New game once more to end this race.';return}S.phase='setup';S.sure=0;S.card=null;S.msg='';S.players.forEach(p=>p.p=0);undo=[]}
+};
+R.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(a!=='again')S.sure=0;ACT[a](+b.dataset.i);render();if($('dlg').open&&a==='roll')$('dlg').scrollTop=0});
+R.addEventListener('input',e=>{if(e.target.dataset.i){S.players[e.target.dataset.i].n=e.target.value;save()}});
+$('dlg').addEventListener('cancel',e=>e.preventDefault());
+const start=h=>{let s=h?.players?h:null;if(!s)try{s=JSON.parse(localStorage.getItem('dedh1'))}catch{}S=s?.players?.length>1?s:fresh();render()};
+start();
+return{busy:()=>S.phase==='play',stop(){}};
+};
+/* ---- filmy ---- */
+XGAMES.filmy=(R,sig)=>{
+const CAT={who:['Star?','Who am I?','#1c5fd1'],what:['Film?','Which film am I?','#0b7a6f'],where:['Kirdaar?','Which character am I?','#a8480a']};
+const CARDS={
+who:[
+['Amitabh Bachchan',['My father was a famous Hindi poet.','All India Radio is said to have turned down my voice.','I was badly injured filming Coolie in 1982.','I host Kaun Banega Crorepati.','My film name was very often Vijay.','I was the Angry Young Man, and I am Big B.']],
+['Shah Rukh Khan',['I started out in TV serials.','My first film release was Deewana in 1992.','I played obsessive villains in Darr and Baazigar.','I was a hockey coach in Chak De! India.','Fans gather outside my house, Mannat.','I am King Khan, arms wide open.']],
+['Aamir Khan',['I was a child actor in Yaadon Ki Baaraat.','I usually stay away from film award shows.','I hosted the TV show Satyamev Jayate.','I directed and acted in Taare Zameen Par.','I played a wrestling father in Dangal.','They call me Mr Perfectionist.']],
+['Salman Khan',['My father co-wrote Sholay.','Maine Pyar Kiya made me a star.','I started the Being Human charity.','I always wear a turquoise bracelet.','I host Bigg Boss.','I am Bhai, and my shirt rarely survives the film.']],
+['Madhuri Dixit',['I trained in Kathak as a child.','My first film was Abodh in 1984.','I married a doctor and lived in Denver.','I played Chandramukhi in 2002.','I was the heroine of Tezaab and Beta.','Ek Do Teen made me a star, and I am the Dhak Dhak girl.']],
+['Sridevi',['I began as a child actor in the south.','I starred opposite Kamal Haasan in Sadma.','I played twins in Chaalbaaz.','I made a comeback in English Vinglish.','Janhvi Kapoor is my daughter.','I was the snake woman in Nagina and the reporter in Mr. India.']],
+['Deepika Padukone',['I was born in Copenhagen.','My father was a badminton champion.','I set up a mental health foundation.','My first Hindi film was Om Shanti Om.','I played Piku, Mastani and Padmavati.','I am married to Ranveer Singh.']],
+['Priyanka Chopra',['I was born in Jamshedpur.','I won Miss World in 2000.','I played a girl with autism in Barfi!','I led the American TV series Quantico.','I married Nick Jonas.','I am the Desi Girl.']],
+['Rajesh Khanna',['I came into films through a talent contest.','My bungalow was called Aashirwad.','I married Dimple Kapadia.','I played a dying man full of life in Anand.','Fans called me Kaka.','I am known as Hindi cinema\'s first superstar.']],
+['A. R. Rahman',['I was born with the name Dilip.','I wrote advertising jingles early on.','My first film score was Roja.','My home base is Chennai.','I composed for Lagaan, Taal and Dil Se.','I won two Oscars for Slumdog Millionaire.']],
+['Helen',['I was born in Burma.','My family fled to India during the Second World War.','I am a dancer who appeared in hundreds of films.','I married the writer Salim Khan.','I danced to Mehbooba Mehbooba in Sholay.','I was the queen of Bollywood cabaret.']],
+['Akshay Kumar',['I was born Rajiv Bhatia.','I worked in Bangkok before films.','I am trained in martial arts.','I am famous for waking up very early.','I played Raju in Hera Pheri.','I am the Khiladi.']]],
+what:[
+['Sholay',['I was shot in rocky country near Bengaluru.','I was released on 15 August 1975.','Salim-Javed wrote me.','A trick coin decides the big moments.','A chatty tonga driver steals scenes.','I have Jai, Veeru and Gabbar.']],
+['Dilwale Dulhania Le Jayenge',['I was Aditya Chopra\'s first film as director.','I came out in 1995.','Maratha Mandir in Mumbai showed me for decades.','My story starts in London and tours Europe.','I made mustard fields romantic.','I end with Simran running for a train.']],
+['Lagaan',['I was filmed near Bhuj in Gujarat.','I am set in 1893.','I was nominated for an Oscar.','My villagers are waiting for rain.','The prize is three years without tax.','It all comes down to a cricket match with the British.']],
+['3 Idiots',['I am loosely based on a Chetan Bhagat novel.','I came out in 2009.','My strict professor is nicknamed Virus.','Two friends go searching for a third.','I made fun of rote learning.','I star Rancho, Farhan and Raju.']],
+['Mughal-e-Azam',['I took more than a decade to make.','I was released in 1960.','I was later turned into full colour.','I have a dazzling song in a palace of mirrors.','An emperor goes to war with his son.','I tell the love story of Salim and Anarkali.']],
+['Mother India',['I was released in 1957.','Mehboob Khan directed me.','I was India\'s first Oscar-nominated film.','My two leads married after a fire on set.','A cruel moneylender ruins my family.','Nargis plays a mother who shoots her own son.']],
+['Kuch Kuch Hota Hai',['I was Karan Johar\'s first film as director.','I came out in 1998.','A mother leaves behind letters for her daughter.','A little girl plays matchmaker at a summer camp.','I sold a lot of friendship bands.','My triangle is Rahul, Anjali and Tina.']],
+['Kabhi Khushi Kabhie Gham',['I came out in 2001.','My tagline is about loving your parents.','My second half moves to London.','An adopted son is thrown out for marrying for love.','My heroes arrive by helicopter.','I am the Raichand family saga, short name K3G.']],
+['Andaz Apna Apna',['I did poorly in cinemas and became a cult hit.','I came out in 1994.','Two liars chase the same rich girl.','I have identical twins, one good and one bad.','I am the famous Aamir and Salman comedy.','Crime Master Gogo is in me.']],
+['Hera Pheri',['I am a remake of a Malayalam film.','I came out in 2000.','Priyadarshan directed me.','A wrong number starts the trouble.','My broke heroes try to cash in on a kidnapping.','My trio is Raju, Shyam and Baburao.']],
+['Dangal',['I was a giant hit in China.','I came out in 2016.','My lead actor gained a lot of weight for me.','I am set in Haryana.','Girls get their hair cut and golgappas banned.','A father trains his daughters to wrestle.']],
+['Zindagi Na Milegi Dobara',['Zoya Akhtar directed me.','I came out in 2011.','I am built around a bachelor trip.','Each friend picks one adventure sport.','I have a giant tomato fight.','Three friends drive across Spain.']]],
+where:[
+['Gabbar Singh',['There is a reward of 50,000 rupees on my head.','I live among rocks.','I chew tobacco.','I punish my own men with a game of chance.','I cut off Thakur\'s arms.','I am the dacoit from Sholay.']],
+['Mogambo',['I run things from a secret island.','I love medals and gold braid.','I have an acid pit.','Amrish Puri played me.','I want a formula for invisibility.','I am the villain of Mr. India, and I am easily pleased.']],
+['Munna Bhai',['I turn my home into a fake hospital for my father\'s visits.','I get into medical college by cheating.','I fall for a doctor.','My cure is a jaadu ki jhappi.','In the sequel I start seeing Gandhi.','My best friend is Circuit.']],
+['Baburao',['I run a struggling garage.','I rent rooms to people who do not pay.','I wear very thick glasses.','I tie a dhoti and lose my temper.','Paresh Rawal plays me.','I share Hera Pheri with Raju and Shyam.']],
+['Geet',['I come from a big family in Bhatinda.','I plan to run away to Manali.','I miss a train at Ratlam.','I never, ever stop talking.','I am my own favourite person.','Kareena Kapoor plays me in Jab We Met.']],
+['Simran',['I live in London with a strict father.','I dream about a man I have never met.','I am promised to Kuljeet in Punjab.','I miss a train in Europe.','I keep Karva Chauth for the man I love.','Raj pulls me on to the train at the end.']],
+['Basanti',['I drive for a living.','I live in Ramgarh.','I say I do not like to talk too much. Nobody agrees.','I am made to dance on broken glass.','Hema Malini plays me.','My mare is Dhanno and my man is Veeru.']],
+['Devdas',['I came from a Bengali novel.','K. L. Saigal and Dilip Kumar both played me.','I am the son of a rich landlord.','I lose my childhood love because of family pride.','A courtesan, Chandramukhi, falls for me.','I drink myself to death at Paro\'s gate.']],
+['Chulbul Pandey',['I have a complicated relationship with my stepfather.','I work in Uttar Pradesh.','I hang my sunglasses on the back of my collar.','My wife is Rajjo.','I call myself Robin Hood.','I am the moustached policeman in Dabangg.']],
+['Kabir Khan',['I once captained India.','I missed a penalty against Pakistan.','People called me a traitor.','I make a squad from many states play as one.','I give a speech about seventy minutes.','I coach the women\'s team in Chak De! India.']],
+['Rancho',['I love machines and hate rote learning.','I studied under another boy\'s name.','I help deliver a baby with homemade equipment.','I later run a school in Ladakh.','My real name is Phunsukh Wangdu.','I am Aamir Khan in 3 Idiots.']],
+['Poo',['I grew up in Chandni Chowk.','My full name is Pooja.','I rule my college in London.','I give boys marks out of ten.','My big sister is Anjali.','I am Kareena Kapoor in K3G.']]]};
+const QUICK=[['What was India\'s first talkie, released in 1931?','Alam Ara'],['Who directed Kabhi Khushi Kabhie Gham?','Karan Johar'],['Which Khan stars in Bajrangi Bhaijaan?','Salman Khan'],['Which award statue is nicknamed the Black Lady?','Filmfare Award'],['Chaiyya Chaiyya was danced on top of what?','A train'],['Which song from RRR won an Oscar?','Naatu Naatu'],['Who directed the 2002 Devdas?','Sanjay Leela Bhansali'],['Who directs the Golmaal comedy series that began in 2006?','Rohit Shetty'],['Who is Munna Bhai\'s sidekick?','Circuit'],['What was the first full-length Indian feature film, from 1913?','Raja Harishchandra'],['Which actor plays the alien in PK?','Aamir Khan'],['In which city is Gully Boy set?','Mumbai'],['In Queen, which city does Rani visit first?','Paris'],['Who is Jai\'s best friend in Sholay?','Veeru'],['Who plays the lead in Pushpa, the Telugu hit that swept India?','Allu Arjun']];
+const SPEC={3:'fast',5:'gali',10:'jam',12:'fast',13:'gali',18:'jam',19:'fast',22:'jam'};
+const COL=['#e02b3c','#2b6be4','#8b35c9','#f07a13','#0b9a9a','#e83e96'];
+const $=i=>R.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const auto=c=>`<rect x="4" y="13" width="38" height="22" rx="3" fill="${c}" stroke="#2b0620" stroke-width="2"/><path d="M4 11L40 1l2 7L6 18z" fill="#fff" stroke="#2b0620" stroke-width="2"/><path d="M12 9l6-2 4 6-6 2zM25 5l6-2 4 6-6 2z" fill="#2b0620"/><path d="M23 18l2 5 5 .4-4 3.4 1.300 5-4.300-2.700-4.300 2.700 1.300-5-4-3.400 5-.4z" fill="#fff"/>`;
+const pic=c=>`<svg viewBox="0 0 46 38" aria-hidden="true">${auto(c)}</svg>`;
+const xy=i=>{const r=Math.floor(i/5),k=i%5;return[50+100*(r%2?4-k:k),560-r*94]};
+const kind=i=>SPEC[i]||(i===0||i===24?'':['who','what','where'][i%3]);
+let S,undo=[],peek=false,fresh=()=>({phase:'setup',players:['Chintu','Pinky','Bunty','Dolly'].map((n,i)=>({n,c:i,p:0})),reader:0,decks:{},card:null,msg:''});
+
+// Board
+let d='';for(let i=0;i<25;i++)d+=(i?'L':'M')+xy(i).join(' ');
+$('road').innerHTML=`<path d="${d}" fill="none" stroke="#3a0a2c" stroke-width="66" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffe27a" stroke-width="3" stroke-dasharray="12 10"/>`;
+$('cells').innerHTML=Array.from({length:25},(_,i)=>{const[x,y]=xy(i),k=kind(i),c=CAT[k];
+ const f=c?c[2]:{fast:'#ffd23c',gali:'#d8f5c8',jam:'#d81f35'}[k]||'#fff8e4';
+ const t=c?c[0]:{fast:'Fatafat',gali:'Hit +3',jam:'Flop −2'}[k]||(i?'Premiere':'Audition');
+ return `<rect x="${x-37}" y="${y-27}" width="74" height="54" rx="12" fill="${f}" stroke="#fff8e4" stroke-width="3"/><text x="${x}" y="${y+5}" font-size="15" fill="${c||k==='jam'?'#fff':'#2b0620'}">${t}</text>`}).join('')+
+ `<path d="M414 156v-52q36-34 72 0v52z" fill="#ffc93c" stroke="#2b0620" stroke-width="3"/><path d="M426 156v-46q24-20 48 0v46z" fill="#d81f35"/><path d="M450 108l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff8e4"/>`;
+
+const save=()=>{try{localStorage.setItem('filmy1',JSON.stringify(S))}catch{}};
+const mark=()=>{undo.push(JSON.stringify(S));if(undo.length>30)undo.shift()};
+const draw=(k,n)=>{let a=S.decks[k];if(!a||!a.length){a=S.decks[k]=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}return a.pop()};
+const next=()=>{S.reader=(S.reader+1)%S.players.length};
+const step=(i,n)=>{const p=S.players[i];p.p=Math.max(0,Math.min(24,p.p+n));if(p.p===24){S.phase='over';S.win=i;return true}};
+function win(i,n,note){ // move, then resolve the space once
+ const p=S.players[i];S.card=null;
+ S.msg=`${p.n} moves ${n}${note||''}.`;
+ if(step(i,n))return;
+ const k=SPEC[p.p];
+ if(k==='gali'){S.msg+=' Superhit, ahead 3!';step(i,3)}
+ if(k==='jam'){S.msg+=' Flop, back 2.';step(i,-2)}
+ if(k==='fast'){S.card={t:'fast',q:draw('fast',QUICK.length),i};return}
+ next();
+}
+function board(){
+ const g=$('autos'),at={};
+ if(g.children.length!==S.players.length||g.dataset.c!==S.players.map(p=>p.c).join())g.innerHTML=S.players.map(p=>`<g class="auto">${auto(COL[p.c])}</g>`).join(''),g.dataset.c=S.players.map(p=>p.c).join();
+ S.players.forEach((p,i)=>{const n=at[p.p]=(at[p.p]??-1)+1,[x,y]=xy(p.p);g.children[i].style.transform=`translate(${x-44+(n%3)*21}px,${y-42+Math.floor(n/3)*34}px)`});
+}
+function panel(){
+ const P=$('panel'),list=()=>S.players.map(p=>`<div class="st">${pic(COL[p.c])}<b>${esc(p.n)}</b><span>${p.p===24?'Premiere':24-p.p+' to go'}</span></div>`).join('');
+ if(S.phase==='setup')P.innerHTML=`<h2>Who is playing?</h2><p style="margin:0 0 12px">Swap in your own names or teams.</p>`+S.players.map((p,i)=>`<div class="row">${pic(COL[p.c])}<input id="name${i}" data-i="${i}" maxlength="16" value="${esc(p.n)}" aria-label="Player ${i+1} name"><button data-a="del" data-i="${i}" aria-label="Remove ${esc(p.n)}" style="padding:0" ${S.players.length<3?'disabled':''}>×</button></div>`).join('')+`<div class="btns" style="margin-bottom:14px"><button class="line" data-a="add" ${S.players.length>5?'disabled':''}>Add player</button></div><button class="go" data-a="start">Lights, camera, start</button>`;
+ else if(S.phase==='over')P.innerHTML=`<h2>${esc(S.players[S.win].n)} is the superstar!</h2><p>Straight to the red carpet. Everyone else gets the popcorn.</p>${list()}<div class="btns"></div><button class="go" data-a="again">Play again</button><div class="btns"><button class="line" data-a="undo" ${undo.length?'':'disabled'}>Undo</button></div>`;
+ else P.innerHTML=`<h2>${esc(S.players[S.reader].n)} reads</h2><p style="margin:0 0 12px">${esc(S.msg||'Take the phone and keep the card hidden.')}</p><button class="go" data-a="roll">Roll and draw a card</button><div style="margin-top:14px">${list()}</div><div class="btns"><button class="line" data-a="undo" ${undo.length?'':'disabled'}>Undo</button><button class="line" data-a="again">New game</button></div>`;
+}
+function card(){
+ const D=$('dlg'),c=S.card;
+ if(!c){if(D.open)D.close();D.innerHTML='';return}
+ const ans=a=>`<button class="ans" data-a="peek">${peek?'Answer: '+esc(a):'Reader only: tap to see the answer'}</button>`;
+ if(c.t==='fast'){const[q,a]=QUICK[c.q];D.innerHTML=`<div class="top" style="background:#d81f35"><h2>Fatafat!</h2><p>Only ${esc(S.players[c.i].n)} answers. Five seconds, no thinking.</p></div><div class="in"><div style="font-size:24px;font-weight:700;line-height:1.25">${esc(q)}</div>${ans(a)}<button class="go" data-a="fy">Right, move 2 more</button><button class="line" data-a="fn">Wrong or too slow</button></div>`}
+ else{const[a,cl]=CARDS[c.t][c.q],k=CAT[c.t];
+ D.innerHTML=`<div class="top" style="background:${k[2]}"><h2>${k[0]} ${k[1]}</h2><p>Dice: ${c.n}. ${c.k<=2?`Worth ${c.n+2} steps right now.`:`Worth ${c.n} step${c.n>1?'s':''}.`}</p></div><div class="in"><ol>${cl.slice(0,c.k).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${ans(a)}${c.k<cl.length?`<button class="go" data-a="clue">Next clue (${cl.length-c.k} left)</button>`:''}${S.players.map((p,i)=>i===S.reader?'':`<div class="who"><b>${esc(p.n)}${c.out.includes(i)?' (locked)':''}</b><button class="yes" data-a="yes" data-i="${i}" ${c.out.includes(i)?'disabled':''}>Got it</button><button class="no" data-a="no" data-i="${i}" ${c.out.includes(i)?'disabled':''}>Wrong</button></div>`).join('')}<button class="line" data-a="none">Nobody got it</button></div>`}
+ if(!D.open)D.showModal();
+}
+const render=()=>{board();panel();card();save()};
+const ACT={
+ add(){const u=S.players.map(p=>p.c);S.players.push({n:'Player '+(S.players.length+1),c:COL.findIndex((_,i)=>!u.includes(i)),p:0})},
+ del(i){S.players.splice(i,1)},
+ start(){S.players.forEach((p,i)=>{p.n=p.n.trim()||'Player '+(i+1);p.p=0});S.phase='play';S.reader=0;S.msg='';undo=[]},
+ roll(){mark();peek=false;const k=kind(S.players[S.reader].p),t=CAT[k]?k:['who','what','where'][Math.floor(Math.random()*3)];S.card={t,q:draw(t,CARDS[t].length),n:1+Math.floor(Math.random()*6),k:1,out:[]}},
+ clue(){S.card.k++},
+ peek(){peek=!peek},
+ yes(i){const c=S.card,b=c.k<=2?2:0;peek=false;win(i,c.n+b,b?', bonus included':'')},
+ no(i){S.card.out.push(i);if(S.card.out.length===S.players.length-1)ACT.none()},
+ none(){const a=CARDS[S.card.t][S.card.q][0],r=S.reader;peek=false;win(r,1);S.msg=`It was ${a}. `+S.msg},
+ fy(){const i=S.card.i;S.card=null;peek=false;S.msg=`${S.players[i].n} nailed the Fatafat, 2 more.`;if(!step(i,2))next()},
+ fn(){S.msg=`The answer was ${QUICK[S.card.q][1]}.`;S.card=null;peek=false;next()},
+ undo(){if(undo.length)S=JSON.parse(undo.pop())},
+ again(){if(S.phase==='play'&&!S.sure){S.sure=1;S.msg='Tap New game once more to end this game.';return}S.phase='setup';S.sure=0;S.card=null;S.msg='';S.players.forEach(p=>p.p=0);undo=[]}
+};
+R.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(a!=='again')S.sure=0;ACT[a](+b.dataset.i);render();if($('dlg').open&&a==='roll')$('dlg').scrollTop=0});
+R.addEventListener('input',e=>{if(e.target.dataset.i){S.players[e.target.dataset.i].n=e.target.value;save()}});
+$('dlg').addEventListener('cancel',e=>e.preventDefault());
+const start=h=>{let s=h?.players?h:null;if(!s)try{s=JSON.parse(localStorage.getItem('filmy1'))}catch{}S=s?.players?.length>1?s:fresh();render()};
+start();
+return{busy:()=>S.phase==='play',stop(){}};
+};
+
+let XG=null;
+function xgOpen(k){if(XG&&XG.k==k)return;xgClose();
+  if(!$("xgfont")){const l=document.createElement("link");l.id="xgfont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&family=Rozha+One&display=swap";document.head.appendChild(l)}
+  const o=document.createElement("div");o.id="xgo";o.innerHTML=`<nav><button class="back hb" onclick="go('land')">🏡 Home <span style="font-weight:600;opacity:.75">(game is saved)</span></button></nav><div></div>`;
+  const h=o.lastChild,th=document.documentElement.dataset.theme;if(th)h.dataset.theme=th;
+  document.body.appendChild(o);document.body.style.overflow="hidden";
+  const R=h.attachShadow({mode:"open"}),ab=new AbortController();R.appendChild($("xg-"+k).content.cloneNode(true));
+  XG={k:k,o:o,ab:ab,g:null};XG.g=XGAMES[k](R,ab.signal)}
+function xgClose(){if(!XG)return;const x=XG;XG=null;try{x.g&&x.g.stop()}catch(e){}x.ab.abort();x.o.remove();document.body.style.overflow=""}
 </script>
 </body></html>
