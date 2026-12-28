@@ -10,7 +10,9 @@ with sync_playwright() as p:
         global n; n+=1
     g.evaluate("gTap('sar')"); g.wait_for_timeout(300); shot()
     g.click('text=Open Sar Pe Naam'); g.wait_for_timeout(300); shot()
-    g.click('#start'); g.click('[data-d=film]'); g.click('#begin'); g.wait_for_timeout(3000)
+    opts=lambda:g.eval_on_selector_all('#mult button','b=>b.map(x=>+x.textContent)')
+    assert opts()==[3,6,9]; g.click('#more'); assert opts()==[4,8,12]; g.click('#less'); g.click('#mult2')
+    g.click('#start'); assert 'of 6' in g.inner_text('#plate'); g.click('[data-d=film]'); g.click('#begin'); g.wait_for_timeout(3000)
     tilt=lambda b_,y:g.evaluate(f"dispatchEvent(new DeviceOrientationEvent('deviceorientation',{{beta:{b_},gamma:{y},alpha:0}}))")
     tilt(0,90); shot(); tilt(180,0); g.wait_for_timeout(700); tilt(180,0); g.wait_for_timeout(100); tilt(0,88); tilt(0,5); g.wait_for_timeout(700)
     g.click('#yes'); g.wait_for_timeout(700); print('awake',g.evaluate('awkNeed()'))
