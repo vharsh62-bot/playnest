@@ -14,6 +14,7 @@ The website at the top of this repo (`index.html`, `sw.js`) is **generated** fro
 ## Games
 Dumb Charades (Bollywood, 2 teams, one phone, offline) · Together Tales · Fun on Run · Party Sharty · Draw Drama (live) · Childhood Classics: Raja Mantri Chor Sipahi and Alphabet Panic! (Name Place Animal Thing with custom categories, live).
 Party Sharty has two timed games, Wrong Answers Only and 5 Second Challenge. Their questions are built in (`RTW`, `RTF`); Admin → Party Sharty can also copy them to the online question list.
+Secret Mission (in Party Sharty) needs no server: each private link (`#mission=…`) carries the names, missions and reveal time. Only add new missions at the END of `RTM`, because sent links store positions.
 Sar Pe Naam (2 teams, phone on forehead), Dedh Shaana and Filmy Shaana (trivia board races) run offline on one phone. Each lives in its own `<template id="xg-…">` and shadow root at the end of `playnest.html`.
 Live games use Supabase Realtime broadcast. Only names and scores are saved, never drawings.
 
